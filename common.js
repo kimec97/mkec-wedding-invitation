@@ -109,7 +109,7 @@ export const DEFAULT_CONFIG = {
   bgm: { enabled: false, src: "music/bgm.mp3", volume: 40 },
   sections: { summary: true, greeting: true, gallery: true, calendar: true, location: true, accounts: true, rsvp: true, snap: false, guestbook: true, share: true, closing: true },
   // 테마별 전체 구성: 맨 앞 '목차', 맨 뒤 '뒷표지'. style auto = 메인 디자인에 맞춰 자동 (북커버→책, LP→LP바, 매거진·에디토리얼→매거진)
-  frame: { style: "auto", toc: true, back: true, series: "", no: "", title: "", sub: "", badge: "", tagline: "", blurb: "", quotes: "", price: "" },
+  frame: { style: "auto", toc: true, back: true, story: true, chapters: "", series: "", no: "", title: "", sub: "", badge: "", tagline: "", blurb: "", quotes: "", price: "" },
   closing: { script: "Thank you", message: "저희의 시작을 함께해 주셔서 감사합니다." }
 };
 

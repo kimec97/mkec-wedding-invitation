@@ -843,6 +843,13 @@
         const kind = frameOf(cfg);
         if (!kind) { const p = document.createElement('p'); p.className = 'hint'; p.textContent = '지금 메인 디자인에는 자동으로 붙는 구성이 없습니다. 위에서 책·LP 바·매거진 중 하나를 직접 고를 수 있습니다.'; box.appendChild(p); return; }
         box.appendChild(fieldEl(ROW(C('frame.toc', '맨 앞 목차 보이기'), C('frame.back', '맨 뒤 뒷표지 보이기'))));
+        if (kind === 'book') {
+          box.appendChild(fieldEl(C('frame.story', '차례 다음에 본문 페이지(소설 첫 장) 넣기')));
+          const sh = document.createElement('p'); sh.className = 'hint'; sh.innerHTML = '<b>본문 쓰는 법</b> · 한 쪽이 끝나면 줄에 <code>---</code> 만 적기 · 장이 시작되는 쪽의 첫 줄은 <code># 서장 | 소제목</code> · <code>{신랑} {신부} {날짜} {장소}</code>는 자동으로 바뀝니다. 비워 두면 기본 이야기가 들어갑니다.';
+          box.appendChild(sh);
+          box.appendChild(fieldEl(TA('frame.chapters', '본문 (우리 이야기)', { hint: '비우면 기본 본문', rows: 16 })));
+          const gs = document.createElement('button'); gs.type = 'button'; gs.className = 'b sm'; gs.textContent = '본문 보기'; gs.onclick = () => scrollPreview('sec-story'); box.appendChild(gs);
+        }
         const t = document.createElement('p'); t.className = 'lbl'; t.style.marginTop = '8px'; t.textContent = '문구 (비우면 기본 문구가 자동으로 들어갑니다)'; box.appendChild(t);
         FRAME_FIELDS[kind].forEach(([k, label, hint, multi]) => box.appendChild(fieldEl((multi ? TA : T)('frame.' + k, label, { hint: '기본: ' + hint }))));
         const go = document.createElement('div'); go.style.cssText = 'display:flex;gap:6px;margin-top:8px';

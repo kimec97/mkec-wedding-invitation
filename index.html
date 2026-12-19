@@ -502,6 +502,22 @@
     .tb-list .t { font-size: calc(16px * var(--ts, 1)); }
     .tb-list i { flex: 1; border-bottom: 1px dotted #bbb; transform: translateY(-4px); }
     .tb-list .p { font-family: var(--f-display); font-size: calc(14px * var(--ts, 1)); color: var(--muted); }
+
+    /* ---- 책 본문 페이지 (차례 다음, 소설처럼 시작) ---- */
+    section.sec.fr-story { background: #f4efe4; color: #26221c; padding: 0 !important; }
+    .bp { position: relative; padding: 54px 30px 70px; border-bottom: 1px solid rgba(0,0,0,.08); background: linear-gradient(90deg, rgba(0,0,0,.05), transparent 7%), #f4efe4; font-family: "Noto Serif KR", "Nanum Myeongjo", serif; }
+    .bp:nth-child(even) { background: linear-gradient(270deg, rgba(0,0,0,.05), transparent 7%), #f1ebdd; }
+    .bp-run { display: flex; justify-content: space-between; font-size: calc(10.5px * var(--ts, 1)); letter-spacing: .12em; color: #8a8072; margin-bottom: 44px; }
+    .bp-ch { text-align: center; font-size: calc(30px * var(--ts, 1)); font-family: var(--f-display); font-style: italic; margin: 8px 0 34px; color: #3a342b; }
+    .bp-ch small { display: block; font-size: calc(11px * var(--ts, 1)); font-style: normal; font-family: inherit; letter-spacing: .4em; margin-top: 8px; color: #8a8072; }
+    .bp p.bp-t { margin: 0; font-size: calc(14.5px * var(--ts, 1)); line-height: 2.05; text-align: justify; word-break: break-all; line-break: strict; text-indent: 1em; letter-spacing: -.005em; }
+    .bp p.bp-t + p.bp-t { margin-top: .25em; }
+    .bp p.bp-t.q { text-indent: 0; padding-left: .2em; }
+    .bp p.bp-t.ni { text-indent: 0; }
+    .bp-no { position: absolute; left: 0; right: 0; bottom: 26px; text-align: center; font-size: calc(11px * var(--ts, 1)); color: #8a8072; letter-spacing: .1em; }
+    .bp:nth-child(even) .bp-no { text-align: right; padding-right: 30px; }
+    .bp:nth-child(odd) .bp-no { text-align: left; padding-left: 30px; }
+    .bp-end { text-align: center; margin-top: 30px; color: #8a8072; letter-spacing: .6em; font-size: calc(12px * var(--ts, 1)); }
     .fr-book.fr-back { background: #fff; color: #1a1a1a; }
     .bb-top { display: grid; grid-template-columns: 38% 1fr; gap: 16px; align-items: start; }
     .bb-thumb { aspect-ratio: 1 / 1.05; overflow: hidden; background: var(--line); filter: grayscale(1) contrast(1.05); }
@@ -1072,6 +1088,60 @@
       const out = { kind }; Object.keys(def || {}).forEach((k) => out[k] = tx(F[k], def[k]));
       return out;
     }
+
+    // 책 본문: 쪽은 줄 `---`로, 장 제목은 `# 제목`, 첫 줄이 `# `이면 그 쪽이 장의 시작. {신랑} {신부} {날짜} {장소} 치환
+    function storyDefault() {
+      return `# 서장 | 어느 청첩장의 시작
+결혼을 앞둔 사람이 이야기를 하나쯤 품고 있다는 것은 누구나 인정하는 진리다.
+
+이런 두 사람이 어느 계절엔가 서로의 곁에 앉게 되면, 그들의 마음이 어떠한지는 대개 아무도 모르지만, 서로만큼은 퍽 일찍 알아차리게 마련이다. {신랑}과(와) {신부}의 경우도 다르지 않았다.
+
+“그래서, 우리 이야기는 어디서부터 시작이었을까?” {신부}이(가) 물었다.
+
+“글쎄. 처음 마주친 날이라고 하기엔, 그전부터 이미 비슷한 길을 걷고 있었던 것 같은데.” {신랑}은(는) 한참을 생각하다 대답했다.
+---
+“그런 대답이 어디 있어.” {신부}이(가) 웃으며 말했다. “그럼 둘 중 누가 먼저 좋아했는지부터 정하자.”
+
+“그건 정하지 않는 게 좋겠어. 이야기가 너무 일찍 끝나 버릴 테니까.”
+
+두 사람은 그렇게 서로를 조금씩 알아 갔다. 좋아하는 음식은 금세 알았고, 말없이 있어도 불편하지 않은 거리는 한참 뒤에야 알았다. 별것 아닌 하루가 쌓이고 쌓여 어느새 한 권 분량이 되었다는 사실은, 가장 나중에야 깨달았다.
+
+“우리, 이걸 계속 써 보면 어떨까.” 그 말이 먼저 나온 것이 누구의 입이었는지는 두 사람 모두 기억이 다르다. 다만 대답이 한 글자였다는 점에는 의견이 일치한다.
+---
+이제 이 이야기는 새로운 장으로 넘어가려 한다.
+
+{날짜}, {장소}. 두 사람은 가장 소중한 분들을 모시고 첫 페이지를 함께 넘기고자 한다. 자리를 빛내 주신다면, 이 책에서 가장 오래 기억될 장면이 될 것이다.
+
+“꼭 와 주실까?”
+
+“오시고말고. 우리 이야기의 가장 좋은 독자들인걸.”
+
+다음 장부터는 두 사람의 안내를 따라 읽어 주시기를.`;
+    }
+    function storyPages(c) {
+      const G = c.couple.groom, B = c.couple.bride, w = when(c.wedding);
+      const raw = (c.frame && typeof c.frame.chapters === 'string' && c.frame.chapters.trim()) ? c.frame.chapters : storyDefault();
+      const rep = (t) => t.replace(/\{신랑\}/g, G.name).replace(/\{신부\}/g, B.name).replace(/\{날짜\}/g, `${w.y}년 ${w.m}월 ${w.d}일`).replace(/\{장소\}/g, c.wedding.venue || '');
+      const josa = (t) => t.replace(/([가-힣A-Za-z0-9])(이\(가\)|은\(는\)|과\(와\)|을\(를\))/g, (m, ch, j) => { const code = ch.charCodeAt(0); const has = code >= 0xAC00 && code <= 0xD7A3 ? (code - 0xAC00) % 28 !== 0 : false; return ch + ({ '이(가)': ['가', '이'], '은(는)': ['는', '은'], '과(와)': ['와', '과'], '을(를)': ['를', '을'] }[j][has ? 1 : 0]); });
+      return josa(rep(raw)).split(/^\s*---\s*$/m).map((pg) => pg.trim()).filter(Boolean).map((pg) => {
+        const lines = pg.split('\n'); let ch = null;
+        if (/^#\s/.test(lines[0])) { const [a, b] = lines.shift().replace(/^#\s*/, '').split('|').map((x) => x.trim()); ch = { t: a, s: b || '' }; }
+        const paras = lines.map((l) => l.trim()).filter(Boolean);
+        return { ch, paras };
+      });
+    }
+    function storyHTML(c) {
+      const D = frameData(c), pages = storyPages(c); let no = 5;
+      const title = D.title.replace(/\n/g, ' ');
+      return `<section class="sec fr fr-story fr-book" id="sec-story">${pages.map((pg, i) => {
+        const last = i === pages.length - 1;
+        return `<div class="bp"><div class="bp-run"><span>${esc(title)}</span><span>${esc(D.series)}</span></div>
+          ${pg.ch ? `<h2 class="bp-ch rv" data-rv="fade">${esc(pg.ch.t)}${pg.ch.s ? `<small>${esc(pg.ch.s)}</small>` : ''}</h2>` : ''}
+          ${pg.paras.map((t, j) => `<p class="bp-t rv ${/^[“"‘]/.test(t) ? 'q' : ''} ${j === 0 && pg.ch ? 'ni' : ''}" data-rv="up">${esc(t)}</p>`).join('')}
+          ${last ? '<p class="bp-end rv" data-rv="fade">· · ·</p>' : ''}
+          <p class="bp-no">${no++}</p></div>`;
+      }).join('')}</section>`;
+    }
     function barcodeSVG(seed) {
       let h = 0; for (const ch of String(seed)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
       const rnd = () => (h = (h * 1103515245 + 12345) >>> 0) / 4294967296;
@@ -1114,7 +1184,7 @@
       const D = frameData(c);
       const secs = [...document.querySelectorAll('#app > section.sec')].filter((el) => !el.hidden && !el.classList.contains('fr') && el.id !== 'sec-closing' && el.querySelector('.sec-head'));
       const items = secs.map((el) => { const h = el.querySelector('.sec-head'), q = (s) => ((h.querySelector(s) || {}).textContent || '').trim(); let ko = q('.sec-ko, .bk-t'), en = q('.sec-en, .bk-s'); if (!ko && !en) ko = SECTION_TITLE_FALLBACK[el.id.slice(4)] || h.textContent.replace(/\s+/g, ' ').trim(); return { el, id: el.id, ko: ko || en, en, sub: ko ? en : '' }; });
-      const half = Math.ceil(items.length / 2); let page = 7;
+      const half = Math.ceil(items.length / 2); let page = 5 + (kind === 'book' && (c.frame || {}).story !== false ? storyPages(c).length : 0) + 1;
       items.forEach((it, i) => {
         it.no = i + 1; it.page = page; page += 4 + ((i * 7 + 3) % 6);
         it.track = i < half ? 'A' + (i + 1) : 'B' + (i - half + 1);
@@ -1128,7 +1198,7 @@
       if (kind === 'book') toc.innerHTML = `<div class="rv" data-rv="up"><div class="tb-series"><span>${esc(D.series)}</span><b>${esc(D.no)}</b></div><i class="tb-rule"></i>
         <p class="tb-title">${esc(D.title)}</p><p class="tb-sub">${esc(D.sub)}</p></div>
         <p class="tb-label rv" data-rv="up">차례</p>
-        <ol class="tb-list rv" data-rv="up">${items.map((it) => link(it, `<span class="n">${it.no}장</span><span class="t">${esc(it.ko)}</span><i></i><span class="p">${it.page}</span>`)).join('')}</ol>`;
+        <ol class="tb-list rv" data-rv="up">${(c.frame || {}).story !== false ? link({ id: 'sec-story' }, `<span class="n">서장</span><span class="t">${esc((storyPages(c)[0] && storyPages(c)[0].ch ? storyPages(c)[0].ch.s || storyPages(c)[0].ch.t : '첫 페이지'))}</span><i></i><span class="p">5</span>`) : ''}${items.map((it) => link(it, `<span class="n">${it.no}장</span><span class="t">${esc(it.ko)}</span><i></i><span class="p">${it.page}</span>`)).join('')}</ol>`;
       else if (kind === 'record') toc.innerHTML = `<div class="tr-sleeve rv" data-rv="up"><div class="tr-disc"></div>
         <p class="tr-cat">${esc(D.series)} · ${esc(D.no)}</p><p class="tr-title">${esc(D.title)}</p><p class="tr-sub">${esc(D.sub)}</p><p class="tr-badge">${esc(D.badge)}</p>
         <div class="tr-sides">${[['SIDE A', items.slice(0, half)], ['SIDE B', items.slice(half)]].filter((s) => s[1].length).map(([t, list]) => `<div><p class="tr-side">${t}</p><ol>${list.map((it) => link(it, `<b>${it.track}</b><span>${esc(it.ko)}</span><em>${it.dur}</em>`)).join('')}</ol></div>`).join('')}</div></div>`;
@@ -1182,6 +1252,7 @@
       const FR = frameOf(c), FD = c.frame || {};
       const parts = [heroHTML(c)];
       if (FR && FD.toc !== false) parts.push(`<section class="sec fr fr-toc fr-${FR}" id="sec-toc"></section>`);
+      if (FR === 'book' && FD.story !== false) parts.push(storyHTML(c));
       for (const id of fullOrder(c)) {
         if (customs[id]) { if (customs[id].show !== false) parts.push(customHTML(c, customs[id])); }
         else if (S[id] && SECTION_BUILDERS[id]) parts.push(SECTION_BUILDERS[id](c));
