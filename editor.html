@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>청첩장 편집기</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Great+Vibes&family=Allura&family=Parisienne&family=Alex+Brush&family=Mrs+Saint+Delafield&family=Italiana&family=Bodoni+Moda&family=Cormorant+Garamond:ital@0;1&family=Playfair+Display&family=Cinzel&family=Gowun+Batang&family=Nanum+Myeongjo&family=Noto+Serif+KR:wght@400&family=Gowun+Dodum&display=swap" />
+  <style>
+    :root { --bg: #f4f3f1; --panel: #fff; --line: #e4e1dc; --text: #2b2724; --muted: #8a837b; --accent: #8a6a4a; --ok: #3f7a52; --warn: #b4552d; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Pretendard Variable', Pretendard, sans-serif; background: var(--bg); color: var(--text); font-size: 14px; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    header { height: 56px; flex-shrink: 0; display: flex; align-items: center; gap: 10px; padding: 0 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
+    header h1 { font-size: 15px; font-weight: 700; margin-right: auto; display: flex; align-items: center; gap: 10px; }
+    .chip { font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 999px; background: #eee; color: var(--muted); }
+    .chip.ok { background: #e6f1e9; color: var(--ok); } .chip.warn { background: #fbeae2; color: var(--warn); }
+    .b { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: #fff; font-size: 13px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+    .b:hover { border-color: #c9c3bb; }
+    .b.primary { background: var(--text); color: #fff; border-color: var(--text); }
+    .b.primary:disabled { opacity: .35; cursor: not-allowed; }
+    .b.sm { padding: 5px 10px; font-size: 12px; }
+    .b.danger { color: var(--warn); }
+
+    .main { flex: 1; display: flex; min-height: 0; }
+    .panel { width: 460px; flex-shrink: 0; overflow-y: auto; background: var(--panel); border-right: 1px solid var(--line); }
+    .stage { flex: 1; display: grid; place-items: center; padding: 20px; min-width: 0; }
+    .phone { width: 390px; height: min(844px, calc(100vh - 100px)); border-radius: 40px; background: #111; padding: 12px; box-shadow: 0 30px 60px rgba(0,0,0,.18); }
+    .phone iframe { width: 100%; height: 100%; border: 0; border-radius: 30px; background: #fff; }
+    .stage-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 10px; }
+
+    details.g { border-bottom: 1px solid var(--line); }
+    details.g > summary { list-style: none; padding: 16px 20px; font-weight: 600; font-size: 14px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    details.g > summary::-webkit-details-marker { display: none; }
+    details.g > summary::after { content: '›'; color: var(--muted); font-size: 18px; transition: transform .2s; }
+    details.g[open] > summary::after { transform: rotate(90deg); }
+    details.g > summary small { font-weight: 400; color: var(--muted); margin-left: 8px; font-size: 12px; }
+    .gb { padding: 2px 20px 22px; display: grid; gap: 12px; }
+    .sub { font-size: 12px; font-weight: 700; color: var(--accent); margin-top: 6px; letter-spacing: .04em; }
+    .f { display: grid; gap: 5px; }
+    .f > span { font-size: 12px; color: var(--muted); }
+    .f > span em { font-style: normal; color: #b5aea6; margin-left: 4px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .in { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; background: #fff; outline: none; }
+    .in:focus { border-color: var(--accent); }
+    textarea.in { min-height: 120px; line-height: 1.6; resize: vertical; }
+    .chk { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
+    .chk input { width: 16px; height: 16px; accent-color: var(--accent); }
+    .rng { display: flex; align-items: center; gap: 10px; }
+    .rng input { flex: 1; accent-color: var(--accent); }
+    .rng output { width: 42px; text-align: right; font-size: 12px; color: var(--muted); }
+    .hint { font-size: 12px; color: var(--muted); line-height: 1.6; background: #faf8f5; border: 1px dashed var(--line); border-radius: 8px; padding: 10px 12px; }
+    .hint b { color: var(--text); }
+
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .card { border: 1px solid var(--line); border-radius: 10px; padding: 10px 6px 8px; background: #fff; text-align: center; font-size: 12px; }
+    .card.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent); font-weight: 600; }
+    .card .thumb { height: 64px; border-radius: 6px; margin-bottom: 6px; position: relative; overflow: hidden; background: #d9d1c6 center/cover; }
+    .thumb .t { position: absolute; left: 0; right: 0; color: #fff; font-size: 13px; line-height: 1; text-shadow: 0 1px 4px rgba(0,0,0,.4); }
+    .swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .sw { border: 1px solid var(--line); border-radius: 10px; padding: 8px 4px; background: #fff; font-size: 12px; text-align: center; }
+    .sw.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+    .sw i { display: flex; height: 26px; border-radius: 6px; overflow: hidden; margin-bottom: 5px; }
+    .sw i b { flex: 1; }
+    .font-sample { font-size: 22px; padding: 4px 2px; color: var(--accent); line-height: 1.3; }
+
+    .list { display: grid; gap: 8px; }
+    .item { border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: grid; gap: 6px; background: #fcfbfa; }
+    .item-acts { display: flex; gap: 4px; justify-content: flex-end; }
+    .img-item { display: grid; grid-template-columns: 56px 1fr auto; gap: 10px; align-items: center; }
+    .img-item img { width: 56px; height: 56px; object-fit: cover; border-radius: 6px; background: #eee; }
+    .img-item .acts { display: flex; flex-direction: column; gap: 3px; }
+    .img-item .acts button { width: 28px; height: 22px; border: 1px solid var(--line); background: #fff; border-radius: 5px; font-size: 11px; line-height: 1; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { border-bottom: 1px solid var(--line); padding: 6px 4px; text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-weight: 500; }
+    .sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .sum div { background: #faf8f5; border-radius: 8px; padding: 8px; text-align: center; font-size: 11px; color: var(--muted); }
+    .sum b { display: block; font-size: 18px; color: var(--text); }
+
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); background: #2b2724; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; opacity: 0; transition: .3s; pointer-events: none; z-index: 99; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .mob-only { display: none; }
+    @media (max-width: 900px) {
+      .panel { width: 100%; border-right: 0; }
+      .stage { position: fixed; inset: 56px 0 0; background: rgba(0,0,0,.55); z-index: 50; display: none; padding: 10px; }
+      body.show-preview .stage { display: grid; }
+      .phone { width: min(390px, 100%); height: calc(100vh - 90px); }
+      .mob-only { display: inline-flex; }
+      header h1 .chip { display: none; }
+      .hide-mob { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>청첩장 편집기 <span class="chip" id="st-auth">로그인 필요</span><span class="chip" id="st-dirty" hidden>저장 안 됨</span></h1>
+    <button class="b mob-only" id="btn-preview">미리보기</button>
+    <a class="b hide-mob" href="./" target="_blank" rel="noopener">청첩장 열기 ↗</a>
+    <button class="b" id="btn-login">관리자 로그인</button>
+    <button class="b primary" id="btn-save" disabled>저장</button>
+  </header>
+  <div class="main">
+    <aside class="panel" id="panel"></aside>
+    <div class="stage" id="stage">
+      <div>
+        <div class="phone"><iframe id="preview" src="index.html?preview" title="미리보기"></iframe></div>
+        <p class="stage-note">미리보기에는 저장 전 내용이 바로 반영됩니다. 저장해야 실제 청첩장에 적용됩니다.</p>
+      </div>
+    </div>
+  </div>
+  <datalist id="dl-images"></datalist>
+  <datalist id="dl-music"></datalist>
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import { FIREBASE_CONFIG, ADMIN_EMAILS, SDK, DEFAULT_CONFIG, FONTS, PALETTES, PRESETS, merge, getPath, setPath, fetchSavedConfig } from './common.js';
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const DRAFT_KEY = 'wedding_editor_draft_v1';
+    const REPO = 'kimec97/mkec-wedding-invitation';
+    let cfg = structuredClone(DEFAULT_CONFIG), savedJSON = '', overrides = {};
+    let fb = null, user = null, isAdmin = false;
+    const frame = $('preview');
+
+    function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2200); }
+
+    // ---------- 미리보기 ----------
+    let pvTimer = null, pvReady = false;
+    function pushPreview() { if (pvReady) frame.contentWindow.postMessage({ type: 'config', config: cfg, overrides }, location.origin); }
+    function changed() {
+      clearTimeout(pvTimer); pvTimer = setTimeout(pushPreview, 200);
+      const dirty = JSON.stringify(cfg) !== savedJSON;
+      $('st-dirty').hidden = !dirty;
+      try { if (dirty) localStorage.setItem(DRAFT_KEY, JSON.stringify(cfg)); else localStorage.removeItem(DRAFT_KEY); } catch {}
+    }
+    addEventListener('message', (e) => { if (e.origin === location.origin && e.data && e.data.type === 'preview-ready') { pvReady = true; pushPreview(); } });
+    // 미리보기 연결 (어느 쪽이 먼저 열려도 연결되도록)
+    const hello = () => { try { frame.contentWindow.postMessage({ type: 'hello' }, location.origin); } catch {} };
+    frame.addEventListener('load', hello); hello();
+    const scrollPreview = (id) => pvReady && id && frame.contentWindow.postMessage({ type: 'scrollTo', id }, location.origin);
+    $('btn-preview').onclick = () => document.body.classList.toggle('show-preview');
+    $('stage').addEventListener('click', (e) => { if (e.target === $('stage')) document.body.classList.remove('show-preview'); });
+
+    // ---------- 필드 정의 ----------
+    const T = (path, label, o = {}) => ({ t: 'text', path, label, ...o });
+    const TA = (path, label, o = {}) => ({ t: 'textarea', path, label, ...o });
+    const C = (path, label) => ({ t: 'check', path, label });
+    const S = (path, label, opts, o = {}) => ({ t: 'select', path, label, opts, ...o });
+    const R = (path, label, min, max, unit) => ({ t: 'range', path, label, min, max, unit });
+    const H = (label) => ({ t: 'sub', label });
+    const ROW = (...fields) => ({ t: 'row', fields });
+    const X = (fn) => ({ t: 'custom', fn });
+    const fontOpts = (k) => Object.entries(FONTS[k]).map(([v, f]) => [v, f.label]);
+    const person = (s, ko) => [H(ko),
+      ROW(T(`couple.${s}.name`, '이름'), T(`couple.${s}.nameEn`, '영문 이름')),
+      ROW(T(`couple.${s}.father`, '아버지'), T(`couple.${s}.mother`, '어머니')),
+      ROW(C(`couple.${s}.fatherLate`, '아버지 故 표시'), C(`couple.${s}.motherLate`, '어머니 故 표시')),
+      T(`couple.${s}.relation`, '관계', { hint: '아들, 장남, 차녀 등' })];
+
+    const GROUPS = [
+      { id: 'basic', title: '기본 정보', sub: '이름·부모님·예식', go: 'top', fields: [
+        ...person('groom', '신랑'), ...person('bride', '신부'), H('예식'),
+        ROW(T('wedding.date', '날짜', { type: 'date' }), T('wedding.time', '시간', { type: 'time' })),
+        ROW(T('wedding.venue', '예식장'), T('wedding.hall', '홀')),
+        T('wedding.address', '주소'), T('wedding.tel', '예식장 전화번호', { hint: '선택' })] },
+      { id: 'hero', title: '메인 화면', sub: '디자인·사진·문구', go: 'top', fields: [
+        X(presetPicker),
+        T('hero.image', '메인 사진', { list: 'dl-images', hint: 'images/파일명.jpg' }),
+        R('hero.focusY', '사진 세로 위치 (얼굴이 잘리면 조절)', 0, 100, '%'),
+        R('hero.shade', '사진 어둡게 (글씨가 잘 보이도록)', 0, 70, '%'),
+        T('hero.title', '영문 타이틀', { hint: '필기체·에디토리얼' }),
+        T('hero.subtitle', '작은 문구', { hint: '필기체·에디토리얼·아치·매거진' }),
+        ROW(T('hero.titleKo', '한글 세로 문구', { hint: '세로 명조' }), T('hero.masthead', '표지 제목', { hint: '매거진' })),
+        T('hero.cornerCenter', '모서리 문구', { hint: '필기체·에디토리얼·매거진' }),
+        C('hero.animate', '첫 화면 등장 애니메이션 (글씨가 써지는 효과)')] },
+      { id: 'theme', title: '색상·글꼴', sub: '분위기', go: 'top', fields: [
+        X(palettePicker),
+        S('theme.scriptFont', '필기체 (영문 타이틀)', fontOpts('script'), { sample: 'script' }),
+        S('theme.displayFont', '영문 세리프 (날짜·라벨)', fontOpts('display'), { sample: 'display' }),
+        S('theme.bodyFont', '본문 (한글)', fontOpts('body'), { sample: 'body' })] },
+      { id: 'greeting', title: '인사말', go: 'sec-greeting', fields: [
+        ROW(T('greeting.label', '영문 라벨'), T('greeting.title', '제목')), TA('greeting.message', '인사말')] },
+      { id: 'gallery', title: '갤러리', go: 'sec-gallery', fields: [
+        ROW(T('gallery.title', '제목'), S('gallery.layout', '배치', [['slider', '넘기는 슬라이드'], ['grid', '3열 격자']])), X(galleryEditor), X(photoHelper)] },
+      { id: 'calendar', title: '달력', go: 'sec-calendar', fields: [C('calendar.countdown', 'D-day 카운트다운 표시')] },
+      { id: 'location', title: '오시는 길', go: 'sec-location', fields: [
+        T('location.mapQuery', '지도 앱 검색어', { hint: '비우면 예식장 이름으로 검색' }), C('location.embedMap', '지도 미리보기 표시 (구글 지도)'),
+        X((box) => listEditor(box, 'location.transport', [{ k: 'label', ph: '구분 (지하철, 버스, 주차)' }, { k: 'text', ph: '안내 내용', ta: true }], { label: '', text: '' }, '교통 안내 추가'))] },
+      { id: 'accounts', title: '마음 전하실 곳', sub: '계좌', go: 'sec-accounts', fields: [
+        TA('accounts.intro', '안내 문구'), H('신랑측'),
+        X((box) => listEditor(box, 'accounts.groom', [{ k: 'role', ph: '신랑 / 아버지 / 어머니' }, { k: 'bank', ph: '은행' }, { k: 'number', ph: '계좌번호' }, { k: 'holder', ph: '예금주' }], { role: '', bank: '', number: '', holder: '' }, '신랑측 계좌 추가')),
+        H('신부측'),
+        X((box) => listEditor(box, 'accounts.bride', [{ k: 'role', ph: '신부 / 아버지 / 어머니' }, { k: 'bank', ph: '은행' }, { k: 'number', ph: '계좌번호' }, { k: 'holder', ph: '예금주' }], { role: '', bank: '', number: '', holder: '' }, '신부측 계좌 추가'))] },
+      { id: 'rsvp', title: '참석 의사', sub: '응답 확인', go: 'sec-rsvp', fields: [TA('rsvp.message', '안내 문구'), T('rsvp.deadline', '회신 기한', { hint: '예: 4월 30일까지, 비우면 숨김' }), X(rsvpViewer)] },
+      { id: 'effects', title: '효과·배경음악', fields: [
+        C('effects.reveal', '스크롤하면 내용이 나타나는 효과'),
+        S('effects.speed', '나타나는 속도', [['slow', '천천히 (은은하게)'], ['normal', '보통']]),
+        ROW(S('effects.particles', '떨어지는 효과', [['none', '없음'], ['petals', '꽃잎'], ['snow', '눈'], ['hearts', '하트'], ['sparkle', '반짝임']]),
+          S('effects.amount', '양', [['low', '적게'], ['mid', '보통'], ['high', '많이']])),
+        H('배경음악'), C('bgm.enabled', '배경음악 사용'),
+        T('bgm.src', '음악 파일', { list: 'dl-music', hint: 'music/파일명.mp3' }), R('bgm.volume', '볼륨', 5, 100, '%'), X(musicHelper)] },
+      { id: 'sections', title: '섹션 표시', fields: [
+        ROW(C('sections.greeting', '인사말'), C('sections.gallery', '갤러리')), ROW(C('sections.calendar', '달력'), C('sections.location', '오시는 길')),
+        ROW(C('sections.accounts', '마음 전하실 곳'), C('sections.rsvp', '참석 의사')), ROW(C('sections.guestbook', '방명록'), C('sections.share', '공유 버튼'))] },
+      { id: 'closing', title: '마무리', go: 'sec-closing', fields: [T('closing.script', '필기체 문구'), TA('closing.message', '마무리 인사')] },
+      { id: 'backup', title: '백업·초기화', fields: [X(backupTools)] }
+    ];
+
+    // ---------- 렌더 ----------
+    function fieldEl(f) {
+      if (f.t === 'sub') { const d = document.createElement('p'); d.className = 'sub'; d.textContent = f.label; return d; }
+      if (f.t === 'row') { const d = document.createElement('div'); d.className = 'row2'; f.fields.forEach((x) => d.appendChild(fieldEl(x))); return d; }
+      if (f.t === 'custom') { const d = document.createElement('div'); f.fn(d); return d; }
+      const val = getPath(cfg, f.path);
+      if (f.t === 'check') {
+        const l = document.createElement('label'); l.className = 'chk';
+        l.innerHTML = `<input type="checkbox" ${val ? 'checked' : ''}><span>${esc(f.label)}</span>`;
+        l.querySelector('input').onchange = (e) => { setPath(cfg, f.path, e.target.checked); changed(); };
+        return l;
+      }
+      const l = document.createElement('label'); l.className = 'f';
+      l.innerHTML = `<span>${esc(f.label)}${f.hint ? `<em>${esc(f.hint)}</em>` : ''}</span>`;
+      let inp;
+      if (f.t === 'textarea') { inp = document.createElement('textarea'); inp.value = val ?? ''; }
+      else if (f.t === 'select') { inp = document.createElement('select'); inp.innerHTML = f.opts.map(([v, t]) => `<option value="${v}" ${v === val ? 'selected' : ''}>${esc(t)}</option>`).join(''); }
+      else if (f.t === 'range') {
+        const w = document.createElement('div'); w.className = 'rng';
+        w.innerHTML = `<input type="range" min="${f.min}" max="${f.max}" value="${Number(val) || 0}"><output>${Number(val) || 0}${f.unit}</output>`;
+        const r = w.querySelector('input'); r.oninput = () => { w.querySelector('output').textContent = r.value + f.unit; setPath(cfg, f.path, Number(r.value)); changed(); };
+        l.appendChild(w); return l;
+      } else { inp = document.createElement('input'); inp.type = f.type || 'text'; inp.value = val ?? ''; if (f.list) inp.setAttribute('list', f.list); }
+      inp.className = 'in';
+      inp.addEventListener(f.t === 'select' ? 'change' : 'input', () => { setPath(cfg, f.path, inp.value); changed(); if (sample) paintSample(); });
+      l.appendChild(inp);
+      let sample = null;
+      const paintSample = () => { const F = FONTS[f.sample][inp.value]; sample.style.fontFamily = F.css; };
+      if (f.sample) {
+        sample = document.createElement('div'); sample.className = 'font-sample';
+        sample.textContent = f.sample === 'body' ? '저희 두 사람, 결혼합니다' : f.sample === 'script' ? 'Our Wedding Day' : '2027.05.15 SATURDAY';
+        l.appendChild(sample); paintSample();
+      }
+      return l;
+    }
+
+    function build() {
+      const panel = $('panel'), openId = panel.querySelector('details[open]')?.dataset.id;
+      panel.innerHTML = '';
+      GROUPS.forEach((g) => {
+        const d = document.createElement('details'); d.className = 'g'; d.dataset.id = g.id;
+        d.innerHTML = `<summary>${esc(g.title)}${g.sub ? `<small>${esc(g.sub)}</small>` : ''}</summary>`;
+        const body = document.createElement('div'); body.className = 'gb';
+        g.fields.forEach((f) => body.appendChild(fieldEl(f)));
+        d.appendChild(body);
+        if (g.id === openId) d.open = true;
+        d.addEventListener('toggle', () => {
+          if (!d.open) return;
+          panel.querySelectorAll('details[open]').forEach((x) => x !== d && (x.open = false));
+          scrollPreview(g.go);
+        });
+        panel.appendChild(d);
+      });
+    }
+
+    // ---------- 맞춤 입력 ----------
+    function presetPicker(box) {
+      box.innerHTML = `<span style="font-size:12px;color:var(--muted)">첫 화면 디자인</span><div class="cards" style="margin-top:6px"></div>`;
+      const wrap = box.querySelector('.cards');
+      const thumbs = {
+        script: `<span class="t" style="top:24px;font-family:'Pinyon Script';font-size:18px">Our Day</span>`,
+        editorial: `<span class="t" style="bottom:6px;left:6px;right:auto;font-family:'Italiana';font-size:14px;text-align:left;line-height:.9">OUR<br>WEDDING</span>`,
+        vertical: `<span class="t" style="top:6px;right:6px;left:auto;writing-mode:vertical-rl;font-family:'Gowun Batang';font-size:11px;color:#3b342e;text-shadow:none">결혼합니다</span>`,
+        arch: `<span class="t" style="top:4px;font-family:'Pinyon Script';font-size:12px;color:#a8865f;text-shadow:none">A &amp; B</span><span style="position:absolute;left:30%;right:30%;top:20px;bottom:0;border-radius:99px 99px 0 0;background:#b9ab98"></span>`,
+        magazine: `<span class="t" style="top:4px;font-family:'Bodoni Moda';font-weight:600;font-size:17px;letter-spacing:-.5px">WEDDING</span>`
+      };
+      Object.entries(PRESETS).forEach(([k, label]) => {
+        const c = document.createElement('button'); c.type = 'button'; c.className = 'card' + (cfg.hero.preset === k ? ' on' : '');
+        const light = k === 'vertical' || k === 'arch';
+        c.innerHTML = `<div class="thumb" style="${light ? 'background:#f6f2eb' : 'background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url(' + esc(overrides[cfg.hero.image] || cfg.hero.image) + ')'}">${thumbs[k]}</div>${esc(label)}`;
+        c.onclick = () => { cfg.hero.preset = k; wrap.querySelectorAll('.card').forEach((x) => x.classList.remove('on')); c.classList.add('on'); changed(); scrollPreview('top'); };
+        wrap.appendChild(c);
+      });
+    }
+
+    function palettePicker(box) {
+      box.innerHTML = `<span style="font-size:12px;color:var(--muted)">색 테마</span><div class="swatches" style="margin-top:6px"></div>`;
+      const wrap = box.querySelector('.swatches');
+      Object.entries(PALETTES).forEach(([k, p]) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'sw' + (cfg.theme.palette === k ? ' on' : '');
+        b.innerHTML = `<i><b style="background:${p.bg}"></b><b style="background:${p.accent}"></b><b style="background:${p.text}"></b></i>${esc(p.label)}`;
+        b.onclick = () => { cfg.theme.palette = k; wrap.querySelectorAll('.sw').forEach((x) => x.classList.remove('on')); b.classList.add('on'); changed(); };
+        wrap.appendChild(b);
+      });
+    }
+
+    function listEditor(box, path, cols, blank, addLabel) {
+      const draw = () => {
+        const arr = getPath(cfg, path) || [];
+        box.innerHTML = ''; const list = document.createElement('div'); list.className = 'list';
+        arr.forEach((it, i) => {
+          const el = document.createElement('div'); el.className = 'item';
+          cols.forEach((c) => {
+            const inp = document.createElement(c.ta ? 'textarea' : 'input'); inp.className = 'in'; inp.placeholder = c.ph; inp.value = it[c.k] ?? '';
+            if (c.ta) inp.style.minHeight = '64px';
+            inp.oninput = () => { it[c.k] = inp.value; changed(); };
+            el.appendChild(inp);
+          });
+          const acts = document.createElement('div'); acts.className = 'item-acts';
+          acts.innerHTML = `<button class="b sm" data-a="up">위로</button><button class="b sm" data-a="down">아래로</button><button class="b sm danger" data-a="del">삭제</button>`;
+          acts.onclick = (e) => {
+            const a = e.target.dataset.a; if (!a) return;
+            if (a === 'del') arr.splice(i, 1);
+            if (a === 'up' && i > 0) [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]];
+            if (a === 'down' && i < arr.length - 1) [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]];
+            changed(); draw();
+          };
+          el.appendChild(acts); list.appendChild(el);
+        });
+        const add = document.createElement('button'); add.type = 'button'; add.className = 'b sm'; add.textContent = '+ ' + addLabel;
+        add.onclick = () => { if (!getPath(cfg, path)) setPath(cfg, path, []); getPath(cfg, path).push(structuredClone(blank)); changed(); draw(); };
+        box.append(list, add);
+      };
+      draw();
+    }
+
+    let redrawGallery = () => {};
+    function galleryEditor(box) {
+      const draw = () => {
+        const arr = cfg.gallery.images;
+        box.innerHTML = `<span style="font-size:12px;color:var(--muted)">사진 목록 (${arr.length}장) · 순서대로 보여집니다</span>`;
+        const list = document.createElement('div'); list.className = 'list'; list.style.marginTop = '6px';
+        arr.forEach((p, i) => {
+          const el = document.createElement('div'); el.className = 'img-item';
+          el.innerHTML = `<img alt=""><input class="in" list="dl-images"><div class="acts"><button data-a="up">▲</button><button data-a="down">▼</button><button data-a="del">✕</button></div>`;
+          const img = el.querySelector('img'), inp = el.querySelector('input');
+          img.src = overrides[p] || p; inp.value = p;
+          inp.oninput = () => { arr[i] = inp.value.trim(); img.src = overrides[arr[i]] || arr[i]; changed(); };
+          el.querySelector('.acts').onclick = (e) => {
+            const a = e.target.dataset.a; if (!a) return;
+            if (a === 'del') arr.splice(i, 1);
+            if (a === 'up' && i > 0) [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]];
+            if (a === 'down' && i < arr.length - 1) [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]];
+            changed(); draw();
+          };
+          list.appendChild(el);
+        });
+        const add = document.createElement('button'); add.type = 'button'; add.className = 'b sm'; add.textContent = '+ 사진 경로 추가'; add.style.marginTop = '8px';
+        add.onclick = () => { arr.push('images/'); changed(); draw(); };
+        box.append(list, add);
+      };
+      redrawGallery = draw; draw();
+    }
+
+    // 사진 준비 도우미: 크기 줄이기 + 이름 정리 + 다운로드
+    function photoHelper(box) {
+      box.innerHTML = `<div class="hint"><b>새 사진 넣기</b><br>① 아래에서 사진을 고르면 가로·세로 최대 1600px로 줄이고 이름을 정리해 내려받습니다. 미리보기에는 바로 보입니다.<br>② 내려받은 파일을 GitHub 저장소의 <b>images</b> 폴더에 올리면 실제 청첩장에도 보입니다. (여러 장이면 zip으로 받습니다)
+        <div class="row2" style="margin-top:8px"><select class="in" id="ph-target"><option value="gallery">갤러리에 추가</option><option value="hero">메인 사진으로</option></select>
+        <label class="b sm" style="text-align:center;padding-top:9px">사진 고르기<input type="file" accept="image/*" multiple hidden id="ph-file"></label></div><p id="ph-msg" style="margin-top:6px"></p></div>`;
+      box.querySelector('#ph-file').onchange = async (e) => {
+        const files = [...e.target.files]; if (!files.length) return;
+        const msg = box.querySelector('#ph-msg'); msg.textContent = '사진을 줄이는 중...';
+        const target = box.querySelector('#ph-target').value, out = [];
+        const stamp = new Date().toISOString().slice(2, 10).replace(/-/g, '');
+        for (const [i, f] of files.entries()) {
+          const blob = await shrink(f, 1600, .82);
+          let base = f.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '');
+          if (!base) base = 'photo-' + stamp + '-' + (i + 1);
+          const name = (target === 'hero' ? 'main-' : '') + base + '.jpg';
+          const path = 'images/' + name;
+          overrides[path] = URL.createObjectURL(blob);
+          out.push({ name, blob, path });
+        }
+        if (target === 'hero') cfg.hero.image = out[0].path; else out.forEach((o) => cfg.gallery.images.push(o.path));
+        await download(out);
+        msg.innerHTML = `${out.length}장 준비 완료. 내려받은 파일을 <b>images</b> 폴더에 올려주세요.`;
+        changed(); redrawGallery(); if (target === 'hero') build();
+        e.target.value = '';
+      };
+    }
+    function shrink(file, max, q) {
+      return new Promise((res, rej) => {
+        const img = new Image(); img.onload = () => {
+          const s = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
+          c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(img.src);
+          c.toBlob((b) => b ? res(b) : rej(new Error('변환 실패')), 'image/jpeg', q);
+        }; img.onerror = rej; img.src = URL.createObjectURL(file);
+      });
+    }
+    async function download(items) {
+      let blob, name;
+      if (items.length === 1) { blob = items[0].blob; name = items[0].name; }
+      else {
+        if (!window.JSZip) await new Promise((r, j) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'; s.onload = r; s.onerror = j; document.head.appendChild(s); });
+        const z = new JSZip(); items.forEach((it) => z.file(it.name, it.blob));
+        blob = await z.generateAsync({ type: 'blob' }); name = 'images-' + Date.now() + '.zip';
+      }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    }
+
+    function musicHelper(box) {
+      box.innerHTML = `<div class="hint"><b>음악 넣기</b><br>mp3 파일 이름을 영문으로 바꿔(예: bgm.mp3) GitHub 저장소에 <b>music</b> 폴더를 만들어 올리고, 위 칸에 <b>music/bgm.mp3</b>처럼 적어주세요. 공개 페이지이므로 저작권 걱정 없는 음원(유튜브 오디오 보관함, Pixabay Music 등)을 권장합니다.<br>
+        <label class="b sm" style="display:inline-block;margin-top:8px">내 컴퓨터 음악으로 미리 들어보기<input type="file" accept="audio/*" hidden></label></div>`;
+      box.querySelector('input').onchange = (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        overrides[cfg.bgm.src] = URL.createObjectURL(f); cfg.bgm.enabled = true; changed(); build();
+        toast('미리보기 화면의 음악 버튼을 눌러 들어보세요');
+      };
+    }
+
+    function rsvpViewer(box) {
+      box.innerHTML = `<div class="hint"><b>받은 응답</b> (관리자만 볼 수 있습니다)<div style="display:flex;gap:6px;margin-top:8px"><button class="b sm" id="rv-load">불러오기</button><button class="b sm" id="rv-csv" disabled>엑셀(CSV) 받기</button></div><div id="rv-out" style="margin-top:10px"></div></div>`;
+      let rows = [];
+      const out = box.querySelector('#rv-out');
+      box.querySelector('#rv-load').onclick = async () => {
+        if (!isAdmin) { toast('관리자 로그인 후 볼 수 있습니다'); return; }
+        out.textContent = '불러오는 중...';
+        try {
+          const { fs, db } = fb;
+          const snap = await fs.getDocs(fs.query(fs.collection(db, 'rsvp'), fs.orderBy('createdAt', 'desc')));
+          rows = snap.docs.map((d) => ({ id: d.id, ...d.data(), at: d.data().createdAt ? d.data().createdAt.toDate() : null }));
+          const yes = rows.filter((r) => r.attend), sum = (a) => a.reduce((n, r) => n + (r.count || 0), 0);
+          const meal = sum(yes.filter((r) => r.meal === 'yes'));
+          out.innerHTML = `<div class="sum"><div><b>${sum(yes)}</b>참석 인원</div><div><b>${sum(yes.filter((r) => r.side === 'groom'))} / ${sum(yes.filter((r) => r.side === 'bride'))}</b>신랑측 / 신부측</div><div><b>${meal}</b>식사 예정</div></div>
+            <p style="margin:8px 0 4px">응답 ${rows.length}건 · 불참 ${rows.length - yes.length}건</p>
+            <table><tr><th>측</th><th>성함</th><th>참석</th><th>인원</th><th>식사</th><th></th></tr>${rows.map((r) => `<tr><td>${r.side === 'groom' ? '신랑' : '신부'}</td><td>${esc(r.name)}${r.note ? `<br><span style="color:var(--muted)">${esc(r.note)}</span>` : ''}</td><td>${r.attend ? '참석' : '불참'}</td><td>${r.count || 0}</td><td>${({ yes: '예정', no: '안 함', undecided: '미정' })[r.meal] || ''}</td><td><button class="b sm danger" data-del="${r.id}">삭제</button></td></tr>`).join('')}</table>`;
+          box.querySelector('#rv-csv').disabled = !rows.length;
+          out.querySelectorAll('[data-del]').forEach((b) => b.onclick = async () => {
+            if (!confirm('이 응답을 삭제할까요?')) return;
+            await fs.deleteDoc(fs.doc(db, 'rsvp', b.dataset.del)); box.querySelector('#rv-load').click();
+          });
+        } catch (e) { console.error(e); out.textContent = '불러오지 못했습니다. (' + (e.code || e.message) + ')'; }
+      };
+      box.querySelector('#rv-csv').onclick = () => {
+        const q = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+        const csv = '\ufeff' + [['측', '성함', '참석', '인원', '식사', '메모', '응답시각'].join(',')].concat(rows.map((r) =>
+          [r.side === 'groom' ? '신랑' : '신부', r.name, r.attend ? '참석' : '불참', r.count || 0, ({ yes: '예정', no: '안 함', undecided: '미정' })[r.meal] || '', r.note || '', r.at ? r.at.toLocaleString('ko-KR') : ''].map(q).join(','))).join('\n');
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = '참석응답.csv'; a.click();
+      };
+    }
+
+    function backupTools(box) {
+      box.innerHTML = `<div style="display:grid;gap:8px">
+        <button class="b" id="bk-export">현재 설정 파일로 내려받기 (백업)</button>
+        <label class="b" style="text-align:center">백업 파일 불러오기<input type="file" accept=".json,application/json" hidden id="bk-import"></label>
+        <button class="b" id="bk-revert">마지막 저장 상태로 되돌리기</button>
+        <button class="b danger" id="bk-reset">기본값으로 초기화</button></div>
+        <p class="hint" style="margin-top:10px">불러오기·되돌리기·초기화는 미리보기에만 반영되며, <b>저장</b>을 눌러야 실제 청첩장에 적용됩니다.</p>`;
+      box.querySelector('#bk-export').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(cfg, null, 2)], { type: 'application/json' })); a.download = 'wedding-config-' + new Date().toISOString().slice(0, 10) + '.json'; a.click(); };
+      box.querySelector('#bk-import').onchange = async (e) => {
+        try { cfg = merge(DEFAULT_CONFIG, JSON.parse(await e.target.files[0].text())); build(); changed(); toast('불러왔습니다'); } catch { toast('올바른 백업 파일이 아닙니다'); }
+      };
+      box.querySelector('#bk-revert').onclick = () => { if (!confirm('저장하지 않은 수정 내용을 버릴까요?')) return; cfg = merge(DEFAULT_CONFIG, JSON.parse(savedJSON || '{}')); build(); changed(); };
+      box.querySelector('#bk-reset').onclick = () => { if (!confirm('모든 내용을 기본값으로 바꿀까요?')) return; cfg = structuredClone(DEFAULT_CONFIG); build(); changed(); };
+    }
+
+    // ---------- 저장소의 사진·음악 목록 (입력 자동완성) ----------
+    async function loadRepoFiles(dir, dl, re) {
+      try {
+        const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${dir}`);
+        if (!r.ok) return;
+        const files = (await r.json()).filter((f) => f.type === 'file' && re.test(f.name));
+        $(dl).innerHTML = files.map((f) => `<option value="${esc(dir + '/' + f.name)}">`).join('');
+      } catch {}
+    }
+
+    // ---------- Firebase (로그인·저장) ----------
+    async function initFirebase() {
+      const [app, fs, au] = await Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-firestore.js'), import(SDK + 'firebase-auth.js')]);
+      const a = app.initializeApp(FIREBASE_CONFIG);
+      fb = { fs, au, db: fs.initializeFirestore(a, { experimentalAutoDetectLongPolling: true }), auth: au.getAuth(a) };
+      au.onAuthStateChanged(fb.auth, (u) => {
+        user = u; const email = (u && u.email || '').toLowerCase();
+        isAdmin = !!u && ADMIN_EMAILS.map((s) => s.toLowerCase()).includes(email);
+        if (u && !isAdmin) { au.signOut(fb.auth); alert(u.email + ' 은(는) 관리자 계정이 아닙니다.'); return; }
+        $('st-auth').textContent = isAdmin ? '관리자 · ' + u.email : '로그인 필요';
+        $('st-auth').className = 'chip ' + (isAdmin ? 'ok' : '');
+        $('btn-login').textContent = isAdmin ? '로그아웃' : '관리자 로그인';
+        $('btn-save').disabled = !isAdmin;
+      });
+    }
+    $('btn-login').onclick = async () => {
+      if (!fb) return toast('잠시 후 다시 시도해 주세요');
+      if (isAdmin) return fb.au.signOut(fb.auth);
+      try { await fb.au.signInWithPopup(fb.auth, new fb.au.GoogleAuthProvider()); }
+      catch (e) { console.error(e); alert('로그인하지 못했습니다. 팝업 차단을 해제하고 다시 시도해 주세요.'); }
+    };
+    $('btn-save').onclick = async () => {
+      if (!isAdmin) return;
+      const btn = $('btn-save'); btn.disabled = true; btn.textContent = '저장 중...';
+      try {
+        const json = JSON.stringify(cfg);
+        await fb.fs.setDoc(fb.fs.doc(fb.db, 'site', 'config'), { json, updatedAt: fb.fs.serverTimestamp(), updatedBy: user.email });
+        savedJSON = json; changed();
+        const missing = [cfg.hero.image, ...cfg.gallery.images, cfg.bgm.enabled ? cfg.bgm.src : ''].filter((p) => p && overrides[p]);
+        toast(missing.length ? '저장했습니다. 새 사진·음악 파일을 GitHub에 올려야 실제 청첩장에 보입니다.' : '저장했습니다. 청첩장에 바로 반영됩니다.');
+      } catch (e) { console.error(e); alert('저장하지 못했습니다: ' + (e.code || e.message)); }
+      finally { btn.disabled = !isAdmin; btn.textContent = '저장'; }
+    };
+    addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); $('btn-save').click(); } });
+    addEventListener('beforeunload', (e) => { if (!$('st-dirty').hidden) { e.preventDefault(); e.returnValue = ''; } });
+
+    // ---------- 시작 ----------
+    let saved = null;
+    try { saved = await fetchSavedConfig(); } catch (e) { console.warn(e); }
+    cfg = merge(DEFAULT_CONFIG, saved || {});
+    savedJSON = JSON.stringify(cfg);
+    try {
+      const draft = localStorage.getItem(DRAFT_KEY);
+      if (draft && draft !== savedJSON && confirm('저장하지 않은 편집 내용이 있습니다. 이어서 편집할까요?')) cfg = merge(DEFAULT_CONFIG, JSON.parse(draft));
+      else localStorage.removeItem(DRAFT_KEY);
+    } catch {}
+    build(); changed();
+    loadRepoFiles('images', 'dl-images', /\.(jpe?g|png|webp|gif)$/i);
+    loadRepoFiles('music', 'dl-music', /\.(mp3|m4a|aac|ogg|wav)$/i);
+    initFirebase().catch((e) => { console.error(e); $('st-auth').textContent = 'Firebase 연결 실패'; });
+  </script>
+</body>
+</html>
