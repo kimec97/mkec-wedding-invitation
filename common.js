@@ -41,6 +41,9 @@ export const DEFAULT_CONFIG = {
     accounts: "accordion" // accordion | open
   },
   type: { body: 100, heading: 100, hero: 100, heroX: 0, heroY: 0 }, // 글자 크기(%)·메인 글자 위치(px)
+  // 글자별 글꼴·크기: font = 'script:pinyon' 같은 키 (비우면 디자인 기본), size = % (100 기본)
+  textStyle: { heroTitle: { font: "", size: 100 }, heroNames: { font: "", size: 100 }, heroSub: { font: "", size: 100 }, heroDate: { font: "", size: 100 },
+    secEn: { font: "", size: 100 }, secKo: { font: "", size: 100 }, body: { font: "", size: 100 } },
   titles: {}, // 섹션 제목 바꾸기 { location: { en, ko } }
   hero: {
     bk: { barH: 15, barW: 0, titleSize: 0, photoRatio: 0 }, // 북커버: 띠 두께(px), 띠 너비(%, 0=제목 너비에 맞춤), 제목 크기(px, 0=자동), 사진 높이 비율(%, 0=기본)
@@ -273,8 +276,44 @@ export async function fetchSavedConfig() {
 }
 
 // 선택한 글꼴만 불러오기
-export function fontHrefs(theme) {
-  const picks = [FONTS.script[theme.scriptFont], FONTS.display[theme.displayFont], FONTS.body[theme.bodyFont], FONTS.hand[theme.handFont]].filter(Boolean);
+// ---------- 글자별 글꼴·크기 ----------
+export const TEXT_ROLES = [
+  ["heroTitle", "메인 화면 · 큰 제목", "hero"], ["heroNames", "메인 화면 · 이름·장식 글자", "hero"], ["heroSub", "메인 화면 · 작은 문구", "hero"], ["heroDate", "메인 화면 · 날짜·장소", "hero"],
+  ["secEn", "섹션 제목 · 영문 라벨", "head"], ["secKo", "섹션 제목 · 한글 제목", "head"], ["body", "본문 (인사말·안내 글)", "body"]
+];
+// 메인 화면 디자인마다 각 글자가 어느 요소인지 ('' = 그 디자인에 없음)
+export const HERO_TEXT = {
+  script: { heroTitle: ".p-script .h-title", heroNames: ".p-script .h-top", heroSub: ".p-script .h-sub", heroDate: ".p-script .h-bottom" },
+  editorial: { heroTitle: ".ed-title", heroNames: ".ed-names", heroSub: ".ed-kicker", heroDate: ".ed-top, .ed-side" },
+  vertical: { heroTitle: ".v-big", heroNames: ".v-en, .v-small", heroSub: "", heroDate: ".v-foot" },
+  arch: { heroTitle: ".a-names", heroNames: "", heroSub: ".a-sub", heroDate: ".a-date" },
+  invite: { heroTitle: ".iv-title", heroNames: ".iv-cols", heroSub: ".iv-small, .iv-at", heroDate: ".iv-date" },
+  record: { heroTitle: ".p-record .rt", heroNames: ".p-record .label", heroSub: ".p-record .rvn", heroDate: ".p-record .rd" },
+  magazine: { heroTitle: ".m-mast", heroNames: ".m-big", heroSub: ".m-small, .m-issue", heroDate: ".m-foot" },
+  bookcover: { heroTitle: ".bk-title", heroNames: ".bk-meta, .bk-foot", heroSub: ".bk-sub", heroDate: ".bk-by" }
+};
+const OTHER_TEXT = { secEn: ".sec-en, .h-bar .bk-s", secKo: ".sec-ko, .h-bar .bk-t", body: "#app > section.sec" };
+const FONT_GROUP_NAMES = { script: "필기체", display: "영문 세리프", body: "한글", hand: "손글씨" };
+export const fontByKey = (k) => { const [g, n] = String(k || "").split(":"); return (FONTS[g] || {})[n] || null; };
+export const FONT_CHOICES = [["", "디자인 기본 글꼴"], ...Object.entries(FONTS).flatMap(([g, list]) => Object.entries(list).map(([n, f]) => [g + ":" + n, `[${FONT_GROUP_NAMES[g]}] ${f.label}`]))];
+// 설정 → CSS 규칙 문자열 (글꼴 바꾼 것 / 크기 바꾼 것만)
+export function textStyleCss(c) {
+  const T = c.textStyle || {}, sels = { ...(HERO_TEXT[c.hero && c.hero.preset] || HERO_TEXT.script), ...OTHER_TEXT };
+  const base = { hero: "var(--ts-hero, 1)", head: "var(--ts-head, 1)", body: "var(--ts-body, 1)" };
+  let css = "";
+  TEXT_ROLES.forEach(([id, , kind]) => {
+    const t = T[id] || {}, sel = sels[id]; if (!sel) return;
+    const f = fontByKey(t.font), k = Math.max(50, Math.min(200, Number(t.size) || 100)) / 100;
+    const list = sel.split(",").map((x) => x.trim());
+    if (f) css += id === "body" ? `#app { --f-body: ${f.css}; font-family: ${f.css}; }\n` : `${list.map((x) => `${x}, ${x} *`).join(", ")} { font-family: ${f.css} !important; }\n`;
+    if (k !== 1) css += `${sel} { --ts: calc(${base[kind]} * ${k}); }\n`;
+  });
+  return css;
+}
+
+export function fontHrefs(theme, extra) {
+  const picks = [FONTS.script[theme.scriptFont], FONTS.display[theme.displayFont], FONTS.body[theme.bodyFont], FONTS.hand[theme.handFont], ...(extra || []).map(fontByKey)].filter(Boolean)
+    .filter((f, i, a) => a.indexOf(f) === i);
   const g = picks.filter((f) => f.g).map((f) => "family=" + f.g);
   const hrefs = picks.filter((f) => f.href).map((f) => f.href);
   if (g.length) hrefs.unshift("https://fonts.googleapis.com/css2?" + g.join("&") + "&display=swap");

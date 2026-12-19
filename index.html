@@ -578,7 +578,7 @@
   </script>
 
   <script type="module">
-    import { FIREBASE_CONFIG, SDK, KAKAO_JS_KEY, DEFAULT_CONFIG, FONTS, merge, fetchSavedConfig, fontHrefs, resolvePalette, fullOrder } from './common.js?v=4';
+    import { FIREBASE_CONFIG, SDK, KAKAO_JS_KEY, DEFAULT_CONFIG, FONTS, merge, fetchSavedConfig, fontHrefs, resolvePalette, fullOrder, textStyleCss } from './common.js?v=5';
 
     const $ = (id) => document.getElementById(id);
     const PREVIEW = new URLSearchParams(location.search).has('preview');
@@ -637,13 +637,16 @@
       r.setProperty('--f-hand', (FONTS.hand[c.theme.handFont] || FONTS.hand.gaegu).css);
       r.setProperty('--paper', pal.paper || pal.surface);
       const ty = c.type || {}, pc = (v, lo, hi) => { v = Number(v); return (v >= lo && v <= hi ? v : 100) / 100; }, mv = (v, m) => Math.max(-m, Math.min(m, Number(v) || 0));
-      r.setProperty('--ts', pc(ty.body, 80, 130)); r.setProperty('--ts-head', pc(ty.heading, 70, 140)); r.setProperty('--ts-hero', pc(ty.hero, 70, 140));
+      r.setProperty('--ts', pc(ty.body, 80, 130)); r.setProperty('--ts-body', pc(ty.body, 80, 130)); r.setProperty('--ts-head', pc(ty.heading, 70, 140)); r.setProperty('--ts-hero', pc(ty.hero, 70, 140));
       r.setProperty('--hx', mv(ty.heroX, 60) + 'px'); r.setProperty('--hy', mv(ty.heroY, 160) + 'px');
-      const key = [c.theme.scriptFont, c.theme.displayFont, c.theme.bodyFont, c.theme.handFont].join('|');
+      const extra = Object.values(c.textStyle || {}).map((t) => t && t.font).filter(Boolean);
+      let ts = document.getElementById('text-style'); if (!ts) { ts = document.createElement('style'); ts.id = 'text-style'; document.head.appendChild(ts); }
+      ts.textContent = textStyleCss(c);
+      const key = fontHrefs(c.theme, extra).join('|');
       if (key !== fontKey) {
         fontKey = key;
         document.querySelectorAll('link[data-font]').forEach((l) => l.remove());
-        fontHrefs(c.theme).forEach((h) => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; l.dataset.font = '1'; document.head.appendChild(l); });
+        fontHrefs(c.theme, extra).forEach((h) => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; l.dataset.font = '1'; document.head.appendChild(l); });
       }
       document.body.classList.toggle('no-reveal', !c.effects.reveal);
       document.body.classList.toggle('rv-normal', c.effects.speed === 'normal');

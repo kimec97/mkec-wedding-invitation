@@ -199,7 +199,7 @@
   <div class="toast" id="toast"></div>
 
   <script type="module">
-    import { FIREBASE_CONFIG, ADMIN_EMAILS, SDK, DEFAULT_CONFIG, FONTS, PALETTES, PRESETS, DESIGN_OPTIONS, THEMES, merge, getPath, setPath, fetchSavedConfig, resolvePalette, deriveColors, fullOrder, SECTION_LABELS } from './common.js?v=4';
+    import { FIREBASE_CONFIG, ADMIN_EMAILS, SDK, DEFAULT_CONFIG, FONTS, PALETTES, PRESETS, DESIGN_OPTIONS, THEMES, merge, getPath, setPath, fetchSavedConfig, resolvePalette, deriveColors, fullOrder, SECTION_LABELS, TEXT_ROLES, HERO_TEXT, FONT_CHOICES } from './common.js?v=5';
 
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -332,6 +332,19 @@
         R('type.heroX', '메인 화면 글자 좌우 이동', -60, 60, 'px'),
         R('type.heroY', '메인 화면 글자 위아래 이동', -160, 160, 'px'),
         X((b) => { b.innerHTML = '<button type="button" class="b sm">크기·위치 모두 기본으로</button>'; b.firstChild.onclick = () => { cfg.type = { body: 100, heading: 100, hero: 100, heroX: 0, heroY: 0 }; changed(); build(); toast('기본으로 되돌렸습니다'); }; }),
+        X((b) => {
+          b.innerHTML = '<p class="lbl" style="margin-top:10px">글자별 글꼴·크기</p><p class="hint">메인 화면 항목은 지금 고른 메인 디자인에 있는 글자만 보입니다. 글꼴을 "디자인 기본"으로 두면 원래 디자인 그대로입니다. 크기는 위 전체 크기에 곱해집니다(50~200%).</p>';
+          if (!cfg.textStyle) cfg.textStyle = {};
+          const hs = HERO_TEXT[cfg.hero.preset] || HERO_TEXT.script;
+          TEXT_ROLES.forEach(([id, label, kind]) => {
+            if (kind === 'hero' && !hs[id]) return;
+            if (!cfg.textStyle[id]) cfg.textStyle[id] = { font: '', size: 100 };
+            b.appendChild(fieldEl(ROW(S(`textStyle.${id}.font`, label + ' 글꼴', FONT_CHOICES), R(`textStyle.${id}.size`, '크기', 50, 200, '%'))));
+          });
+          const rs = document.createElement('button'); rs.type = 'button'; rs.className = 'b sm'; rs.style.marginTop = '8px'; rs.textContent = '글자별 글꼴·크기 모두 기본으로';
+          rs.onclick = () => { Object.values(cfg.textStyle).forEach((t) => { t.font = ''; t.size = 100; }); changed(); build(); toast('기본으로 되돌렸습니다'); };
+          b.appendChild(rs);
+        }),
         X((b) => { b.innerHTML = '<p class="lbl" style="margin-top:6px">섹션 제목 문구 (비우면 기본 문구)</p>'; }),
         ...[['calendar', '달력', 'Wedding Day', ''], ['location', '오시는 길', 'Location', '오시는 길'], ['accounts', '마음 전하실 곳', 'With Heart', '마음 전하실 곳'], ['rsvp', '참석 의사', 'R.S.V.P', '참석 의사 전달'], ['snap', '스냅 공유', 'Snap Sharing', ''], ['guestbook', '방명록', 'Guestbook', '축하 메시지'], ['share', '공유 버튼', 'Share', '']]
           .map(([id, n, en, ko]) => ROW(T(`titles.${id}.en`, n + ' · 영문', { hint: '기본 ' + en }), T(`titles.${id}.ko`, n + ' · 한글', { hint: '기본 ' + (ko || '없음') })))] },
