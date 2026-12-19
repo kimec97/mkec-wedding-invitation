@@ -360,7 +360,7 @@
   </script>
 
   <script type="module">
-    import { FIREBASE_CONFIG, ADMIN_EMAILS, SDK, DEFAULT_CONFIG, FONTS, PALETTES, merge, fetchSavedConfig, fontHrefs } from './common.js';
+    import { FIREBASE_CONFIG, ADMIN_EMAILS, SDK, KAKAO_JS_KEY, DEFAULT_CONFIG, FONTS, PALETTES, merge, fetchSavedConfig, fontHrefs } from './common.js';
 
     const $ = (id) => document.getElementById(id);
     const PREVIEW = new URLSearchParams(location.search).has('preview');
@@ -570,7 +570,7 @@
     function tailHTML(c) {
       const G = c.couple.groom, B = c.couple.bride;
       return `${c.sections.share ? `<section class="sec alt" id="sec-share">${head('Share', '')}
-          <div class="share rv" data-rv="up"><button class="btn" id="share-link">링크 복사</button><button class="btn" id="share-native">공유하기</button></div></section>` : ''}
+          <div class="share rv" data-rv="up">${KAKAO_JS_KEY ? '<button class="btn solid" id="share-kakao">카카오톡 공유</button>' : ''}<button class="btn" id="share-link">링크 복사</button><button class="btn" id="share-native">공유하기</button></div></section>` : ''}
         <section class="sec" id="sec-closing">
           <p class="closing-script rv" data-rv="blur">${esc(c.closing.script)}</p>
           <p class="closing-msg rv" data-rv="up">${esc(c.closing.message)}</p>
@@ -603,8 +603,31 @@
       document.querySelectorAll('[data-copy]').forEach((b) => b.onclick = () => copy(b.dataset.copy, b.dataset.label));
       const ro = $('rsvp-open'); if (ro) ro.onclick = openRsvp;
       const sl = $('share-link'); if (sl) sl.onclick = () => copy(location.href.split('?')[0], '링크가');
+      const sk = $('share-kakao'); if (sk) sk.onclick = () => shareKakao(c);
       const sn = $('share-native');
       if (sn) { sn.hidden = !navigator.share; sn.onclick = () => navigator.share({ title: document.title, url: location.href.split('?')[0] }).catch(() => {}); }
+    }
+
+    // ---------- 카카오톡 공유 ----------
+    async function shareKakao(c) {
+      try {
+        if (!window.Kakao) await new Promise((r, j) => { const s = document.createElement('script'); s.src = 'https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js'; s.integrity = 'sha384-v6JKY3z4FUkWq21oZDHZe74YvuPk/WUrVLrDHTBojHXClOSa3iXy7sCXPY1jkFbj'; s.crossOrigin = 'anonymous'; s.onload = r; s.onerror = j; document.head.appendChild(s); });
+        if (!Kakao.isInitialized()) Kakao.init(KAKAO_JS_KEY);
+        const w = when(c.wedding), url = location.origin + location.pathname;
+        const img = new URL(c.hero.image, url).href;
+        Kakao.Share.sendDefault({
+          objectType: 'location',
+          address: c.wedding.address,
+          addressTitle: c.wedding.venue + ' ' + c.wedding.hall,
+          content: {
+            title: c.couple.groom.name + ' ♥ ' + c.couple.bride.name + ' 결혼합니다',
+            description: w.ko + '\n' + c.wedding.venue + ' ' + c.wedding.hall,
+            imageUrl: img, imageWidth: 800, imageHeight: 1000,
+            link: { mobileWebUrl: url, webUrl: url }
+          },
+          buttonTitle: '청첩장 보기'
+        });
+      } catch (e) { console.error(e); toast('카카오톡 공유를 열지 못했습니다'); }
     }
 
     function initReveal() {

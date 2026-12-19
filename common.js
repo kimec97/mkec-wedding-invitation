@@ -16,6 +16,9 @@ export const ADMIN_EMAILS = ["eunlove13@gmail.com"];
 
 export const SDK = "https://www.gstatic.com/firebasejs/10.14.1/";
 
+// 카카오톡 공유 (카카오디벨로퍼스 앱 1701751의 JavaScript 키. 등록된 도메인에서만 동작하므로 공개되어도 괜찮습니다)
+export const KAKAO_JS_KEY = "b93df19cce1110808ca334e6da4e07b7";
+
 // ---------- 기본 설정값 (편집기에서 저장한 값이 없을 때 사용) ----------
 export const DEFAULT_CONFIG = {
   theme: { palette: "ivory", scriptFont: "pinyon", displayFont: "cormorant", bodyFont: "gowun" },
