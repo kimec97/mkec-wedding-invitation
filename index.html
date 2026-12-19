@@ -3,14 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex, nosnippet" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, noimageindex" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>김은찬 ♥ 예비신부 결혼합니다</title>
 
   <!-- 카카오톡 공유 시 미리보기 (Open Graph) -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="우리 결혼합니다" />
   <meta property="og:description" content="2027년 5월 어느 날, 소중한 분들을 초대합니다." />
-  <meta property="og:image" content="https://kimec97.github.io/wedding-test/images/main.jpg" />
-  <meta property="og:url" content="https://kimec97.github.io/wedding-test/" />
+  <meta property="og:image" content="https://kimec97.github.io/mkec-wedding-invitation/images/main.jpg" />
+  <meta property="og:url" content="https://kimec97.github.io/mkec-wedding-invitation/" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -270,6 +273,7 @@
       border: 1px solid #d9b3ac; color: #b5483b; background: #fff;
       border-radius: 6px; cursor: pointer; font-family: inherit;
     }
+    .gb-loading { text-align: center; color: var(--muted); font-size: 13px; padding: 12px 0; }
     .gb-empty { text-align: center; color: var(--muted); font-size: 13px; padding: 12px 0; }
     .gb-more {
       margin-top: 14px; width: 100%; padding: 11px;
@@ -288,6 +292,14 @@
       border-radius: 6px; padding: 4px 10px; font-size: 11px; cursor: pointer; font-family: inherit;
     }
     .test-note { font-size: 11px; color: #b5483b; margin-bottom: 10px; }
+
+    /* 사진 저장 방지 (길게 누르기, 드래그, 선택 차단) */
+    img {
+      -webkit-user-drag: none;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
 
     footer {
       padding: 28px 24px 40px;
@@ -368,7 +380,7 @@
         <button type="submit" id="gb-submit">메시지 남기기</button>
         <div class="gb-status" id="gb-status" role="status"></div>
       </form>
-      <ul class="guestbook-list" id="guestbook-list"></ul>
+      <ul class="guestbook-list" id="guestbook-list"><li class="gb-loading">방명록을 불러오는 중...</li></ul>
       <button type="button" class="gb-more" id="gb-more" hidden>메시지 더보기</button>
     </section>
 
@@ -476,6 +488,12 @@
       });
       window.addEventListener('resize', () => { if (lb.classList.contains('open')) lbGo(lbCur, false); goTo(cur, false); });
     })();
+  </script>
+
+  <script>
+    // 사진 저장 방지: 우클릭, 길게 누르기 메뉴, 드래그 차단 (스크린샷까지 막을 수는 없습니다)
+    document.addEventListener('contextmenu', function (e) { if (e.target.tagName === 'IMG') e.preventDefault(); });
+    document.addEventListener('dragstart', function (e) { if (e.target.tagName === 'IMG') e.preventDefault(); });
   </script>
 
   <script type="module">
@@ -598,7 +616,7 @@
         import(base + 'firebase-app.js'), import(base + 'firebase-firestore.js'), import(base + 'firebase-auth.js')
       ]);
       const a = app.initializeApp(FIREBASE_CONFIG);
-      const db = fs.getFirestore(a), auth = au.getAuth(a);
+      const db = fs.initializeFirestore(a, { experimentalAutoDetectLongPolling: true }), auth = au.getAuth(a);
       const col = fs.collection(db, 'guestbook');
       let unsub = null;
 
@@ -612,7 +630,7 @@
               return { id: d.id, name: x.name, message: x.message, date: x.createdAt ? x.createdAt.toDate() : null };
             });
             render(items, snap.docs.length >= size);
-          }, (err) => { console.error(err); setStatus('방명록을 불러오지 못했습니다.', true); });
+          }, (err) => { console.error(err); list.innerHTML = '<li class="gb-empty">방명록을 불러오지 못했습니다. 새로고침해 주세요.</li>'; setStatus('방명록을 불러오지 못했습니다.', true); });
         },
         add(name, message) {
           return fs.addDoc(col, { name, message, createdAt: fs.serverTimestamp() });
