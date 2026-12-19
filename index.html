@@ -532,16 +532,18 @@
     .bb-tag { margin-top: 18px; color: var(--accent); font-weight: 700; font-size: calc(15px * var(--ts, 1)); line-height: 1.7; white-space: pre-line; }
     .bb-blurb { margin-top: 14px; font-size: calc(13.5px * var(--ts, 1)); line-height: 1.95; color: #333; white-space: pre-line; text-align: justify; padding-bottom: 20px; border-bottom: 1px solid #ccc; }
     .bb-quotes { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; font-size: calc(13px * var(--ts, 1)); color: #444; line-height: 1.8; }
-    .bb-quotes li { padding-left: 18px; position: relative; }
+    .bb-quotes:not(.stack) li { padding-left: 18px; position: relative; }
     .bb-rec { margin-top: 18px; }
     .bb-rec-t { font-size: calc(11px * var(--ts, 1)); letter-spacing: .4em; color: #888; margin-bottom: 8px; }
     .bb-rec .stack { display: grid; }
-    .bb-rec .stack > li { grid-area: 1 / 1; opacity: 0; transition: opacity .7s ease; pointer-events: none; }
-    .bb-rec .stack > li.on { opacity: 1; pointer-events: auto; }
-    .bb-rec .stack .q { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line; }
+    .bb-rec .stack > ul { grid-area: 1 / 1; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; align-content: start; opacity: 0; transition: opacity .7s ease; pointer-events: none; }
+    .bb-rec .stack > ul.on { opacity: 1; pointer-events: auto; }
+    .bb-rec .stack li { padding-left: 18px; position: relative; }
+    .bb-rec .stack li::before { content: '▶'; position: absolute; left: 0; font-size: 9px; top: 5px; color: #666; }
+    .bb-rec .stack .q { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line; }
     .bb-rec-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: calc(12px * var(--ts, 1)); color: #888; }
     .bb-rec-nav button { font: inherit; color: #333; background: none; border: 0; border-bottom: 1px solid #333; padding: 2px 0; cursor: pointer; letter-spacing: .08em; }
-    .bb-quotes li::before { content: '▶'; position: absolute; left: 0; font-size: 9px; top: 4px; color: #666; }
+    .bb-quotes:not(.stack) li::before { content: '▶'; position: absolute; left: 0; font-size: 9px; top: 4px; color: #666; }
     .bb-quotes small { color: #888; margin-left: 4px; }
     .bb-code { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 30px; }
     .bb-code .bc { width: 150px; height: 56px; color: #111; background: #fff; }
@@ -1157,14 +1159,14 @@
       const box = $('bb-rec'); clearInterval(recTimer); if (!box || !cfg) return;
       const F = cfg.frame || {}, D = frameData(cfg);
       const stat = String(D.quotes || '').split('\n').map((l) => l.split('|').map((x) => x.trim())).filter((q) => q[0]);
-      const gb = (F.recFrom !== 'static' ? (lastItems || []) : []).filter((i) => i && i.message).slice(0, 3).map((i) => [i.message, i.name]);
-      const list = gb.length ? gb : stat.slice(0, 3);
+      const gb = (F.recFrom !== 'static' ? (lastItems || []) : []).filter((i) => i && i.message).slice(0, 9).map((i) => [i.message, i.name]);
+      const list = gb.length ? gb : stat.slice(0, 9), pages = []; for (let i = 0; i < list.length; i += 3) pages.push(list.slice(i, i + 3));
       if (!list.length) { box.innerHTML = ''; return; }
       const nextTxt = (F.recNextText || '').trim() || '다음 ›';
       box.innerHTML = `<p class="bb-rec-t">${esc((F.recTitle || '').trim() || '추천사')}</p>
-        <ul class="bb-quotes stack">${list.map(([t, n], i) => `<li class="${i === 0 ? 'on' : ''}"><span class="q">${esc(t)}</span>${n ? `<small>— ${esc(n)}</small>` : ''}</li>`).join('')}</ul>
-        ${list.length > 1 ? `<div class="bb-rec-nav"><span class="cnt">1 / ${list.length}</span>${F.recNext !== false ? `<button type="button" class="rec-next">${esc(nextTxt)}</button>` : '<span></span>'}</div>` : ''}`;
-      const lis = [...box.querySelectorAll('.stack > li')], cnt = box.querySelector('.cnt');
+        <div class="bb-quotes stack">${pages.map((pg, i) => `<ul class="${i === 0 ? 'on' : ''}">${pg.map(([t, n]) => `<li><span class="q">${esc(t)}</span>${n ? `<small>— ${esc(n)}</small>` : ''}</li>`).join('')}</ul>`).join('')}</div>
+        ${pages.length > 1 ? `<div class="bb-rec-nav"><span class="cnt">1 / ${pages.length}</span>${F.recNext !== false ? `<button type="button" class="rec-next">${esc(nextTxt)}</button>` : '<span></span>'}</div>` : ''}`;
+      const lis = [...box.querySelectorAll('.stack > ul')], cnt = box.querySelector('.cnt');
       recIdx = 0; if (lis.length < 2) return;
       const go = (n) => { recIdx = (n + lis.length) % lis.length; lis.forEach((l, i) => l.classList.toggle('on', i === recIdx)); if (cnt) cnt.textContent = (recIdx + 1) + ' / ' + lis.length; };
       const start = () => { clearInterval(recTimer); recTimer = setInterval(() => go(recIdx + 1), 5500); };

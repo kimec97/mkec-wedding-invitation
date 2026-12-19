@@ -848,7 +848,7 @@
         box.appendChild(fieldEl(ROW(C('frame.toc', '맨 앞 목차 보이기'), C('frame.back', '맨 뒤 뒷표지 보이기'))));
         if (kind === 'book') {
           const rh = document.createElement('p'); rh.className = 'lbl'; rh.style.marginTop = '8px'; rh.textContent = '뒷표지 추천사'; box.appendChild(rh);
-          box.appendChild(fieldEl(S('frame.recFrom', '추천사 내용', [['guestbook', '실제 방명록 최신 글 3개 (자동으로 넘어감)'], ['static', '아래 "추천사" 칸에 직접 쓴 문구']])));
+          box.appendChild(fieldEl(S('frame.recFrom', '추천사 내용', [['guestbook', '실제 방명록 최신 글 (3개씩 자동으로 넘어감)'], ['static', '아래 "추천사" 칸에 직접 쓴 문구']])));
           box.appendChild(fieldEl(ROW(T('frame.recTitle', '추천사 제목', { hint: '기본: 추천사' }), T('frame.recNextText', '넘기기 버튼 글자', { hint: '기본: 다음 ›' }))));
           box.appendChild(fieldEl(C('frame.recNext', '넘기기 버튼 보이기 (끄면 자동으로만 넘어감)')));
           box.appendChild(fieldEl(C('frame.story', '차례 다음에 본문 페이지(소설 첫 장) 넣기')));
