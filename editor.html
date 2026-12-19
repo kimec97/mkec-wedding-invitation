@@ -48,6 +48,12 @@
     .rng { display: flex; align-items: center; gap: 10px; }
     .rng input { flex: 1; accent-color: var(--accent); }
     .rng output { width: 42px; text-align: right; font-size: 12px; color: var(--muted); }
+    .stp { display: flex; align-items: center; gap: 4px; margin-top: 5px; }
+    .stp button { width: 34px; height: 34px; border: 1px solid var(--line); background: #fff; border-radius: 8px; font-size: 16px; line-height: 1; cursor: pointer; }
+    .stp button:hover { border-color: var(--accent); color: var(--accent); }
+    .stp input { width: 72px; height: 34px; text-align: center; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; }
+    .stp .u { font-size: 12px; color: var(--muted); min-width: 18px; }
+    .stp small { margin-left: 8px; font-size: 11px; color: #aaa; }
     .hint { font-size: 12px; color: var(--muted); line-height: 1.6; background: #faf8f5; border: 1px dashed var(--line); border-radius: 8px; padding: 10px 12px; }
     .hint b { color: var(--text); }
 
@@ -182,9 +188,9 @@
     <div class="cm-box">
       <div class="cm-head"><b>사진 위치·크기 (크롭)</b><button class="b sm" id="cm-x" type="button">닫기</button></div>
       <div class="cm-stage"><div class="cm-frame" id="cm-frame"><img id="cm-img" alt="" draggable="false"></div></div>
-      <p class="hint">사진을 <b>드래그</b>해서 보여줄 부분을 맞추고, 아래에서 <b>확대</b>하세요. 같은 사진은 청첩장 어디서든 이 위치로 보입니다. 아래 비율 버튼은 어떻게 보일지 확인용입니다.</p>
+      <p class="hint">아래 <b>화살표</b>로 보여줄 부분을 옮기고 <b>확대</b> 숫자를 조절하세요. (사진을 끌어서 옮겨도 됩니다) 같은 사진은 청첩장 어디서든 이 위치로 보입니다. 아래 비율 버튼은 어떻게 보일지 확인용입니다.</p>
       <div class="cm-ratios" id="cm-ratios"></div>
-      <div class="rng"><span style="font-size:12px;color:var(--muted)">확대</span><input type="range" id="cm-z" min="100" max="300" value="100"><output id="cm-zo">100%</output></div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:12px;color:var(--muted)">확대</span><span id="cm-zs"></span><span style="font-size:12px;color:var(--muted);margin-left:8px">위치</span><span class="stp" style="margin:0"><button type="button" data-m="-5,0" title="왼쪽">←</button><button type="button" data-m="0,-5" title="위">↑</button><button type="button" data-m="0,5" title="아래">↓</button><button type="button" data-m="5,0" title="오른쪽">→</button></span><input type="hidden" id="cm-z"><output id="cm-zo" hidden></output></div>
       <div class="cm-acts"><button class="b sm" id="cm-center" type="button">가운데로</button><button class="b sm danger" id="cm-clear" type="button">크롭 해제</button><button class="b primary" id="cm-ok" type="button">적용</button></div>
     </div>
   </div>
@@ -261,6 +267,17 @@
     const C = (path, label) => ({ t: 'check', path, label });
     const S = (path, label, opts, o = {}) => ({ t: 'select', path, label, opts, ...o });
     const R = (path, label, min, max, unit) => ({ t: 'range', path, label, min, max, unit });
+    // 숫자 조절칸: « ‹ [숫자] › »  (‹ › 는 1씩, « » 는 10씩, 숫자 직접 입력 가능, 범위 밖 값은 자동으로 맞춤)
+    function stepper(v0, min, max, unit, onSet) {
+      const w = document.createElement('div'); w.className = 'stp';
+      w.innerHTML = `<button type="button" data-d="-10" title="10 줄이기">«</button><button type="button" data-d="-1" title="1 줄이기">‹</button><input type="number" inputmode="numeric" min="${min}" max="${max}" step="1" value="${v0}"><span class="u">${esc(unit)}</span><button type="button" data-d="1" title="1 늘리기">›</button><button type="button" data-d="10" title="10 늘리기">»</button><small>${min}~${max}</small>`;
+      const inp = w.querySelector('input');
+      const set = (v) => { v = Math.round(Number(v)); if (!isFinite(v)) v = v0; v = Math.max(min, Math.min(max, v)); inp.value = v; onSet(v); };
+      w.querySelectorAll('button').forEach((b) => b.onclick = () => set(Number(inp.value) + Number(b.dataset.d)));
+      inp.addEventListener('change', () => set(inp.value));
+      inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); set(inp.value); } });
+      return w;
+    }
     const H = (label) => ({ t: 'sub', label });
     const ROW = (...fields) => ({ t: 'row', fields });
     const X = (fn) => ({ t: 'custom', fn });
@@ -372,10 +389,7 @@
       if (f.t === 'textarea') { inp = document.createElement('textarea'); inp.value = val ?? ''; }
       else if (f.t === 'select') { inp = document.createElement('select'); inp.innerHTML = f.opts.map(([v, t]) => `<option value="${v}" ${v === val ? 'selected' : ''}>${esc(t)}</option>`).join(''); }
       else if (f.t === 'range') {
-        const w = document.createElement('div'); w.className = 'rng';
-        w.innerHTML = `<input type="range" min="${f.min}" max="${f.max}" value="${Number(val) || 0}"><output>${Number(val) || 0}${f.unit}</output>`;
-        const r = w.querySelector('input'); r.oninput = () => { w.querySelector('output').textContent = r.value + f.unit; setPath(cfg, f.path, Number(r.value)); changed(); };
-        l.appendChild(w); return l;
+        l.appendChild(stepper(Number(val) || 0, f.min, f.max, f.unit, (v) => { setPath(cfg, f.path, v); changed(); })); return l;
       } else { inp = document.createElement('input'); inp.type = f.type || 'text'; inp.value = val ?? ''; if (f.list) inp.setAttribute('list', f.list); }
       inp.className = 'in';
       inp.addEventListener(f.t === 'select' ? 'change' : 'input', () => { setPath(cfg, f.path, inp.value); changed(); if (sample) paintSample(); });
@@ -556,7 +570,7 @@
       function paint() {
         const st = cmState; img.style.objectPosition = st.x + '% ' + st.y + '%';
         img.style.scale = st.z > 1 ? String(st.z) : ''; img.style.transformOrigin = st.x + '% ' + st.y + '%';
-        zr.value = Math.round(st.z * 100); $('cm-zo').textContent = Math.round(st.z * 100) + '%';
+        zr.value = Math.round(st.z * 100); const zi = $('cm-zs').querySelector('input'); if (zi) zi.value = Math.round(st.z * 100);
       }
       cmState.layout = layout; cmState.paint = paint;
       const chips = $('cm-ratios'); chips.innerHTML = '';
@@ -583,7 +597,9 @@
       });
       const end = () => { drag = null; };
       frame.addEventListener('pointerup', end); frame.addEventListener('pointercancel', end);
-      $('cm-z').oninput = (e) => { if (!cmState) return; cmState.z = Number(e.target.value) / 100; cmState.paint(); };
+      $('cm-zs').appendChild(stepper(100, 100, 300, '%', (v) => { if (!cmState) return; cmState.z = v / 100; cmState.paint(); }));
+      // 화살표: 보이는 사진을 그 방향으로 5%씩 옮김
+      document.querySelectorAll('#cm [data-m]').forEach((b) => b.onclick = () => { if (!cmState) return; const [dx, dy] = b.dataset.m.split(',').map(Number); const cl = (v) => Math.max(0, Math.min(100, v)); cmState.x = cl(cmState.x - dx); cmState.y = cl(cmState.y - dy); cmState.paint(); });
       $('cm-center').onclick = () => { if (!cmState) return; cmState.x = 50; cmState.y = 50; cmState.z = 1; cmState.paint(); };
       const close = () => { $('cm').hidden = true; cmState = null; };
       $('cm-x').onclick = close;
