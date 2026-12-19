@@ -160,7 +160,7 @@
     .slider { position: relative; margin: 0 -28px; }
     .slider-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; gap: 10px; padding: 0 34px; }
     .slider-track::-webkit-scrollbar { display: none; }
-    .slide { flex: 0 0 100%; scroll-snap-align: center; aspect-ratio: 4/5; overflow: hidden; cursor: zoom-in; background: var(--line); }
+    .slide { flex: 0 0 100%; scroll-snap-align: center; aspect-ratio: var(--gr, 4/5); overflow: hidden; cursor: zoom-in; background: var(--line); }
     .slide img, .g-cell img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
     .slide:hover img { transform: scale(1.03); }
     .s-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(255,255,255,.75); color: #333; font-size: 16px; display: grid; place-items: center; }
@@ -170,7 +170,7 @@
     .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--line); transition: background .3s, transform .3s; }
     .dots i.on { background: var(--accent); transform: scale(1.2); }
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
-    .g-cell { aspect-ratio: 1; overflow: hidden; cursor: zoom-in; background: var(--line); }
+    .g-cell { aspect-ratio: var(--gr, 1); overflow: hidden; cursor: zoom-in; background: var(--line); }
     .g-more { margin-top: 18px; }
 
     /* ---------- 라이트박스 ---------- */
@@ -209,6 +209,11 @@
     .map { margin: 26px -28px 0; height: 240px; border: 0; width: calc(100% + 56px); filter: saturate(.85); }
     .map-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
     .map-btns a { font-size: 13px; padding: 11px 0; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; background: var(--surface); }
+    .map-btns a.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .map-img { display: block; position: relative; margin: 26px -28px 0; text-decoration: none; }
+    .map-img .im { aspect-ratio: 16/10; overflow: hidden; background: var(--line); }
+    .map-img img { width: 100%; height: 100%; object-fit: cover; }
+    .map-pin { position: absolute; right: 14px; bottom: 12px; font-size: 12px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.92); color: #222; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
     .transport { margin-top: 30px; text-align: left; display: grid; gap: 18px; }
     .transport dt { font-size: 14px; color: var(--accent); margin-bottom: 4px; }
     .transport dd { font-size: 14px; white-space: pre-line; line-height: 1.8; }
@@ -259,7 +264,6 @@
     .gb-name { font-size: 14px; }
     .gb-date { font-size: 11px; color: var(--muted); font-family: var(--f-display); letter-spacing: .06em; }
     .gb-msg { font-size: 14px; white-space: pre-wrap; word-break: break-word; line-height: 1.7; }
-    .gb-del { position: absolute; right: 12px; bottom: 10px; font-size: 11px; padding: 3px 9px; border-radius: 999px; border: 1px solid #c0645b; color: #c0645b; background: transparent; }
     .gb-empty, .gb-loading { text-align: center; color: var(--muted); font-size: 13px; padding: 14px 0; }
     .gb-more { margin-top: 14px; }
     .test-note { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
@@ -269,10 +273,6 @@
     .closing-script { font-family: var(--f-script); font-size: 52px; color: var(--accent); line-height: 1.2; }
     .closing-msg { margin-top: 14px; font-size: 14px; white-space: pre-line; }
     footer { padding: 40px 20px 56px; text-align: center; font-size: 11px; color: var(--muted); letter-spacing: .1em; }
-    footer button { background: none; border: 0; color: var(--muted); font-size: 11px; text-decoration: underline; margin-top: 10px; }
-    .admin-bar { display: none; margin-top: 10px; gap: 6px; justify-content: center; }
-    .admin-bar.show { display: flex; }
-    .admin-bar a, .admin-bar button { font-size: 11px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); text-decoration: none; background: var(--surface); color: var(--text); }
 
     /* ================= 디자인 조합 ================= */
     /* 섹션 제목 */
@@ -308,16 +308,17 @@
 
     /* 갤러리: 큰 사진+격자 / 폴라로이드 / 플레이어 */
     .feat { margin: 0 -28px; }
-    .feat-main { aspect-ratio: 4/5; overflow: hidden; cursor: zoom-in; margin-bottom: 4px; }
+    .feat-main { aspect-ratio: var(--gr, 4/5); overflow: hidden; cursor: zoom-in; margin-bottom: 4px; }
     .feat-main img { width: 100%; height: 100%; object-fit: cover; }
     .pola { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 14px 50px 28px; margin: 0 -28px; scrollbar-width: none; }
     .pola::-webkit-scrollbar { display: none; }
     .pola .pc { flex: 0 0 72%; scroll-snap-align: center; background: #fff; padding: 10px 10px 36px; box-shadow: 0 8px 24px rgba(0,0,0,.12); transform: rotate(var(--r)); cursor: zoom-in; }
-    .pola .pc img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+    .pola .pc .im { aspect-ratio: var(--gr, 1); overflow: hidden; }
+    .pola .pc img { width: 100%; height: 100%; object-fit: cover; }
     .player { background: var(--surface); border-radius: 22px; padding: 24px 20px; box-shadow: 0 10px 30px rgba(0,0,0,.06); }
     .player .np { font-family: var(--f-display); font-size: 11px; letter-spacing: .3em; color: var(--muted); }
     .player .pt { font-family: var(--f-display); font-size: 24px; margin: 2px 0 16px; }
-    .player .pf { aspect-ratio: 4/5; overflow: hidden; border-radius: 6px; position: relative; cursor: zoom-in; background: var(--line); }
+    .player .pf { aspect-ratio: var(--gr, 4/5); overflow: hidden; border-radius: 6px; position: relative; cursor: zoom-in; background: var(--line); }
     .player .pf img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s; }
     .player .pf img.on { opacity: 1; }
     .player .pmeta { display: flex; justify-content: space-between; font-family: var(--f-display); font-size: 11px; letter-spacing: .14em; color: var(--muted); margin-top: 16px; }
@@ -349,7 +350,8 @@
     /* 스냅 공유 */
     .snap-fan { position: relative; height: 220px; margin: 6px 0 28px; }
     .snap-fan .pc { position: absolute; top: 10px; left: 50%; width: 46%; background: #fff; padding: 7px 7px 24px; box-shadow: 0 8px 22px rgba(0,0,0,.14); }
-    .snap-fan .pc img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+    .snap-fan .pc .im { aspect-ratio: 1; overflow: hidden; }
+    .snap-fan .pc img { width: 100%; height: 100%; object-fit: cover; }
     .snap-fan .pc:nth-child(1) { transform: translateX(-112%) rotate(-9deg); top: 30px; }
     .snap-fan .pc:nth-child(2) { transform: translateX(-50%); z-index: 2; }
     .snap-fan .pc:nth-child(3) { transform: translateX(12%) rotate(8deg); top: 30px; }
@@ -405,6 +407,83 @@
     .intro-ov .rec { width: 250px; }
     .intro-ov.opening .rec .disc { animation-duration: 1.6s; }
 
+
+    /* ================= 갤러리 추가 배치 ================= */
+    .gal { text-align: left; }
+    .gal > .g-more { display: flex; margin: 18px auto 0; }
+    .grid.g2 { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .grid.g2 .g-cell { aspect-ratio: var(--gr, 4/5); }
+    .masonry { columns: 2; column-gap: 6px; }
+    .masonry .mc { break-inside: avoid; margin-bottom: 6px; overflow: hidden; cursor: zoom-in; background: var(--line); display: block; }
+    .masonry .mc img { width: 100%; height: auto; display: block; }
+    .mosaic { display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 132px; grid-auto-flow: dense; gap: 6px; }
+    .mosaic .mc { overflow: hidden; cursor: zoom-in; background: var(--line); }
+    .mosaic .mc img { width: 100%; height: 100%; object-fit: cover; }
+    .mosaic .mc:nth-child(6n+1), .mosaic .mc:nth-child(6n+4) { grid-row: span 2; }
+    .mosaic .mc:nth-child(6n+6) { grid-column: span 2; grid-row: span 2; }
+    /* 앨범: 종이 페이지에 사진 2장, 옆으로 넘김 */
+    .album { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 30px 22px; margin: 0 -28px; scrollbar-width: none; }
+    .album::-webkit-scrollbar { display: none; }
+    .apage { flex: 0 0 100%; scroll-snap-align: center; display: grid; gap: 16px; padding: 24px 22px 18px; border-radius: 3px 8px 8px 3px; text-align: center;
+      background: color-mix(in srgb, var(--surface) 55%, #eadfc8); box-shadow: 0 12px 26px rgba(0,0,0,.14), inset 8px 0 12px -8px rgba(0,0,0,.25); position: relative; }
+    .apage::before { content: ''; position: absolute; left: 10px; top: 14px; bottom: 14px; width: 2px; background: repeating-linear-gradient(180deg, rgba(0,0,0,.18) 0 6px, transparent 6px 14px); }
+    .apage .ph { position: relative; background: #fff; padding: 7px; box-shadow: 0 2px 8px rgba(0,0,0,.16); transform: rotate(var(--r, 0deg)); cursor: zoom-in; }
+    .apage .ph .im { aspect-ratio: var(--gr, 4/3); overflow: hidden; background: var(--line); }
+    .apage .ph img { width: 100%; height: 100%; object-fit: cover; }
+    .apage .ph::before, .apage .ph::after { content: ''; position: absolute; width: 18px; height: 18px; z-index: 2; background: #2a2622; }
+    .apage .ph::before { left: -2px; top: -2px; clip-path: polygon(0 0, 100% 0, 0 100%); }
+    .apage .ph::after { right: -2px; bottom: -2px; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+    .apage .pn { font-family: var(--f-hand); color: var(--muted); font-size: 15px; line-height: 1; }
+    /* 필름 스트립 */
+    .film { overflow-x: auto; margin: 0 -28px; scrollbar-width: none; }
+    .film::-webkit-scrollbar { display: none; }
+    .film-in { display: flex; gap: 8px; width: max-content; padding: 30px 18px;
+      background:
+        repeating-linear-gradient(90deg, transparent 0 8px, rgba(255,255,255,.88) 8px 16px, transparent 16px 26px) left 0 top 9px / 100% 9px no-repeat,
+        repeating-linear-gradient(90deg, transparent 0 8px, rgba(255,255,255,.88) 8px 16px, transparent 16px 26px) left 0 bottom 9px / 100% 9px no-repeat, #1a1816; }
+    .film .fc { flex: 0 0 210px; aspect-ratio: var(--gr, 3/4); overflow: hidden; cursor: zoom-in; border-radius: 2px; background: #333; }
+    .film .fc img { width: 100%; height: 100%; object-fit: cover; }
+    /* 북커버 모음: 사진 하나하나가 표지 */
+    .covers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 12px; }
+    .bkc { background: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.15); cursor: zoom-in; color: #111; text-align: left; }
+    .bkc .bi { aspect-ratio: var(--gr, 5/4); overflow: hidden; background: var(--line); }
+    .bkc .bi img { width: 100%; height: 100%; object-fit: cover; }
+    .bkc .bb { display: block; height: 7px; width: 58%; background: var(--bc); margin: 14px 0 10px 12px; }
+    .bkc .bt { font-family: var(--f-body); font-weight: 700; font-size: 20px; line-height: 1.1; padding: 0 12px; }
+    .bkc .bs { margin: 8px 0 0 12px; width: 58%; background: var(--bc); color: #fff; font-family: var(--f-display); font-size: 8px; letter-spacing: .1em; padding: 3px 6px; text-transform: uppercase; white-space: nowrap; overflow: hidden; }
+    .bkc .bf { text-align: center; font-family: var(--f-display); font-size: 7px; letter-spacing: .3em; color: #aaa; padding: 12px 0 10px; }
+
+    /* ================= 북커버 ================= */
+    .p-book { background: var(--page); color: #111; padding: 28px 22px 38px; }
+    .bk-card { background: #fff; box-shadow: 0 16px 36px rgba(0,0,0,.2); position: relative; padding-bottom: 6px; }
+    .bk-photo { position: relative; aspect-ratio: 1 / .9; overflow: hidden; background: var(--line); }
+    .bk-meta { display: flex; justify-content: space-between; padding: 12px 18px 0; font-family: var(--f-display); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: #777; }
+    .bk-bar { display: block; height: 12px; width: 60%; background: var(--accent); margin: 12px 0 16px 18px; transform-origin: left; }
+    .anim .bk-bar { animation: barGrow 1.3s var(--ease) both; animation-delay: .6s; }
+    @keyframes barGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .bk-title { font-family: var(--f-body); font-weight: 700; font-size: clamp(27px, 8.6vw, 36px); line-height: 1.2; padding: 0 18px; color: #111; letter-spacing: -.01em; word-break: keep-all; }
+    .bk-title span { color: var(--accent); font-weight: 400; margin: 0 .08em; }
+    .bk-sub { margin: 14px 0 0 18px; width: 60%; background: var(--accent); color: #fff; font-family: var(--f-display); font-size: 10px; letter-spacing: .14em; padding: 5px 10px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bk-by { padding: 12px 18px 0; font-size: 12px; line-height: 1.7; color: #555; }
+    .bk-foot { text-align: center; font-family: var(--f-display); font-size: 10px; letter-spacing: .34em; color: #aaa; padding: 26px 0 16px; }
+    /* 섹션 제목: 색 띠 */
+    .sec-head.h-bar { text-align: left; }
+    .h-bar .bk-bar { margin: 0 0 14px; }
+    .h-bar .bk-t { font-family: var(--f-body); font-weight: 700; font-size: 26px; line-height: 1.2; color: var(--text); letter-spacing: -.01em; }
+    .h-bar .bk-s { display: inline-block; margin-top: 10px; background: var(--accent); color: #fff; font-family: var(--f-display); font-size: 10px; letter-spacing: .16em; padding: 3px 10px; text-transform: uppercase; }
+
+    /* ================= 직접 추가한 섹션 ================= */
+    .cphoto { margin: 0 -28px; cursor: zoom-in; }
+    .cphoto.inset { margin: 0; }
+    .cphoto .im { aspect-ratio: var(--gr, 4/5); overflow: hidden; background: var(--line); }
+    .cphoto img { width: 100%; height: 100%; object-fit: cover; }
+    .cphoto figcaption { margin: 14px 28px 0; font-size: 13px; color: var(--muted); white-space: pre-line; }
+    .cphoto.inset figcaption { margin: 14px 0 0; }
+    .cquote { max-width: 320px; margin: 0 auto; }
+    .cquote .qm { display: block; font-family: var(--f-script); font-size: 70px; line-height: .7; color: var(--accent); }
+    .cquote p { font-size: 17px; line-height: 2; white-space: pre-line; }
+    .cquote cite { display: block; margin-top: 16px; font-style: normal; color: var(--muted); font-size: 13px; letter-spacing: .08em; }
+
     /* ---------- 떠 있는 요소 ---------- */
     #fx { position: fixed; inset: 0; pointer-events: none; z-index: 40; }
     .bgm-btn { position: fixed; z-index: 60; bottom: 18px; right: max(16px, calc(50vw - 240px + 16px)); width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.5); background: rgba(30,28,26,.62); display: grid; place-items: center; }
@@ -430,7 +509,8 @@
   <main class="wrap">
     <div id="app"></div>
 
-    <!-- 방명록 (실시간 동기화) -->
+    <!-- 방명록 (실시간 동기화). 평소에는 여기 보관해 두고, 섹션 순서에 맞춰 #app 안으로 옮깁니다 -->
+    <div id="gb-holder" hidden>
     <section class="sec" id="sec-guestbook">
       <div class="sec-head rv" data-rv="up" id="gb-head"><p class="sec-en">Guestbook</p><h2 class="sec-ko">축하 메시지</h2></div>
       <p class="test-note" id="test-note" hidden>미리보기 모드입니다. 여기서 쓴 메시지는 저장되지 않습니다.</p>
@@ -444,13 +524,10 @@
       <ul class="gb-list" id="gb-list"><li class="gb-loading">방명록을 불러오는 중...</li></ul>
       <button class="btn gb-more" id="gb-more" hidden>더보기</button>
     </section>
-
-    <div id="app-tail"></div>
+    </div>
 
     <footer>
       <p id="foot-names"></p>
-      <button id="admin-login" type="button">관리자</button>
-      <div class="admin-bar" id="admin-bar"><a href="editor.html">편집기 열기</a><button id="admin-logout" type="button">로그아웃</button></div>
     </footer>
   </main>
 
@@ -492,14 +569,24 @@
   </script>
 
   <script type="module">
-    import { FIREBASE_CONFIG, ADMIN_EMAILS, SDK, KAKAO_JS_KEY, DEFAULT_CONFIG, FONTS, PALETTES, merge, fetchSavedConfig, fontHrefs } from './common.js';
+    import { FIREBASE_CONFIG, SDK, KAKAO_JS_KEY, DEFAULT_CONFIG, FONTS, merge, fetchSavedConfig, fontHrefs, resolvePalette, fullOrder } from './common.js?v=4';
 
     const $ = (id) => document.getElementById(id);
     const PREVIEW = new URLSearchParams(location.search).has('preview');
+    const NOINTRO = new URLSearchParams(location.search).has('nointro');   // 편집기 옆 미리보기: 인트로 건너뜀
     let cfg = DEFAULT_CONFIG, overrides = {};
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const nl = (s) => esc(s).replace(/\n/g, '<br>');
     const src = (p) => esc(overrides[p] || p);
+    // ---- 사진 크롭: 초점(x,y %) + 확대(z). 편집기의 cfg.crops 에 사진 경로별로 저장 ----
+    const num = (v, d) => { v = Number(v); return Number.isFinite(v) ? v : d; };
+    function cropOf(p, fy) {
+      const k = (cfg.crops || {})[p];
+      if (k) return { x: num(k.x, 50), y: num(k.y, 50), z: Math.max(1, num(k.z, 1)) };
+      return { x: 50, y: fy == null ? 50 : fy, z: 1 };
+    }
+    function cropCss(p, fy) { const k = cropOf(p, fy); return 'object-position:' + k.x + '% ' + k.y + '%;' + (k.z > 1 ? 'scale:' + k.z + ';transform-origin:' + k.x + '% ' + k.y + '%;' : ''); }
+    const IMG = (p, o = {}) => `<img${o.cls ? ` class="${o.cls}"` : ''} src="${src(p)}" alt=""${o.loading ? ` loading="${o.loading}"` : ''} style="${cropCss(p, o.fy)}">`;
     const DOW_EN = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
     const DOW_KO = ['일', '월', '화', '수', '목', '금', '토'];
     const MON_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -533,14 +620,14 @@
     // ---------- 테마 적용 ----------
     let fontKey = '';
     function applyTheme(c) {
-      const pal = PALETTES[c.theme.palette] || PALETTES.ivory, r = document.documentElement.style;
+      const pal = resolvePalette(c.theme), r = document.documentElement.style;
       ['bg', 'surface', 'text', 'muted', 'accent', 'line', 'page'].forEach((k) => r.setProperty('--' + k, pal[k]));
       r.setProperty('--f-script', (FONTS.script[c.theme.scriptFont] || FONTS.script.pinyon).css);
       r.setProperty('--f-display', (FONTS.display[c.theme.displayFont] || FONTS.display.cormorant).css);
       r.setProperty('--f-body', (FONTS.body[c.theme.bodyFont] || FONTS.body.gowun).css);
       r.setProperty('--f-hand', (FONTS.hand[c.theme.handFont] || FONTS.hand.gaegu).css);
       r.setProperty('--paper', pal.paper || pal.surface);
-      const key = JSON.stringify(c.theme);
+      const key = [c.theme.scriptFont, c.theme.displayFont, c.theme.bodyFont, c.theme.handFont].join('|');
       if (key !== fontKey) {
         fontKey = key;
         document.querySelectorAll('link[data-font]').forEach((l) => l.remove());
@@ -555,7 +642,7 @@
     // ---------- HERO ----------
     function heroHTML(c) {
       const H = c.hero, G = c.couple.groom, B = c.couple.bride, w = when(c.wedding);
-      const img = `<img class="hero-img kb" src="${src(H.image)}" alt="" style="object-position:50% ${Number(H.focusY) || 40}%">`;
+      const img = IMG(H.image, { cls: 'hero-img kb', fy: Number(H.focusY) || 40 });
       const shade = `<div class="shade"></div>`;
       const st = `style="--shade:${(Number(H.shade) || 0) / 100}"`;
       switch (H.preset) {
@@ -597,7 +684,7 @@
             </div></section>`;
         case 'record':
           return `<section class="hero p-record">
-            <div class="rec rise" style="--d:.2s" id="hero-rec"><div class="sleeve"></div><div class="disc"><img src="${src(H.image)}" alt=""><div class="label">${esc(G.nameEn)}<br>&amp;<br>${esc(B.nameEn)}</div></div></div>
+            <div class="rec rise" style="--d:.2s" id="hero-rec"><div class="sleeve"></div><div class="disc">${IMG(H.image, { fy: Number(H.focusY) || 40 })}<div class="label">${esc(G.nameEn)}<br>&amp;<br>${esc(B.nameEn)}</div></div></div>
             <button class="rec-btn" id="rec-btn" aria-label="재생">&#10074;&#10074;</button>
             <p class="rt rise" style="--d:.8s">${esc(H.title)}</p>
             <p class="rd rise" style="--d:1.1s">${w.dot} &nbsp; ${w.t12}</p>
@@ -610,6 +697,19 @@
             <div class="m-lines rise" style="--d:1.2s"><p class="m-small">The wedding of</p><p class="m-big">${esc(G.nameEn)}<br>&amp; ${esc(B.nameEn)}</p><p class="m-small">${esc(H.subtitle)}</p></div>
             <div class="m-foot fade-in" style="--d:1.6s"><div class="m-date"><b>${w.md}</b><span>${w.dowEn} ${w.t12}</span></div><div class="m-barcode"></div></div>
           </section>`;
+        case 'bookcover': {
+          const ini = (n) => String(n || '').trim().charAt(0).toUpperCase();
+          return `<section class="hero p-book">
+            <div class="bk-card rise" style="--d:.15s">
+              <div class="bk-photo">${img}</div>
+              <div class="bk-meta fade-in" style="--d:.9s"><span>${esc(H.masthead || 'WEDDING')}</span><span>No. ${w.md.replace('.', '')}</span></div>
+              <i class="bk-bar"></i>
+              <h1 class="bk-title rise" style="--d:.7s">${esc(G.name)} <span>&amp;</span> ${esc(B.name)}</h1>
+              <p class="bk-sub fade-in" style="--d:1.1s">${esc(H.title)}</p>
+              <p class="bk-by fade-in" style="--d:1.3s">${w.ko}<br>${esc(c.wedding.venue)} ${esc(c.wedding.hall)}</p>
+              <p class="bk-foot">${esc(ini(G.nameEn))} ♥ ${esc(ini(B.nameEn))}</p>
+            </div></section>`;
+        }
         default:
           return `<section class="hero p-script" ${st}>${img}${shade}
             <div class="h-top fade-in" style="--d:1.8s"><span>${esc(G.nameEn)}</span><span>${esc(B.nameEn)}</span></div>
@@ -630,7 +730,10 @@
     }
 
     // ---------- 섹션들 ----------
-    const head = (en, ko) => `<div class="sec-head h-${cfg.design.heading} rv" data-rv="up"><p class="sec-en">${esc(en)}</p>${ko ? `<h2 class="sec-ko">${esc(ko)}</h2>` : ''}</div>`;
+    const headInner = (en, ko) => cfg.design.heading === 'bar'
+      ? `<i class="bk-bar"></i><h2 class="bk-t">${esc(ko || en)}</h2>${ko && en ? `<p class="bk-s">${esc(en)}</p>` : ''}`
+      : `${en ? `<p class="sec-en">${esc(en)}</p>` : ''}${ko ? `<h2 class="sec-ko">${esc(ko)}</h2>` : ''}`;
+    const head = (en, ko) => `<div class="sec-head h-${cfg.design.heading} rv" data-rv="up">${headInner(en, ko)}</div>`;
 
     function parentRow(p, sideLabel) {
       const late = (on) => on ? '<span class="late">故 </span>' : '';
@@ -654,14 +757,20 @@
       return `<div class="parents rv" data-rv="up">${parentRow(G, '신랑')}${parentRow(B, '신부')}</div>`;
     }
 
+    function summaryHTML(c) {
+      const w = when(c.wedding);
+      return `<section class="intro rv" data-rv="up" id="sec-summary"><p class="intro-names">${esc(c.couple.groom.name)}<span>&amp;</span>${esc(c.couple.bride.name)}</p>
+        <p class="intro-date">${w.ko}<br>${esc(c.wedding.venue)} ${esc(c.wedding.hall)}</p><div class="divider" style="margin-top:40px"></div></section>`;
+    }
+
     function greetingHTML(c) {
       const g = c.greeting, st = c.design.greeting, w = when(c.wedding);
       if (st === 'track') {
         const photo = c.gallery.images.filter(Boolean)[0] || c.hero.image;
-        return `<section class="sec alt" id="sec-greeting">
+        return `<section class="sec" id="sec-greeting">
           <div class="sec-head rv" data-rv="up"><p class="ribbon">${esc(g.trackTitle)}</p></div>
           <div class="track-bar rv" data-rv="fade"><span>00:01</span><i></i><span>${String(w.m).padStart(2, '0')}:${String(w.d).padStart(2, '0')}</span></div>
-          <div class="track-photo rv" data-rv="up"><img src="${src(photo)}" alt="" loading="lazy">${g.photoText ? `<p>${esc(g.photoText)}</p>` : ''}</div>
+          <div class="track-photo rv" data-rv="up">${IMG(photo, { loading: 'lazy' })}${g.photoText ? `<p>${esc(g.photoText)}</p>` : ''}</div>
           <p class="track-note rv" data-rv="fade">♪</p>
           <p class="greet-msg rv" data-rv="up">${nl(g.message)}</p>
           <p class="track-note rv" data-rv="fade">♬</p>
@@ -671,46 +780,67 @@
       const body = st === 'letter'
         ? `<div class="letter rv" data-rv="up">${String(g.message || '').split('\n').map((l) => `<span>${esc(l) || '&nbsp;'}</span>`).join('')}</div>`
         : `<p class="greet-msg rv" data-rv="up">${nl(g.message)}</p>`;
-      return `<section class="sec alt" id="sec-greeting">${head(g.label, g.title)}${body}${parentsHTML(c)}</section>`;
+      return `<section class="sec" id="sec-greeting">${head(g.label, g.title)}${body}${parentsHTML(c)}</section>`;
+    }
+
+    // ---------- 갤러리 (메인 갤러리와 직접 추가한 갤러리가 같은 코드를 씀) ----------
+    const GAL = {};   // 갤러리 id -> 사진 목록 (사진 팝업이 사용)
+    function galleryInner(gid, list, L, ratio, title) {
+      const imgs = (list || []).filter(Boolean); GAL[gid] = imgs;
+      if (!imgs.length) return '';
+      const cell = (cls, i, inner, extra = '') => `<div class="${cls} gi" data-g="${esc(gid)}" data-i="${i}" ${extra}>${inner}</div>`;
+      const im = (i, loading) => IMG(imgs[i], { loading: loading || 'lazy' });
+      const hid = (i, lim) => i >= lim ? 'hidden' : '';
+      const more = (n, lim) => n > lim ? '<button class="btn g-more" type="button">사진 더보기</button>' : '';
+      const wrap = (inner) => `<div class="gal" data-g="${esc(gid)}" data-l="${esc(L)}" style="${ratio ? '--gr:' + esc(ratio) + ';' : ''}">${inner}</div>`;
+      const dots = (n) => `<div class="s-meta"><span class="s-count">1 / ${n}</span><span class="dots">${Array.from({ length: n }, (_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</span></div>`;
+      const G = cfg.couple.groom, B = cfg.couple.bride;
+      switch (L) {
+        case 'featured': {
+          const rest = imgs.slice(1);
+          return wrap(`<div class="feat rv" data-rv="up">${cell('feat-main', 0, im(0, 'eager'))}${rest.length ? `<div class="grid">${rest.map((_, i) => cell('g-cell', i + 1, im(i + 1), hid(i, 9))).join('')}</div>` : ''}</div>${more(rest.length, 9)}`);
+        }
+        case 'grid':
+          return wrap(`<div class="grid rv" data-rv="up">${imgs.map((_, i) => cell('g-cell', i, im(i), hid(i, 9))).join('')}</div>${more(imgs.length, 9)}`);
+        case 'grid2':
+          return wrap(`<div class="grid g2 rv" data-rv="up">${imgs.map((_, i) => cell('g-cell', i, im(i), hid(i, 8))).join('')}</div>${more(imgs.length, 8)}`);
+        case 'masonry':
+          return wrap(`<div class="masonry rv" data-rv="up">${imgs.map((_, i) => cell('mc', i, im(i), hid(i, 12))).join('')}</div>${more(imgs.length, 12)}`);
+        case 'mosaic':
+          return wrap(`<div class="mosaic rv" data-rv="up">${imgs.map((_, i) => cell('mc', i, im(i), hid(i, 10))).join('')}</div>${more(imgs.length, 10)}`);
+        case 'polaroid':
+          return wrap(`<div class="pola rv" data-rv="fade">${imgs.map((_, i) => cell('pc', i, `<div class="im">${im(i)}</div>`, `style="--r:${[-2.5, 2, -1.5, 2.5][i % 4]}deg"`)).join('')}</div>
+            <p class="muted" style="font-size:12px;letter-spacing:.1em;text-align:center">옆으로 넘겨 보세요 →</p>`);
+        case 'film':
+          return wrap(`<div class="film rv" data-rv="fade"><div class="film-in">${imgs.map((_, i) => cell('fc', i, im(i))).join('')}</div></div>
+            <p class="muted" style="font-size:12px;letter-spacing:.1em;text-align:center;margin-top:12px">옆으로 넘겨 보세요 →</p>`);
+        case 'album': {
+          const pages = []; for (let i = 0; i < imgs.length; i += 2) pages.push([i, i + 1].filter((k) => k < imgs.length));
+          return wrap(`<div class="album rv" data-rv="up">${pages.map((pg, n) => `<div class="apage">${pg.map((k, j) => cell('ph', k, `<div class="im">${im(k)}</div>`, `style="--r:${(n + j) % 2 ? 1.2 : -1.4}deg"`)).join('')}<p class="pn">— ${n + 1} —</p></div>`).join('')}</div>${dots(pages.length)}`);
+        }
+        case 'covers': {
+          const cols = ['var(--accent)', '#4a74b4', '#e8765a', '#7a3f9a', '#1d8a8a', '#d99ab8', '#6f6a5d', '#2e4f8a'];
+          return wrap(`<div class="covers rv" data-rv="up">${imgs.map((_, i) => cell('bkc', i, `<div class="bi">${im(i)}</div><i class="bb"></i><p class="bt">${String(i + 1).padStart(2, '0')}</p><p class="bs">${esc(G.nameEn)} &amp; ${esc(B.nameEn)}</p><p class="bf">WEDDING</p>`, `style="--bc:${cols[i % cols.length]}" ${hid(i, 8)}`)).join('')}</div>${more(imgs.length, 8)}`);
+        }
+        case 'player':
+          return wrap(`<div class="player rv" data-rv="up"><p class="np">NOW PLAYING</p><p class="pt">${esc(title)}</p>
+            <div class="pf gi" data-g="${esc(gid)}" data-i="0">${imgs.map((p, i) => IMG(p, { cls: i ? '' : 'on', loading: i < 2 ? 'eager' : 'lazy' })).join('')}</div>
+            <div class="pmeta"><span class="pl-count">TRACK 1 / ${imgs.length}</span><span>♥</span></div>
+            <div class="pbar"><i class="pl-bar"></i></div>
+            <div class="pctl"><button class="pl-prev" type="button" aria-label="이전">&#9664;&#9664;</button><button class="pp pl-play" type="button" aria-label="재생">&#10074;&#10074;</button><button class="pl-next" type="button" aria-label="다음">&#9654;&#9654;</button></div>
+          </div>`);
+        default:
+          return wrap(`<div class="slider rv" data-rv="scale">
+            <div class="slider-track">${imgs.map((_, i) => cell('slide', i, im(i, i ? 'lazy' : 'eager'))).join('')}</div>
+            <button class="s-nav s-prev" type="button" aria-label="이전">&#8249;</button><button class="s-nav s-next" type="button" aria-label="다음">&#8250;</button>
+          </div>${dots(imgs.length)}`);
+      }
     }
 
     function galleryHTML(c) {
-      const imgs = c.gallery.images.filter(Boolean);
-      if (!imgs.length) return '';
       const L = c.gallery.layout;
-      if (L === 'featured') {
-        const rest = imgs.slice(1);
-        return `<section class="sec" id="sec-gallery">${head(c.gallery.title, '')}
-          <div class="feat rv" data-rv="up"><div class="feat-main gi" data-i="0"><img src="${src(imgs[0])}" alt="" loading="lazy"></div>
-          ${rest.length ? `<div class="grid">${rest.map((p, i) => `<div class="g-cell gi" data-i="${i + 1}" ${i >= 9 ? 'hidden' : ''}><img src="${src(p)}" alt="" loading="lazy"></div>`).join('')}</div>` : ''}</div>
-          ${rest.length > 9 ? '<button class="btn g-more" id="g-more">사진 더보기</button>' : ''}</section>`;
-      }
-      if (L === 'polaroid') {
-        return `<section class="sec" id="sec-gallery">${head(c.gallery.title, '')}
-          <div class="pola rv" data-rv="fade">${imgs.map((p, i) => `<div class="pc gi" data-i="${i}" style="--r:${[-2.5, 2, -1.5, 2.5][i % 4]}deg"><img src="${src(p)}" alt="" loading="lazy"></div>`).join('')}</div>
-          <p class="muted" style="font-size:12px;letter-spacing:.1em">옆으로 넘겨 보세요 →</p></section>`;
-      }
-      if (L === 'player') {
-        return `<section class="sec" id="sec-gallery">
-          <div class="player rv" data-rv="up"><p class="np">NOW PLAYING</p><p class="pt">${esc(c.gallery.title)}</p>
-            <div class="pf gi" id="pl-frame" data-i="0">${imgs.map((p, i) => `<img src="${src(p)}" alt="" class="${i ? '' : 'on'}" loading="${i < 2 ? 'eager' : 'lazy'}">`).join('')}</div>
-            <div class="pmeta"><span id="pl-count">TRACK 1 / ${imgs.length}</span><span>♥</span></div>
-            <div class="pbar"><i id="pl-bar"></i></div>
-            <div class="pctl"><button id="pl-prev" aria-label="이전">&#9664;&#9664;</button><button class="pp" id="pl-play" aria-label="재생">&#10074;&#10074;</button><button id="pl-next" aria-label="다음">&#9654;&#9654;</button></div>
-          </div></section>`;
-      }
-      if (L === 'grid') {
-        return `<section class="sec" id="sec-gallery">${head(c.gallery.title, '')}
-          <div class="grid rv" data-rv="up">${imgs.map((p, i) => `<div class="g-cell gi" data-i="${i}" ${i >= 9 ? 'hidden' : ''}><img src="${src(p)}" alt="" loading="lazy"></div>`).join('')}</div>
-          ${imgs.length > 9 ? '<button class="btn g-more" id="g-more">사진 더보기</button>' : ''}</section>`;
-      }
-      return `<section class="sec" id="sec-gallery">${head(c.gallery.title, '')}
-        <div class="slider rv" data-rv="scale">
-          <div class="slider-track" id="slider-track">${imgs.map((p, i) => `<div class="slide gi" data-i="${i}"><img src="${src(p)}" alt="" loading="${i ? 'lazy' : 'eager'}"></div>`).join('')}</div>
-          <button class="s-nav s-prev" id="s-prev" aria-label="이전">&#8249;</button><button class="s-nav s-next" id="s-next" aria-label="다음">&#8250;</button>
-        </div>
-        <div class="s-meta"><span id="s-count">1 / ${imgs.length}</span><span class="dots" id="s-dots">${imgs.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</span></div>
-      </section>`;
+      if (!c.gallery.images.filter(Boolean).length) return '';
+      return `<section class="sec" id="sec-gallery">${L === 'player' ? '' : head(c.gallery.title, '')}${galleryInner('main', c.gallery.images, L, c.gallery.ratio, c.gallery.title)}</section>`;
     }
 
     function calendarHTML(c) {
@@ -719,7 +849,7 @@
       let cells = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((x, i) => `<span class="wd ${i ? '' : 'sun'}">${x}</span>`).join('');
       for (let i = 0; i < first; i++) cells += '<span></span>';
       for (let d = 1; d <= days; d++) cells += `<span class="day ${(first + d - 1) % 7 === 0 ? 'sun' : ''} ${d === w.d ? 'on' : ''}">${d}</span>`;
-      const paper = c.design.paper ? 'paper' : 'alt';
+      const paper = c.design.paper ? 'paper' : '';
       if (c.design.calendar === 'strip') {
         const D3 = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
         const days = [-1, 0, 1].map((k) => new Date(w.y, w.m - 1, w.d + k));
@@ -738,18 +868,23 @@
       </section>`;
     }
 
+    // 지도: 네이버(기본) · 카카오 · 구글. 세 앱 모두 같은 검색어를 씁니다 (지도 앱 검색어 → 예식장 이름 → 주소 순)
     function locationHTML(c) {
-      const W = c.wedding, L = c.location, q = encodeURIComponent(L.mapQuery || W.venue || W.address);
+      const W = c.wedding, L = c.location, q = encodeURIComponent((L.mapQuery || W.venue || W.address || '').trim());
+      const nav = 'https://map.naver.com/p/search/' + q;
       const tr = (L.transport || []).filter((t) => t.label || t.text);
+      const mapBlock = L.mapImage
+        ? `<a class="map-img rv" data-rv="fade" href="${nav}" target="_blank" rel="noopener"><div class="im">${IMG(L.mapImage, { loading: 'lazy' })}</div><span class="map-pin">네이버 지도에서 열기 ›</span></a>`
+        : L.googleEmbed ? `<iframe class="map rv" data-rv="fade" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${q}&z=16&output=embed"></iframe>` : '';
       return `<section class="sec" id="sec-location">${head('Location', '오시는 길')}
         <p class="venue rv" data-rv="up">${esc(W.venue)} ${esc(W.hall)}</p>
         <p class="addr rv" data-rv="up">${esc(W.address)} <button class="copy" data-copy="${esc(W.address)}" data-label="주소가">복사</button></p>
         ${W.tel ? `<p class="addr rv" data-rv="up"><a href="tel:${esc(W.tel)}">${esc(W.tel)}</a></p>` : ''}
-        ${L.embedMap ? `<iframe class="map rv" data-rv="fade" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${encodeURIComponent(W.address)}&z=16&output=embed"></iframe>` : ''}
+        ${mapBlock}
         <div class="map-btns rv" data-rv="up">
-          <a href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener">네이버 지도</a>
+          <a class="primary" href="${nav}" target="_blank" rel="noopener">네이버 지도</a>
           <a href="https://map.kakao.com/link/search/${q}" target="_blank" rel="noopener">카카오맵</a>
-          <a href="tmap://search?name=${q}">티맵</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=${q}" target="_blank" rel="noopener">구글 지도</a>
         </div>
         ${tr.length ? `<dl class="transport">${tr.map((t) => `<div class="rv" data-rv="left"><dt>${esc(t.label)}</dt><dd>${esc(t.text)}</dd></div>`).join('')}</dl>` : ''}
       </section>`;
@@ -765,7 +900,7 @@
           <div class="acc-row"><p><span class="role">${esc(a.role)}</span><br>${esc(a.bank)} ${esc(a.number)}<br>${esc(a.holder)}</p>
           ${a.number ? `<button class="copy" data-copy="${esc((a.bank + ' ' + a.number).trim())}" data-label="계좌번호가">복사</button>` : ''}</div>`).join('')}${open ? '</div>' : '</details>'}`;
       };
-      return `<section class="sec alt" id="sec-accounts">${head('With Heart', '마음 전하실 곳')}
+      return `<section class="sec" id="sec-accounts">${head('With Heart', '마음 전하실 곳')}
         <p class="acc-intro rv" data-rv="up">${esc(A.intro)}</p>
         ${group('신랑측 계좌번호', A.groom)}${group('신부측 계좌번호', A.bride)}
       </section>`;
@@ -773,8 +908,8 @@
 
     function snapHTML(c) {
       const S = c.snap, pics = [...c.gallery.images.filter(Boolean), c.hero.image].slice(0, 3);
-      return `<section class="sec alt" id="sec-snap">${head('Snap Sharing', S.title)}
-        <div class="snap-fan rv" data-rv="up">${pics.map((p) => `<div class="pc"><img src="${src(p)}" alt="" loading="lazy"></div>`).join('')}</div>
+      return `<section class="sec" id="sec-snap">${head('Snap Sharing', S.title)}
+        <div class="snap-fan rv" data-rv="up">${pics.map((p) => `<div class="pc"><div class="im">${IMG(p, { loading: 'lazy' })}</div></div>`).join('')}</div>
         <p class="snap-msg rv" data-rv="up">${esc(S.message)}</p>
         ${S.url ? `<a class="btn solid rv" data-rv="scale" href="${esc(S.url)}" target="_blank" rel="noopener">사진 공유 앨범 열기</a>` : '<p class="muted rv" data-rv="up" style="font-size:12px">공유 앨범 링크가 아직 없습니다</p>'}
       </section>`;
@@ -789,37 +924,72 @@
       </section>`;
     }
 
-    function tailHTML(c) {
+    function shareHTML(c) {
+      return `<section class="sec" id="sec-share">${head('Share', '')}
+        <div class="share rv" data-rv="up">${KAKAO_JS_KEY ? '<button class="btn solid" id="share-kakao">카카오톡 공유</button>' : ''}<button class="btn" id="share-link">링크 복사</button><button class="btn" id="share-native">공유하기</button></div></section>`;
+    }
+
+    function closingHTML(c) {
       const G = c.couple.groom, B = c.couple.bride;
-      return `${c.sections.share ? `<section class="sec alt" id="sec-share">${head('Share', '')}
-          <div class="share rv" data-rv="up">${KAKAO_JS_KEY ? '<button class="btn solid" id="share-kakao">카카오톡 공유</button>' : ''}<button class="btn" id="share-link">링크 복사</button><button class="btn" id="share-native">공유하기</button></div></section>` : ''}
-        <section class="sec" id="sec-closing">
-          <p class="closing-script rv" data-rv="fade">${esc(c.closing.script)}</p>
-          <p class="closing-msg rv" data-rv="up">${esc(c.closing.message)}</p>
-          <p class="muted rv" data-rv="up" style="margin-top:18px;font-size:13px;letter-spacing:.14em">${esc(G.name)} · ${esc(B.name)}</p>
-        </section>`;
+      return `<section class="sec" id="sec-closing">
+        <p class="closing-script rv" data-rv="fade">${esc(c.closing.script)}</p>
+        <p class="closing-msg rv" data-rv="up">${esc(c.closing.message)}</p>
+        <p class="muted rv" data-rv="up" style="margin-top:18px;font-size:13px;letter-spacing:.14em">${esc(G.name)} · ${esc(B.name)}</p>
+      </section>`;
+    }
+
+    // ---------- 직접 추가한 섹션 (글 / 사진 / 인용구 / 갤러리 / 링크 버튼) ----------
+    const safeUrl = (u) => /^(https?:\/\/|tel:|mailto:)/i.test(String(u || '').trim()) ? String(u).trim() : '#';
+    function customHTML(c, s) {
+      const id = 'sec-' + esc(s.id), hd = (s.label || s.title) ? head(s.label, s.title) : '';
+      const rv = s.ratio ? `--gr:${esc(s.ratio)};` : '';
+      if (s.type === 'photo') {
+        if (!s.image) return '';
+        GAL[s.id] = [s.image];
+        return `<section class="sec" id="${id}">${hd}<figure class="cphoto ${s.full === false ? 'inset' : ''} gi rv" data-rv="up" data-g="${esc(s.id)}" data-i="0" style="${rv}"><div class="im">${IMG(s.image, { loading: 'lazy' })}</div>${s.caption ? `<figcaption>${nl(s.caption)}</figcaption>` : ''}</figure></section>`;
+      }
+      if (s.type === 'quote') return `<section class="sec" id="${id}"><blockquote class="cquote rv" data-rv="up"><span class="qm">“</span><p>${nl(s.body)}</p>${s.author ? `<cite>${esc(s.author)}</cite>` : ''}</blockquote></section>`;
+      if (s.type === 'photos') { const L = s.layout || 'grid'; return `<section class="sec" id="${id}">${L === 'player' ? '' : hd}${galleryInner(s.id, s.images || [], L, s.ratio, s.title || '')}</section>`; }
+      if (s.type === 'link') return `<section class="sec" id="${id}">${hd}${s.body ? `<p class="greet-msg rv" data-rv="up" style="margin-bottom:22px">${nl(s.body)}</p>` : ''}${s.url ? `<a class="btn solid rv" data-rv="scale" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.btn || '바로가기')}</a>` : ''}</section>`;
+      return `<section class="sec" id="${id}">${hd}<p class="greet-msg rv" data-rv="up">${nl(s.body)}</p></section>`;
     }
 
     // ---------- 전체 렌더 ----------
+    const SECTION_BUILDERS = {
+      summary: summaryHTML, greeting: greetingHTML, gallery: galleryHTML, calendar: calendarHTML, location: locationHTML,
+      accounts: accountsHTML, rsvp: rsvpHTML, snap: snapHTML, guestbook: () => '<div id="gb-slot"></div>', share: shareHTML
+    };
     let countTimer = null, revealObs = null;
     function render(c) {
       cfg = c;
       const S = c.sections, w = when(c.wedding);
       applyTheme(c);
       document.title = c.couple.groom.name + ' ♥ ' + c.couple.bride.name + ' 결혼합니다';
-      $('app').innerHTML = heroHTML(c) +
-        `<section class="intro rv" data-rv="up"><p class="intro-names">${esc(c.couple.groom.name)}<span>&amp;</span>${esc(c.couple.bride.name)}</p>
-         <p class="intro-date">${w.ko}<br>${esc(c.wedding.venue)} ${esc(c.wedding.hall)}</p><div class="divider" style="margin-top:40px"></div></section>` +
-        (S.greeting ? greetingHTML(c) : '') + (S.gallery ? galleryHTML(c) : '') + (S.calendar ? calendarHTML(c) : '') +
-        (S.location ? locationHTML(c) : '') + (S.accounts ? accountsHTML(c) : '') + (S.rsvp ? rsvpHTML(c) : '') + (S.snap ? snapHTML(c) : '');
-      $('app-tail').innerHTML = tailHTML(c);
-      $('sec-guestbook').hidden = !S.guestbook;
-      $('gb-head').className = 'sec-head h-' + c.design.heading + ' rv' + ($('gb-head').classList.contains('in') ? ' in' : '');
+      Object.keys(GAL).forEach((k) => delete GAL[k]);
+
+      // 방명록은 입력 상태·이벤트가 붙어 있는 요소라서 다시 만들지 않고, 자리만 옮깁니다
+      const gb = $('sec-guestbook'); $('gb-holder').appendChild(gb);
+      const customs = {}; (c.custom || []).forEach((s) => { if (s && s.id) customs[s.id] = s; });
+      const parts = [heroHTML(c)];
+      for (const id of fullOrder(c)) {
+        if (customs[id]) { if (customs[id].show !== false) parts.push(customHTML(c, customs[id])); }
+        else if (S[id] && SECTION_BUILDERS[id]) parts.push(SECTION_BUILDERS[id](c));
+      }
+      if (S.closing !== false) parts.push(closingHTML(c));
+      $('app').innerHTML = parts.join('');
+      const slot = $('gb-slot'); if (slot) slot.replaceWith(gb);
+      gb.hidden = !S.guestbook;
+      const gh = $('gb-head'), was = gh.classList.contains('in');
+      gh.className = 'sec-head h-' + c.design.heading + ' rv' + (was ? ' in' : '');
+      gh.innerHTML = headInner('Guestbook', '축하 메시지');
+      // 배경이 번갈아 나오도록 (순서를 바꿔도 자동)
+      let n = 0;
+      document.querySelectorAll('#app > section.sec').forEach((el) => { if (el.hidden) return; if (!el.classList.contains('paper')) el.classList.toggle('alt', n % 2 === 0); n++; });
       $('foot-names').textContent = c.couple.groom.nameEn + ' & ' + c.couple.bride.nameEn + ' · ' + w.dot;
 
       requestAnimationFrame(fitMasthead);
       document.fonts && document.fonts.ready.then(fitMasthead);
-      initGallery(c.gallery.images.filter(Boolean), c.gallery.layout);
+      initGalleries();
       initRecord();
       showIntro(c);
       initCountdown(c);
@@ -880,11 +1050,17 @@
       tick(); countTimer = setInterval(tick, 1000);
     }
 
-    // ---------- 갤러리 + 사진 팝업 ----------
+    // ---------- 사진 팝업 + 갤러리 동작 ----------
     const lb = $('lightbox'), lbTrack = $('lb-track');
     let lbCur = 0, lbCount = 0;
     function lbGo(i, smooth) { i = Math.max(0, Math.min(lbCount - 1, i)); lbCur = i; lbTrack.scrollTo({ left: i * lbTrack.clientWidth, behavior: smooth ? 'smooth' : 'auto' }); $('lb-count').textContent = (i + 1) + ' / ' + lbCount; }
-    function openLb(i) { lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; requestAnimationFrame(() => lbGo(i, false)); }
+    function openLb(gid, i) {
+      const imgs = GAL[gid] || []; if (!imgs.length) return;
+      lbCount = imgs.length;
+      lbTrack.innerHTML = imgs.map((p) => `<div class="lb-slide"><img src="${src(p)}" alt="" loading="lazy"></div>`).join('');
+      lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => lbGo(i, false));
+    }
     function closeLb() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
     lbTrack.addEventListener('scroll', () => { const i = Math.round(lbTrack.scrollLeft / lbTrack.clientWidth); if (i !== lbCur) { lbCur = i; $('lb-count').textContent = (i + 1) + ' / ' + lbCount; } }, { passive: true });
     lbTrack.addEventListener('click', (e) => { if (e.target.classList.contains('lb-slide')) closeLb(); });
@@ -893,37 +1069,49 @@
       if (!lb.classList.contains('open')) return;
       if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowLeft') lbGo(lbCur - 1, true); if (e.key === 'ArrowRight') lbGo(lbCur + 1, true);
     });
+    // 사진을 누르면 팝업 (어느 배치든 .gi 요소 하나로 처리)
+    document.addEventListener('click', (e) => {
+      const el = e.target.closest && e.target.closest('.gi');
+      if (el && !lb.classList.contains('open')) openLb(el.dataset.g, Number(el.dataset.i) || 0);
+    });
 
-    function initGallery(imgs, layout) {
-      lbCount = imgs.length;
-      lbTrack.innerHTML = imgs.map((p) => `<div class="lb-slide"><img src="${src(p)}" alt="" loading="lazy"></div>`).join('');
-      document.querySelectorAll('.gi').forEach((el) => el.onclick = () => openLb(Number(el.dataset.i)));
-      initPlayer(imgs);
-      const more = $('g-more'); if (more) more.onclick = () => { document.querySelectorAll('.g-cell[hidden]').forEach((x) => x.hidden = false); more.remove(); };
-      const track = $('slider-track'); if (!track) return;
-      const dots = [...$('s-dots').children], step = () => track.firstElementChild.offsetWidth + 10;
+    let plTimers = [];
+    function initGalleries() {
+      plTimers.forEach(clearInterval); plTimers = [];
+      document.querySelectorAll('.gal').forEach((g) => {
+        const more = g.querySelector('.g-more');
+        if (more) more.onclick = () => { g.querySelectorAll('[hidden]').forEach((x) => { x.hidden = false; }); more.remove(); };
+        const track = g.querySelector('.slider-track') || g.querySelector('.album');
+        if (track) initPager(g, track);
+        const pf = g.querySelector('.pf'); if (pf) initPlayer(g, pf);
+      });
+    }
+
+    // 슬라이드·앨범: 현재 쪽 표시와 이전/다음 버튼
+    function initPager(g, track) {
+      const items = [...track.children], n = items.length, dots = [...g.querySelectorAll('.dots i')], cnt = g.querySelector('.s-count');
+      const step = () => items.length > 1 ? (items[1].offsetLeft - items[0].offsetLeft) || track.clientWidth : track.clientWidth;
       let cur = 0;
-      const set = (i) => { cur = i; $('s-count').textContent = (i + 1) + ' / ' + imgs.length; dots.forEach((d, k) => d.classList.toggle('on', k === i)); };
-      track.addEventListener('scroll', () => { const i = Math.round(track.scrollLeft / step()); if (i !== cur && i >= 0 && i < imgs.length) set(i); }, { passive: true });
-      const go = (i) => { i = Math.max(0, Math.min(imgs.length - 1, i)); track.scrollTo({ left: i * step(), behavior: 'smooth' }); };
-      $('s-prev').onclick = () => go(cur - 1); $('s-next').onclick = () => go(cur + 1);
+      const set = (i) => { cur = i; if (cnt) cnt.textContent = (i + 1) + ' / ' + n; dots.forEach((d, k) => d.classList.toggle('on', k === i)); };
+      track.addEventListener('scroll', () => { const i = Math.round(track.scrollLeft / step()); if (i !== cur && i >= 0 && i < n) set(i); }, { passive: true });
+      const go = (i) => { i = Math.max(0, Math.min(n - 1, i)); track.scrollTo({ left: i * step(), behavior: 'smooth' }); };
+      const pv = g.querySelector('.s-prev'), nx = g.querySelector('.s-next');
+      if (pv) pv.onclick = () => go(cur - 1);
+      if (nx) nx.onclick = () => go(cur + 1);
     }
 
     // ---------- 갤러리 플레이어 ----------
-    let plTimer = null;
-    function initPlayer(imgs) {
-      clearInterval(plTimer);
-      const fr = $('pl-frame'); if (!fr) return;
-      const pics = [...fr.querySelectorAll('img')], n = pics.length, bar = $('pl-bar');
+    function initPlayer(g, fr) {
+      const pics = [...fr.querySelectorAll('img')], n = pics.length, bar = g.querySelector('.pl-bar'), cnt = g.querySelector('.pl-count'), play = g.querySelector('.pl-play');
       let i = 0, playing = true, t0 = Date.now(); const DUR = 3500;
-      const show = (k) => { i = (k + n) % n; pics.forEach((p, j) => p.classList.toggle('on', j === i)); fr.dataset.i = i; $('pl-count').textContent = 'TRACK ' + (i + 1) + ' / ' + n; t0 = Date.now(); };
-      $('pl-prev').onclick = () => show(i - 1); $('pl-next').onclick = () => show(i + 1);
-      $('pl-play').onclick = () => { playing = !playing; $('pl-play').innerHTML = playing ? '&#10074;&#10074;' : '&#9654;'; t0 = Date.now() - (parseFloat(bar.style.width) || 0) / 100 * DUR; };
-      plTimer = setInterval(() => {
+      const show = (k) => { i = (k + n) % n; pics.forEach((p, j) => p.classList.toggle('on', j === i)); fr.dataset.i = i; cnt.textContent = 'TRACK ' + (i + 1) + ' / ' + n; t0 = Date.now(); };
+      g.querySelector('.pl-prev').onclick = () => show(i - 1); g.querySelector('.pl-next').onclick = () => show(i + 1);
+      play.onclick = () => { playing = !playing; play.innerHTML = playing ? '&#10074;&#10074;' : '&#9654;'; t0 = Date.now() - (parseFloat(bar.style.width) || 0) / 100 * DUR; };
+      plTimers.push(setInterval(() => {
         if (!playing || document.hidden) return;
         const r = Math.min(1, (Date.now() - t0) / DUR); bar.style.width = (r * 100) + '%';
         if (r >= 1) show(i + 1);
-      }, 100);
+      }, 100));
     }
 
     // ---------- LP 레코드 (메인) ----------
@@ -944,13 +1132,13 @@
     let introKey = null;
     function showIntro(c) {
       const ov = $('intro'), type = c.design.intro, G = c.couple.groom, B = c.couple.bride;
-      if (!type || type === 'none') { ov.hidden = true; ov.classList.add('gone'); document.body.style.overflow = ''; return; }
+      if (!type || type === 'none' || NOINTRO) { ov.hidden = true; ov.classList.add('gone'); document.body.style.overflow = ''; return; }
       const key = type + '|' + (PREVIEW ? JSON.stringify([c.hero.image, G.nameEn, B.nameEn, c.theme]) : '');
       if (introKey === key) return; introKey = key;
       ov.className = 'intro-ov'; ov.hidden = false;
       ov.innerHTML = type === 'envelope'
         ? `<p class="who">${esc(G.nameEn)} &amp; ${esc(B.nameEn)}</p><div class="env"><div class="back"></div><div class="letter"><b>${esc(c.hero.title)}</b></div><div class="front"></div><div class="flap"></div><div class="band"></div><div class="seal">♥</div></div><p class="tap">TAP TO OPEN</p>`
-        : `<div class="rec"><div class="sleeve"></div><div class="disc"><img src="${src(c.hero.image)}" alt=""><div class="label">${esc(G.nameEn)}<br>&amp;<br>${esc(B.nameEn)}</div></div></div><p class="tap">TAP TO PLAY</p>`;
+        : `<div class="rec"><div class="sleeve"></div><div class="disc">${IMG(c.hero.image, { fy: Number(c.hero.focusY) || 40 })}<div class="label">${esc(G.nameEn)}<br>&amp;<br>${esc(B.nameEn)}</div></div></div><p class="tap">TAP TO PLAY</p>`;
       document.body.style.overflow = 'hidden';
       ov.onclick = () => {
         if (ov.classList.contains('opening')) return;
@@ -1058,8 +1246,8 @@
 
     // ---------- 방명록 ----------
     const PAGE = 20, COOLDOWN_MS = 20000;
-    const gbForm = $('gb-form'), gbList = $('gb-list'), gbStatus = $('gb-status'), gbMsg = $('gb-msg'), gbMore = $('gb-more'), adminBar = $('admin-bar');
-    let isAdmin = false, pageSize = PAGE, backend = null, lastItems = [], lastMore = false;
+    const gbForm = $('gb-form'), gbList = $('gb-list'), gbStatus = $('gb-status'), gbMsg = $('gb-msg'), gbMore = $('gb-more');
+    let pageSize = PAGE, backend = null, lastItems = [], lastMore = false;
     gbMsg.addEventListener('input', () => { $('gb-count').textContent = gbMsg.value.length + ' / 300'; });
     const setStatus = (t, err) => { gbStatus.textContent = t || ''; gbStatus.classList.toggle('error', !!err); };
     const fmt = (d) => { if (!d) return ''; const p = (n) => String(n).padStart(2, '0'); return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); };
@@ -1071,11 +1259,6 @@
         const li = document.createElement('li'); li.className = 'gb-item';
         li.innerHTML = `<div class="gb-head"><span class="gb-name"></span><span class="gb-date"></span></div><p class="gb-msg"></p>`;
         li.querySelector('.gb-name').textContent = it.name; li.querySelector('.gb-date').textContent = fmt(it.date); li.querySelector('.gb-msg').textContent = it.message;
-        if (isAdmin && backend.remove) {
-          const del = document.createElement('button'); del.type = 'button'; del.className = 'gb-del'; del.textContent = '삭제';
-          del.onclick = async () => { if (!confirm(it.name + ' 님의 메시지를 삭제할까요?')) return; try { await backend.remove(it.id); } catch (e) { alert('삭제 권한이 없거나 오류가 발생했습니다.'); } };
-          li.appendChild(del);
-        }
         gbList.appendChild(li);
       });
       gbMore.hidden = !more;
@@ -1106,16 +1289,16 @@
         async add(name, message) { all.unshift({ id: String(Date.now()), name, message, t: Date.now() }); api.subscribe(pageSize); },
         async rsvp() {}
       };
-      $('test-note').hidden = !sample; $('admin-login').hidden = true;
+      $('test-note').hidden = !sample;
       return api;
     }
 
     async function firebaseBackend() {
-      const [app, fs, au2] = await Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-firestore.js'), import(SDK + 'firebase-auth.js')]);
+      const [app, fs] = await Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-firestore.js')]);
       const a = app.initializeApp(FIREBASE_CONFIG);
-      const db = fs.initializeFirestore(a, { experimentalAutoDetectLongPolling: true }), auth = au2.getAuth(a);
+      const db = fs.initializeFirestore(a, { experimentalAutoDetectLongPolling: true });
       const col = fs.collection(db, 'guestbook'); let unsub = null;
-      const api = {
+      return {
         subscribe(size) {
           if (unsub) unsub();
           unsub = fs.onSnapshot(fs.query(col, fs.orderBy('createdAt', 'desc'), fs.limit(size)), (snap) => {
@@ -1123,20 +1306,8 @@
           }, (err) => { console.error(err); gbList.innerHTML = '<li class="gb-empty">방명록을 불러오지 못했습니다. 새로고침해 주세요.</li>'; });
         },
         add: (name, message) => fs.addDoc(col, { name, message, createdAt: fs.serverTimestamp() }),
-        remove: (id) => fs.deleteDoc(fs.doc(db, 'guestbook', id)),
         rsvp: (d) => fs.addDoc(fs.collection(db, 'rsvp'), { ...d, createdAt: fs.serverTimestamp() })
       };
-      au2.onAuthStateChanged(auth, (user) => {
-        const email = (user && user.email || '').toLowerCase();
-        isAdmin = !!user && ADMIN_EMAILS.map((s) => s.toLowerCase()).includes(email);
-        adminBar.classList.toggle('show', isAdmin);
-        $('admin-login').textContent = isAdmin ? '관리자 (로그인됨)' : '관리자';
-        if (user && !isAdmin) { au2.signOut(auth); alert('관리자 권한이 없는 계정입니다.'); }
-        renderGb(lastItems, lastMore);
-      });
-      $('admin-login').onclick = async () => { if (isAdmin) return; try { await au2.signInWithPopup(auth, new au2.GoogleAuthProvider()); } catch (e) { console.error(e); alert('로그인하지 못했습니다. 팝업 차단을 해제하고 다시 시도해 주세요.'); } };
-      $('admin-logout').onclick = () => au2.signOut(auth);
-      return api;
     }
 
     const hideLoader = () => $('loader').classList.add('hide');

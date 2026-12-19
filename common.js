@@ -21,11 +21,19 @@ export const KAKAO_JS_KEY = "b93df19cce1110808ca334e6da4e07b7";
 
 // ---------- 기본 설정값 (편집기에서 저장한 값이 없을 때 사용) ----------
 export const DEFAULT_CONFIG = {
-  theme: { palette: "ivory", scriptFont: "pinyon", displayFont: "cormorant", bodyFont: "gowun", handFont: "gaegu" },
+  // palette 가 "custom" 이면 theme.custom 의 색을 사용 (편집기 '직접 선택')
+  theme: { palette: "ivory", scriptFont: "pinyon", displayFont: "cormorant", bodyFont: "gowun", handFont: "gaegu",
+    custom: { bg: "#faf6f0", surface: "#ffffff", text: "#2f2a26", muted: "#8a8179", accent: "#b07a5a", line: "#e8dfd3", page: "#efe8de", paper: "#f4e3d7", auto: true } },
+  // 섹션 순서 (메인 화면은 항상 맨 위, 마무리는 항상 맨 아래). 빠진 항목은 자동으로 뒤에 붙습니다
+  order: ["summary", "greeting", "gallery", "calendar", "location", "accounts", "rsvp", "snap", "guestbook", "share"],
+  // 편집기에서 추가한 섹션: { id, type: text|photo|quote|photos|link, show, ... }
+  custom: [],
+  // 사진별 크롭: { "images/a.jpg": { x: 50, y: 40, z: 1 } }  x,y = 보여줄 중심(%), z = 확대 배율
+  crops: {},
   // 섹션별 디자인 (편집기 '디자인 조합'에서 섞어서 고름)
   design: {
     intro: "none",        // none | envelope(봉투) | record(LP)
-    heading: "classic",   // classic | pill | ribbon | hand
+    heading: "classic",   // classic | pill | ribbon | hand | bar
     greeting: "center",   // center | letter(줄 노트) | track(가사형)
     parents: "inline",    // inline | card | columns
     calendar: "month",    // month | strip
@@ -67,13 +75,15 @@ export const DEFAULT_CONFIG = {
   gallery: {
     title: "GALLERY",
     layout: "slider",
+    ratio: "",           // 비워두면 배치별 기본 비율, 예: "4/5", "1/1"
     images: ["images/gallery1.jpg", "images/gallery2.jpg", "images/gallery3.jpg"]
   },
   calendar: { countdown: true },
   snap: { title: "우리의 스냅", message: "예식 당일, 여러분의 시선으로 담은\n저희의 행복한 순간을 공유해 주세요.", url: "" },
   location: {
-    mapQuery: "",
-    embedMap: true,
+    mapQuery: "",          // 지도 앱 검색어 (비우면 예식장 이름 → 주소 순)
+    mapImage: "",          // 네이버 지도 캡처 사진 (선택)
+    googleEmbed: false,    // 구글 지도 미리보기 (기본 꺼짐)
     transport: [
       { label: "지하철", text: "○호선 ○○역 ○번 출구 도보 5분" },
       { label: "버스", text: "○○정류장 하차" },
@@ -91,7 +101,7 @@ export const DEFAULT_CONFIG = {
   },
   effects: { reveal: true, speed: "slow", particles: "petals", amount: "mid" },
   bgm: { enabled: false, src: "music/bgm.mp3", volume: 40 },
-  sections: { greeting: true, gallery: true, calendar: true, location: true, accounts: true, rsvp: true, snap: false, guestbook: true, share: true },
+  sections: { summary: true, greeting: true, gallery: true, calendar: true, location: true, accounts: true, rsvp: true, snap: false, guestbook: true, share: true, closing: true },
   closing: { script: "Thank you", message: "저희의 시작을 함께해 주셔서 감사합니다." }
 };
 
@@ -116,7 +126,7 @@ export const FONTS = {
   body: {
     gowun: { label: "고운바탕 (부드러운 명조)", css: "'Gowun Batang', serif", g: "Gowun+Batang:wght@400;700" },
     nanum: { label: "나눔명조 (단정한 명조)", css: "'Nanum Myeongjo', serif", g: "Nanum+Myeongjo:wght@400;700" },
-    notoserif: { label: "Noto Serif KR (모던 명조)", css: "'Noto Serif KR', serif", g: "Noto+Serif+KR:wght@300;400;600" },
+    notoserif: { label: "Noto Serif KR (모던 명조)", css: "'Noto Serif KR', serif", g: "Noto+Serif+KR:wght@300;400;600;700" },
     pretendard: { label: "Pretendard (깔끔한 고딕)", css: "'Pretendard Variable', Pretendard, sans-serif", href: "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" },
     gowundodum: { label: "고운돋움 (둥근 고딕)", css: "'Gowun Dodum', sans-serif", g: "Gowun+Dodum" }
   },
@@ -138,6 +148,7 @@ export const PALETTES = {
   pinkpaper: { label: "핑크 레터", dark: false, bg: "#ffffff", surface: "#fff6f8", text: "#3d3437", muted: "#9c8b90", accent: "#e2849f", line: "#f3dde4", page: "#f3eef0", paper: "#f9d3dd" },
   terracotta: { label: "테라코타", dark: false, bg: "#f7eee8", surface: "#fffaf6", text: "#4a3329", muted: "#9a7b6c", accent: "#c66f55", line: "#ecd8cb", page: "#d98d70", paper: "#f2d5c6" },
   mono: { label: "모노", dark: false, bg: "#ffffff", surface: "#f5f5f4", text: "#1d1d1d", muted: "#8a8a8a", accent: "#1d1d1d", line: "#e4e4e4", page: "#e9e9e9", paper: "#ededed" },
+  book: { label: "북커버 그린", dark: false, bg: "#ffffff", surface: "#f7f5f0", text: "#1a1a1a", muted: "#777777", accent: "#1f6f57", line: "#e6e3dc", page: "#e8e6e1", paper: "#eeeae2" },
   midnight: { label: "미드나잇", dark: true, bg: "#121726", surface: "#1a2033", text: "#e9e6de", muted: "#9aa0b0", accent: "#c9a96b", line: "#2a3147", page: "#0a0d16" }
 };
 
@@ -148,15 +159,18 @@ export const PRESETS = {
   arch: "아치 프레임",
   magazine: "매거진 표지",
   invite: "초대장 (필기체+2열)",
-  record: "LP 레코드"
+  record: "LP 레코드",
+  bookcover: "북커버 (고전 문학 스타일)"
 };
 
 export const DESIGN_OPTIONS = {
   intro: [["none", "없음"], ["envelope", "봉투 열기"], ["record", "LP 재생"]],
-  heading: [["classic", "클래식 (영문 이탤릭)"], ["pill", "알약 라벨"], ["ribbon", "리본 배너"], ["hand", "손글씨"]],
+  heading: [["classic", "클래식 (영문 이탤릭)"], ["pill", "알약 라벨"], ["ribbon", "리본 배너"], ["hand", "손글씨"], ["bar", "북커버 색 띠"]],
   greeting: [["center", "가운데 정렬"], ["letter", "줄 노트"], ["track", "가사형 (트랙)"]],
   parents: [["inline", "한 줄"], ["card", "액자 카드"], ["columns", "신랑 / 신부 2열"]],
-  gallery: [["slider", "넘기는 슬라이드"], ["grid", "3열 격자"], ["featured", "큰 사진 + 격자"], ["polaroid", "폴라로이드"], ["player", "음악 플레이어"]],
+  gallery: [["slider", "넘기는 슬라이드"], ["grid", "3×3 격자 (9장 + 더보기)"], ["grid2", "2열 큰 격자"], ["masonry", "벽돌형 (2열, 높이 제각각)"],
+    ["mosaic", "모자이크 (큰 사진 + 작은 사진)"], ["featured", "큰 사진 + 격자"], ["album", "앨범 (페이지 넘기기)"], ["polaroid", "폴라로이드"],
+    ["film", "필름 스트립"], ["player", "음악 플레이어"], ["covers", "북커버 모음"]],
   calendar: [["month", "한 달 달력"], ["strip", "3일 띠 + 하트"]],
   accounts: [["accordion", "접기 / 펼치기"], ["open", "모두 펼침"]]
 };
@@ -172,6 +186,9 @@ export const THEMES = {
   playlist: { label: "플레이리스트", desc: "LP 인트로 · 리본 · 음악 플레이어",
     set: { "theme.palette": "terracotta", "theme.scriptFont": "alexbrush", "theme.displayFont": "playfair", "theme.bodyFont": "nanum", "theme.handFont": "nanumpen", "hero.preset": "record",
       "design.intro": "record", "design.heading": "ribbon", "design.greeting": "track", "design.parents": "card", "gallery.layout": "player", "design.calendar": "month", "design.paper": false, "design.accounts": "open", "effects.particles": "none" } },
+  book: { label: "고전 문학 전집", desc: "흰 표지 · 색 띠 · 굵은 제목",
+    set: { "theme.palette": "book", "theme.scriptFont": "pinyon", "theme.displayFont": "cormorant", "theme.bodyFont": "notoserif", "hero.preset": "bookcover",
+      "design.intro": "none", "design.heading": "bar", "design.greeting": "center", "design.parents": "columns", "gallery.layout": "covers", "design.calendar": "month", "design.paper": false, "design.accounts": "accordion", "effects.particles": "none" } },
   mono: { label: "모노 에디토리얼", desc: "흑백 · 큰 영문 타이포",
     set: { "theme.palette": "mono", "theme.scriptFont": "mrssaint", "theme.displayFont": "bodoni", "theme.bodyFont": "notoserif", "hero.preset": "editorial",
       "design.intro": "none", "design.heading": "classic", "design.greeting": "center", "design.parents": "columns", "gallery.layout": "grid", "design.calendar": "month", "design.paper": false, "design.accounts": "open", "effects.particles": "none" } }
@@ -196,6 +213,45 @@ export function setPath(o, path, v) {
   const ks = path.split("."); let a = o;
   ks.slice(0, -1).forEach((k) => { if (!isObj(a[k]) && !Array.isArray(a[k])) a[k] = {}; a = a[k]; });
   a[ks[ks.length - 1]] = v;
+}
+
+// ---------- 색 계산 ----------
+const hex2rgb = (h) => { h = String(h || "#000000").replace("#", ""); if (h.length === 3) h = h.split("").map((c) => c + c).join(""); const n = parseInt(h, 16) || 0; return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+const rgb2hex = (r) => "#" + r.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("");
+// a 와 b 를 섞음 (t = b 의 비율)
+export function mixColor(a, b, t) { const A = hex2rgb(a), B = hex2rgb(b); return rgb2hex(A.map((v, i) => v + (B[i] - v) * t)); }
+export function luminance(h) { const [r, g, b] = hex2rgb(h).map((v) => v / 255); return 0.2126 * r + 0.7152 * g + 0.0722 * b; }
+// 배경·글자·포인트 3색만으로 나머지 색을 자동 계산
+export function deriveColors(bg, text, accent) {
+  const dark = luminance(bg) < 0.35;
+  return {
+    surface: dark ? mixColor(bg, "#ffffff", 0.07) : mixColor(bg, "#ffffff", 0.6),
+    muted: mixColor(text, bg, 0.5),
+    line: dark ? mixColor(bg, "#ffffff", 0.14) : mixColor(bg, text, 0.13),
+    page: dark ? mixColor(bg, "#000000", 0.5) : mixColor(bg, "#000000", 0.05),
+    paper: mixColor(accent, bg, dark ? 0.7 : 0.78)
+  };
+}
+// 현재 설정에서 실제로 쓰는 색 (직접 선택 포함)
+export function resolvePalette(theme) {
+  if (theme && theme.palette === "custom") {
+    const c = Object.assign({}, DEFAULT_CONFIG.theme.custom, theme.custom || {});
+    return Object.assign({ label: "직접 선택", dark: luminance(c.bg) < 0.35 }, c);
+  }
+  return PALETTES[theme && theme.palette] || PALETTES.ivory;
+}
+
+// ---------- 섹션 ----------
+// 순서를 바꿀 수 있는 기본 섹션 (메인 화면은 맨 위, 마무리는 맨 아래 고정)
+export const SECTION_LABELS = { summary: "날짜 요약", greeting: "인사말", gallery: "갤러리", calendar: "달력", location: "오시는 길", accounts: "마음 전하실 곳", rsvp: "참석 의사", snap: "스냅 공유", guestbook: "방명록", share: "공유 버튼" };
+export const SECTION_IDS = Object.keys(SECTION_LABELS);
+// 저장된 순서를 정리: 모르는 항목은 빼고, 빠진 섹션은 뒤에 붙임
+export function fullOrder(c) {
+  const known = new Set([...SECTION_IDS, ...((c.custom || []).map((s) => s && s.id).filter(Boolean))]);
+  const out = [];
+  for (const id of (c.order || [])) if (known.has(id) && !out.includes(id)) out.push(id);
+  for (const id of known) if (!out.includes(id)) out.push(id);
+  return out;
 }
 
 // 저장된 설정 읽기 (SDK 없이 REST로 빠르게)

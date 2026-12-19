@@ -89,6 +89,62 @@
       header .b { padding: 6px 7px; font-size: 12px; }
     }
     .b.primary.dirty { background: var(--accent); border-color: var(--accent); }
+    /* 좌: 편집 / 우: 실시간 미리보기 */
+    .layout { flex: 1; min-height: 0; display: flex; }
+    .main { min-width: 0; }
+    .pv { width: 440px; flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px; background: #e8e5df; border-left: 1px solid var(--line); }
+    .pv-bar { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+    .pv-bar b { color: var(--text); margin-right: auto; font-size: 13px; }
+    .pv iframe { width: 390px; align-self: center; flex: 1; min-height: 0; border: 0; border-radius: 10px; background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
+    body.no-pv .pv { display: none; }
+    @media (max-width: 1100px) { .pv, #btn-pv { display: none; } }
+    .lbl { font-size: 12px; color: var(--muted); }
+    /* 사진 크롭 창 */
+    .cm { position: fixed; inset: 0; z-index: 80; background: rgba(20,18,16,.62); display: grid; place-items: center; padding: 14px; }
+    .cm[hidden] { display: none; }
+    .cm-box { background: #fff; border-radius: 14px; padding: 16px; width: min(540px, 100%); max-height: 96vh; overflow: auto; display: grid; gap: 10px; }
+    .cm-head { display: flex; align-items: center; gap: 8px; } .cm-head b { margin-right: auto; }
+    .cm-stage { background: #2a2724; border-radius: 10px; display: grid; place-items: center; padding: 14px; min-height: 180px; }
+    .cm-frame { position: relative; overflow: hidden; background: #000; cursor: grab; touch-action: none; outline: 2px solid #fff; }
+    .cm-frame:active { cursor: grabbing; }
+    .cm-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+    .cm-ratios { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cm-ratios button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 10px; font-size: 12px; }
+    .cm-ratios button.on { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    .cm-acts { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+    /* 사진 입력 칸 */
+    .imgf { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; margin-top: 5px; }
+    .imgf .th { height: 84px; aspect-ratio: var(--r, 1); max-width: 150px; overflow: hidden; border-radius: 6px; background: #eee; cursor: pointer; }
+    .imgf .th img, .img-item .th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .imgf .col { display: grid; gap: 6px; min-width: 0; }
+    .imgf .btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mm { font-size: 12px; color: var(--muted); }
+    .img-item .th { width: 56px; height: 56px; overflow: hidden; border-radius: 6px; background: #eee; cursor: pointer; }
+    .img-item .acts { display: grid; grid-template-columns: repeat(2, 28px); gap: 3px; }
+    /* 섹션 순서·추가 */
+    .sm-list { display: grid; gap: 6px; }
+    .sm-item { border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    .sm-item.over { border-color: var(--accent); box-shadow: 0 -3px 0 var(--accent); }
+    .sm-item.fixed { background: #faf8f5; color: var(--muted); }
+    .sm-row { display: flex; align-items: center; gap: 8px; padding: 8px 10px; }
+    .sm-h { cursor: grab; color: #aaa; font-size: 16px; user-select: none; width: 18px; text-align: center; }
+    .sm-name { flex: 1; cursor: pointer; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sm-tag { font-size: 11px; background: #f1ede7; padding: 2px 7px; border-radius: 999px; color: var(--muted); white-space: nowrap; }
+    .sm-acts { display: flex; gap: 4px; }
+    .sm-acts button { border: 1px solid var(--line); background: #fff; border-radius: 6px; font-size: 11px; padding: 3px 7px; }
+    .sm-acts button.danger { color: var(--warn); }
+    .sm-edit { padding: 12px; display: grid; gap: 10px; border-top: 1px dashed var(--line); }
+    .sm-add { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    /* 색 직접 선택 */
+    .cust { display: grid; gap: 10px; margin-top: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #fcfbfa; }
+    .cust-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .cust .cl { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+    .cust input[type=color] { width: 100%; height: 38px; border: 1px solid var(--line); border-radius: 8px; padding: 2px; background: #fff; cursor: pointer; }
+    .cust-detail { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+    .sw.custom i { background: conic-gradient(#e2849f, #e8c66f, #7a9178, #4a74b4, #7a3f9a, #e2849f); }
+    .gbm-item { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; display: grid; gap: 3px; font-size: 13px; background: #fff; }
+    .gbm-item small { color: var(--muted); }
+    .gbm-item p { white-space: pre-wrap; word-break: break-word; }
     .gh-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; max-height: 260px; overflow: auto; }
     .gh-grid button { border: 1px solid var(--line); border-radius: 6px; padding: 0; overflow: hidden; aspect-ratio: 1; background: #eee; }
     .gh-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -98,21 +154,38 @@
 <body>
   <header>
     <h1><span class="t-full">청첩장 편집기</span> <span class="chip" id="st-auth">로그인 필요</span><span class="chip warn" id="st-dirty" hidden>저장 안 된 변경 있음</span></h1>
-    <button class="b" id="btn-preview">미리보기 ↗</button>
+    <button class="b" id="btn-pv">미리보기 패널 ▢</button>
+    <button class="b" id="btn-preview">새 탭 미리보기 ↗</button>
     <button class="b" id="btn-open">청첩장 열기 ↗</button>
     <button class="b" id="btn-login">관리자 로그인</button>
     <button class="b primary" id="btn-save" disabled>저장</button>
   </header>
-  <div class="main">
-    <p class="note"><b>미리보기 ↗</b>를 누르면 새 탭에 청첩장이 열리고, 여기서 고치는 내용이 저장 전에도 바로 반영됩니다. <b>저장하기</b>를 눌러야 실제 청첩장에 적용됩니다.</p>
-    <aside class="panel" id="panel"></aside>
+  <div class="layout">
+    <div class="main">
+      <p class="note">오른쪽 <b>실시간 미리보기</b>에 고치는 내용이 저장 전에도 바로 보입니다. <b>저장하기</b>를 눌러야 실제 청첩장에 적용됩니다. (화면이 좁으면 <b>새 탭 미리보기 ↗</b>를 쓰세요)</p>
+      <aside class="panel" id="panel"></aside>
+    </div>
+    <section class="pv" id="pv">
+      <div class="pv-bar"><b>실시간 미리보기</b><button class="b sm" id="pv-intro" title="인트로(봉투·LP)를 켠 상태로 새 탭에서 확인">인트로 보기 ↗</button></div>
+      <iframe id="pv-frame" src="index.html?preview&nointro" title="청첩장 미리보기"></iframe>
+    </section>
+  </div>
+  <div class="cm" id="cm" hidden>
+    <div class="cm-box">
+      <div class="cm-head"><b>사진 위치·크기 (크롭)</b><button class="b sm" id="cm-x" type="button">닫기</button></div>
+      <div class="cm-stage"><div class="cm-frame" id="cm-frame"><img id="cm-img" alt="" draggable="false"></div></div>
+      <p class="hint">사진을 <b>드래그</b>해서 보여줄 부분을 맞추고, 아래에서 <b>확대</b>하세요. 같은 사진은 청첩장 어디서든 이 위치로 보입니다. 아래 비율 버튼은 어떻게 보일지 확인용입니다.</p>
+      <div class="cm-ratios" id="cm-ratios"></div>
+      <div class="rng"><span style="font-size:12px;color:var(--muted)">확대</span><input type="range" id="cm-z" min="100" max="300" value="100"><output id="cm-zo">100%</output></div>
+      <div class="cm-acts"><button class="b sm" id="cm-center" type="button">가운데로</button><button class="b sm danger" id="cm-clear" type="button">크롭 해제</button><button class="b primary" id="cm-ok" type="button">적용</button></div>
+    </div>
   </div>
   <datalist id="dl-images"></datalist>
   <datalist id="dl-music"></datalist>
   <div class="toast" id="toast"></div>
 
   <script type="module">
-    import { FIREBASE_CONFIG, ADMIN_EMAILS, SDK, DEFAULT_CONFIG, FONTS, PALETTES, PRESETS, DESIGN_OPTIONS, THEMES, merge, getPath, setPath, fetchSavedConfig } from './common.js';
+    import { FIREBASE_CONFIG, ADMIN_EMAILS, SDK, DEFAULT_CONFIG, FONTS, PALETTES, PRESETS, DESIGN_OPTIONS, THEMES, merge, getPath, setPath, fetchSavedConfig, resolvePalette, deriveColors, fullOrder, SECTION_LABELS } from './common.js?v=4';
 
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -125,9 +198,9 @@
     function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2200); }
 
     // ---------- 미리보기 ----------
-    let pvTimer = null, pvReady = false;
+    let pvTimer = null, loaded = false;   // loaded: 저장된 설정을 다 읽은 뒤에만 미리보기로 보냄(기본값이 잠깐 보이는 것 방지)
     // 새 탭 미리보기와 연결 (같은 브라우저 안에서만 통신)
-    function pushPreview() { chan.postMessage({ type: 'config', config: cfg, overrides }); }
+    function pushPreview() { if (loaded) chan.postMessage({ type: 'config', config: cfg, overrides }); }
     function paintSave() {
       const dirty = JSON.stringify(cfg) !== savedJSON, b = $('btn-save');
       $('st-dirty').hidden = !dirty;
@@ -143,7 +216,10 @@
     }
     chan.onmessage = (e) => { if (e.data && e.data.type === 'preview-ready') pushPreview(); };
     const scrollPreview = (id) => id && chan.postMessage({ type: 'scrollTo', id });
-    $('btn-preview').onclick = () => open('index.html?preview', 'wedding-preview');
+    $('btn-preview').onclick = () => open('index.html?preview&nointro', 'wedding-preview');
+    $('pv-intro').onclick = () => open('index.html?preview', 'wedding-preview');
+    $('btn-pv').onclick = () => { document.body.classList.toggle('no-pv'); try { localStorage.setItem('ed_no_pv', document.body.classList.contains('no-pv') ? '1' : ''); } catch {} };
+    try { if (localStorage.getItem('ed_no_pv')) document.body.classList.add('no-pv'); } catch {}
     $('btn-open').onclick = () => {
       if (!$('st-dirty').hidden && !confirm('저장하지 않은 변경이 있습니다. 실제 청첩장에는 저장한 내용만 보입니다. 그래도 열까요?')) return;
       open('./?v=' + Date.now(), '_blank', 'noopener');
@@ -165,8 +241,9 @@
       ROW(C(`couple.${s}.fatherLate`, '아버지 故 표시'), C(`couple.${s}.motherLate`, '어머니 故 표시')),
       T(`couple.${s}.relation`, '관계', { hint: '아들, 장남, 차녀 등' })];
 
+    const RATIO_OPTS = [['', '배치별 기본'], ['1/1', '정사각 1:1'], ['4/5', '세로 4:5'], ['3/4', '세로 3:4'], ['2/3', '세로 2:3'], ['4/3', '가로 4:3'], ['3/2', '가로 3:2'], ['16/9', '와이드 16:9']];
     const GROUPS = [
-      { id: 'github', title: 'GitHub 연결', sub: '사진·음악 바로 올리기', fields: [X(githubTools)] },
+      { id: 'github', title: 'GitHub 연결', sub: '사진·음악 바로 올리기', keep: true, fields: [X(githubTools)] },
       { id: 'basic', title: '기본 정보', sub: '이름·부모님·예식', go: 'top', fields: [
         ...person('groom', '신랑'), ...person('bride', '신부'), H('예식'),
         ROW(T('wedding.date', '날짜', { type: 'date' }), T('wedding.time', '시간', { type: 'time' })),
@@ -174,8 +251,7 @@
         T('wedding.address', '주소'), T('wedding.tel', '예식장 전화번호', { hint: '선택' })] },
       { id: 'hero', title: '메인 화면', sub: '디자인·사진·문구', go: 'top', fields: [
         X(presetPicker),
-        T('hero.image', '메인 사진', { list: 'dl-images', hint: 'images/파일명.jpg' }),
-        R('hero.focusY', '사진 세로 위치 (얼굴이 잘리면 조절)', 0, 100, '%'),
+        X((b) => imgField(b, 'hero.image', '메인 사진 (얼굴이 잘리면 크롭·위치로 조절)', '6/13', 'main-')),
         R('hero.shade', '사진 어둡게 (글씨가 잘 보이도록)', 0, 70, '%'),
         T('hero.title', '영문 타이틀', { hint: '필기체·에디토리얼' }),
         T('hero.subtitle', '작은 문구', { hint: '필기체·에디토리얼·아치·매거진' }),
@@ -190,6 +266,7 @@
         ROW(S('gallery.layout', '갤러리', DESIGN_OPTIONS.gallery), S('design.calendar', '달력', DESIGN_OPTIONS.calendar)),
         ROW(S('design.accounts', '계좌', DESIGN_OPTIONS.accounts), C('design.paper', '달력 배경을 찢어진 종이로')),
         X((box) => { box.innerHTML = '<p class="hint">메인 화면 모양은 <b>메인 화면</b> 메뉴, 색과 글꼴은 <b>색상·글꼴</b> 메뉴에서 바꿉니다. 테마를 누르면 이 값들이 한 번에 바뀌고, 그 뒤 하나씩 다시 바꿀 수 있습니다.</p>'; })] },
+      { id: 'order', title: '섹션 순서·추가', sub: '끌어서 이동 · 새 섹션 만들기', fields: [X(sectionManager)] },
       { id: 'theme', title: '색상·글꼴', sub: '분위기', go: 'top', fields: [
         X(palettePicker),
         S('theme.scriptFont', '필기체 (영문 타이틀)', fontOpts('script'), { sample: 'script' }),
@@ -200,20 +277,25 @@
         ROW(T('greeting.label', '영문 라벨'), T('greeting.title', '제목')), TA('greeting.message', '인사말'),
         ROW(T('greeting.trackTitle', '트랙 제목', { hint: '가사형' }), T('greeting.photoText', '사진 위 손글씨', { hint: '가사형' }))] },
       { id: 'gallery', title: '갤러리', go: 'sec-gallery', fields: [
-        ROW(T('gallery.title', '제목'), S('gallery.layout', '배치', DESIGN_OPTIONS.gallery)), X(galleryEditor), X(photoHelper)] },
+        ROW(T('gallery.title', '제목'), S('gallery.layout', '배치', DESIGN_OPTIONS.gallery)),
+        S('gallery.ratio', '사진 비율 (사진이 잘리는 모양)', RATIO_OPTS, { hint: '벽돌형은 사진 원래 비율로 보입니다' }),
+        X((b) => imageList(b, 'gallery.images', '4/5')),
+        X((b) => { b.innerHTML = '<p class="hint">사진마다 <b>✂</b>를 누르면 얼굴이 잘리지 않게 위치와 크기를 정할 수 있습니다. 같은 사진은 청첩장 어디서든 같은 위치로 보입니다.</p>'; })] },
       { id: 'calendar', title: '달력', go: 'sec-calendar', fields: [C('calendar.countdown', 'D-day 카운트다운 표시')] },
       { id: 'location', title: '오시는 길', go: 'sec-location', fields: [
-        T('location.mapQuery', '지도 앱 검색어', { hint: '비우면 예식장 이름으로 검색' }), C('location.embedMap', '지도 미리보기 표시 (구글 지도)'),
+        T('location.mapQuery', '지도 앱 검색어', { hint: '비우면 예식장 이름 → 주소 순으로 검색' }), X(mapChecker),
+        X((b) => imgField(b, 'location.mapImage', '지도 사진 (네이버 지도 화면 캡처, 선택)', '16/10', 'map-')),
+        C('location.googleEmbed', '지도 사진이 없을 때 구글 지도 미리보기를 보여주기'),
         X((box) => listEditor(box, 'location.transport', [{ k: 'label', ph: '구분 (지하철, 버스, 주차)' }, { k: 'text', ph: '안내 내용', ta: true }], { label: '', text: '' }, '교통 안내 추가'))] },
       { id: 'accounts', title: '마음 전하실 곳', sub: '계좌', go: 'sec-accounts', fields: [
         TA('accounts.intro', '안내 문구'), H('신랑측'),
         X((box) => listEditor(box, 'accounts.groom', [{ k: 'role', ph: '신랑 / 아버지 / 어머니' }, { k: 'bank', ph: '은행' }, { k: 'number', ph: '계좌번호' }, { k: 'holder', ph: '예금주' }], { role: '', bank: '', number: '', holder: '' }, '신랑측 계좌 추가')),
         H('신부측'),
         X((box) => listEditor(box, 'accounts.bride', [{ k: 'role', ph: '신부 / 아버지 / 어머니' }, { k: 'bank', ph: '은행' }, { k: 'number', ph: '계좌번호' }, { k: 'holder', ph: '예금주' }], { role: '', bank: '', number: '', holder: '' }, '신부측 계좌 추가'))] },
-      { id: 'rsvp', title: '참석 의사', sub: '응답 확인', go: 'sec-rsvp', fields: [TA('rsvp.message', '안내 문구'), T('rsvp.deadline', '회신 기한', { hint: '예: 4월 30일까지, 비우면 숨김' }), X(rsvpViewer)] },
+      { id: 'rsvp', title: '참석 의사', sub: '응답 확인', keep: true, go: 'sec-rsvp', fields: [TA('rsvp.message', '안내 문구'), T('rsvp.deadline', '회신 기한', { hint: '예: 4월 30일까지, 비우면 숨김' }), X(rsvpViewer)] },
       { id: 'snap', title: '스냅 공유', sub: '하객 사진 모으기', go: 'sec-snap', fields: [
-        C('sections.snap', '스냅 공유 섹션 표시'), T('snap.title', '제목'), TA('snap.message', '안내 문구'),
-        T('snap.url', '공유 앨범 링크', { hint: '구글 포토 공유 앨범 등' }),
+        T('snap.title', '제목'), TA('snap.message', '안내 문구'),
+        T('snap.url', '공유 앨범 링크', { hint: '구글 포토 공유 앨범 등 · 표시 여부는 \'섹션 순서·추가\'에서' }),
         X((box) => { box.innerHTML = '<p class="hint">구글 포토 앱 → 새 앨범 → <b>공유</b> → 링크 만들기 → 다른 사람이 사진을 추가할 수 있게 설정 후 링크를 붙여넣으세요. 하객이 앨범에 직접 사진을 올립니다. (무료)</p>'; })] },
       { id: 'effects', title: '효과·배경음악', fields: [
         C('effects.reveal', '스크롤하면 내용이 나타나는 효과'),
@@ -222,10 +304,8 @@
           S('effects.amount', '양', [['low', '적게'], ['mid', '보통'], ['high', '많이']])),
         H('배경음악'), C('bgm.enabled', '배경음악 사용'),
         T('bgm.src', '음악 파일', { list: 'dl-music', hint: 'music/파일명.mp3' }), R('bgm.volume', '볼륨', 5, 100, '%'), X(musicHelper)] },
-      { id: 'sections', title: '섹션 표시', fields: [
-        ROW(C('sections.greeting', '인사말'), C('sections.gallery', '갤러리')), ROW(C('sections.calendar', '달력'), C('sections.location', '오시는 길')),
-        ROW(C('sections.accounts', '마음 전하실 곳'), C('sections.rsvp', '참석 의사')), ROW(C('sections.snap', '스냅 공유'), C('sections.guestbook', '방명록')), C('sections.share', '공유 버튼')] },
       { id: 'closing', title: '마무리', go: 'sec-closing', fields: [T('closing.script', '필기체 문구'), TA('closing.message', '마무리 인사')] },
+      { id: 'gbook', title: '방명록 관리', sub: '메시지 삭제', keep: true, go: 'sec-guestbook', fields: [X(gbManager)] },
       { id: 'backup', title: '백업·초기화', fields: [X(backupTools)] }
     ];
 
@@ -272,11 +352,14 @@
         const d = document.createElement('details'); d.className = 'g'; d.dataset.id = g.id;
         d.innerHTML = `<summary>${esc(g.title)}${g.sub ? `<small>${esc(g.sub)}</small>` : ''}</summary>`;
         const body = document.createElement('div'); body.className = 'gb';
-        g.fields.forEach((f) => body.appendChild(fieldEl(f)));
+        const fill = () => { body.innerHTML = ''; g.fields.forEach((f) => body.appendChild(fieldEl(f))); };
+        fill();
         d.appendChild(body);
         if (g.id === openId) d.open = true;
         d.addEventListener('toggle', () => {
           if (!d.open) return;
+          if (!g.keep && !d.dataset.fresh) fill();
+          delete d.dataset.fresh;
           panel.querySelectorAll('details[open]').forEach((x) => x !== d && (x.open = false));
           scrollPreview(g.go);
         });
@@ -295,12 +378,13 @@
         arch: `<span class="t" style="top:4px;font-family:'Pinyon Script';font-size:12px;color:#a8865f;text-shadow:none">A &amp; B</span><span style="position:absolute;left:30%;right:30%;top:20px;bottom:0;border-radius:99px 99px 0 0;background:#b9ab98"></span>`,
         magazine: `<span class="t" style="top:4px;font-family:'Bodoni Moda';font-weight:600;font-size:17px;letter-spacing:-.5px">WEDDING</span>`,
         invite: `<span style="position:absolute;inset:0;background:linear-gradient(transparent 30%,#fff 85%)"></span><span class="t" style="bottom:8px;font-family:'Great Vibes';font-size:15px;color:#e2849f;text-shadow:none">Getting married</span>`,
-        record: `<span style="position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:repeating-radial-gradient(circle,#222 0 2px,#3a3a3a 2px 3px)"></span><span style="position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:#c66f55"></span>`
+        record: `<span style="position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:repeating-radial-gradient(circle,#222 0 2px,#3a3a3a 2px 3px)"></span><span style="position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:#c66f55"></span>`,
+        bookcover: `<span style="position:absolute;left:14px;right:14px;top:5px;bottom:5px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)"></span><span style="position:absolute;left:14px;right:14px;top:5px;height:26px;background:#b9ab98"></span><span style="position:absolute;left:20px;width:34px;top:36px;height:4px;background:#1f6f57"></span><span style="position:absolute;left:20px;top:42px;width:44px;height:6px;background:#222"></span><span style="position:absolute;left:20px;width:34px;top:52px;height:3px;background:#1f6f57"></span>`
       };
       Object.entries(PRESETS).forEach(([k, label]) => {
         const c = document.createElement('button'); c.type = 'button'; c.className = 'card' + (cfg.hero.preset === k ? ' on' : '');
-        const light = k === 'vertical' || k === 'arch' || k === 'record';
-        c.innerHTML = `<div class="thumb" style="${k === 'record' ? 'background:#c66f55' : light ? 'background:#f6f2eb' : 'background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url(' + esc(overrides[cfg.hero.image] || cfg.hero.image) + ')'}">${thumbs[k]}</div>${esc(label)}`;
+        const light = k === 'vertical' || k === 'arch' || k === 'record' || k === 'bookcover';
+        c.innerHTML = `<div class="thumb" style="${k === 'record' ? 'background:#c66f55' : k === 'bookcover' ? 'background:#e8e6e1' : light ? 'background:#f6f2eb' : 'background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url(' + esc(overrides[cfg.hero.image] || cfg.hero.image) + ')'}">${thumbs[k]}</div>${esc(label)}`;
         c.onclick = () => { cfg.hero.preset = k; wrap.querySelectorAll('.card').forEach((x) => x.classList.remove('on')); c.classList.add('on'); changed(); scrollPreview('top'); };
         wrap.appendChild(c);
       });
@@ -323,14 +407,53 @@
     }
 
     function palettePicker(box) {
-      box.innerHTML = `<span style="font-size:12px;color:var(--muted)">색 테마</span><div class="swatches" style="margin-top:6px"></div>`;
-      const wrap = box.querySelector('.swatches');
-      Object.entries(PALETTES).forEach(([k, p]) => {
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'sw' + (cfg.theme.palette === k ? ' on' : '');
-        b.innerHTML = `<i><b style="background:${p.bg}"></b><b style="background:${p.accent}"></b><b style="background:${p.text}"></b></i>${esc(p.label)}`;
-        b.onclick = () => { cfg.theme.palette = k; wrap.querySelectorAll('.sw').forEach((x) => x.classList.remove('on')); b.classList.add('on'); changed(); };
-        wrap.appendChild(b);
-      });
+      const COLOR_KEYS = [['bg', '배경'], ['text', '글자'], ['accent', '포인트']];
+      const DETAIL = [['surface', '카드·구분 배경'], ['muted', '보조 글자'], ['line', '선'], ['page', '바깥 배경'], ['paper', '종이·띠 색']];
+      const draw = () => {
+        box.innerHTML = `<span class="lbl">색 테마</span><div class="swatches" style="margin-top:6px"></div><div id="cust-box"></div>`;
+        const wrap = box.querySelector('.swatches');
+        const pick = (k) => { cfg.theme.palette = k; changed(); draw(); };
+        Object.entries(PALETTES).forEach(([k, p]) => {
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'sw' + (cfg.theme.palette === k ? ' on' : '');
+          b.innerHTML = `<i><b style="background:${p.bg}"></b><b style="background:${p.accent}"></b><b style="background:${p.text}"></b></i>${esc(p.label)}`;
+          b.onclick = () => pick(k);
+          wrap.appendChild(b);
+        });
+        const cb = document.createElement('button'); cb.type = 'button'; cb.className = 'sw custom' + (cfg.theme.palette === 'custom' ? ' on' : '');
+        cb.innerHTML = `<i></i>직접 선택`;
+        cb.onclick = () => {
+          // 처음 '직접 선택'을 누르면 지금 쓰는 색에서 시작 (그 뒤로는 고른 색을 기억)
+          if (!cfg.theme.customInit) { const cur = resolvePalette(cfg.theme); cfg.theme.custom = { bg: cur.bg, surface: cur.surface, text: cur.text, muted: cur.muted, accent: cur.accent, line: cur.line, page: cur.page, paper: cur.paper || cur.surface, auto: false }; cfg.theme.customInit = true; }
+          pick('custom');
+        };
+        wrap.appendChild(cb);
+        if (cfg.theme.palette !== 'custom') return;
+
+        const c = cfg.theme.custom, cbx = box.querySelector('#cust-box');
+        cbx.innerHTML = `<div class="cust">
+          <div class="cust-row">${COLOR_KEYS.map(([k, t]) => `<label class="cl">${t}<input type="color" data-k="${k}" value="${esc(c[k])}"></label>`).join('')}</div>
+          <label class="chk"><input type="checkbox" id="cust-auto" ${c.auto ? 'checked' : ''}><span>나머지 색(카드·선·보조 글자 등)은 자동으로 맞추기</span></label>
+          <details><summary style="cursor:pointer;font-size:12px;color:var(--muted)">세부 색 직접 조정</summary>
+            <div class="cust-detail">${DETAIL.map(([k, t]) => `<label class="cl">${t}<input type="color" data-k="${k}" value="${esc(c[k])}"></label>`).join('')}</div></details>
+          <label class="f"><span>다른 색 테마의 색으로 다시 시작</span><select class="in" id="cust-from"><option value="">선택하세요</option>${Object.entries(PALETTES).map(([k, p]) => `<option value="${k}">${esc(p.label)}</option>`).join('')}</select></label>
+        </div>`;
+        const inputs = [...cbx.querySelectorAll('input[type=color]')], auto = cbx.querySelector('#cust-auto');
+        const sync = () => inputs.forEach((i) => { i.value = c[i.dataset.k]; });
+        const derive = () => Object.assign(c, deriveColors(c.bg, c.text, c.accent));
+        inputs.forEach((i) => i.oninput = () => {
+          c[i.dataset.k] = i.value;
+          if (['bg', 'text', 'accent'].includes(i.dataset.k)) { if (c.auto) { derive(); sync(); } }
+          else { c.auto = false; auto.checked = false; }
+          changed();
+        });
+        auto.onchange = () => { c.auto = auto.checked; if (c.auto) { derive(); sync(); } changed(); };
+        cbx.querySelector('#cust-from').onchange = (e) => {
+          const p = PALETTES[e.target.value]; if (!p) return;
+          Object.assign(c, { bg: p.bg, surface: p.surface, text: p.text, muted: p.muted, accent: p.accent, line: p.line, page: p.page, paper: p.paper || p.surface, auto: false });
+          auto.checked = false; sync(); changed(); e.target.value = '';
+        };
+      };
+      draw();
     }
 
     function listEditor(box, path, cols, blank, addLabel) {
@@ -363,20 +486,135 @@
       draw();
     }
 
-    let redrawGallery = () => {};
-    function galleryEditor(box) {
+    // ---- 사진 크롭: cfg.crops[사진경로] = { x, y, z } (초점 % + 확대 배율) ----
+    const cropOf = (p) => { const k = cfg.crops && cfg.crops[p]; if (k) return { x: Number(k.x), y: Number(k.y), z: Math.max(1, Number(k.z) || 1) }; return { x: 50, y: p === cfg.hero.image ? (Number(cfg.hero.focusY) || 40) : 50, z: 1 }; };
+    const cropCss = (p) => { const k = cropOf(p); return `object-position:${k.x}% ${k.y}%;${k.z > 1 ? `scale:${k.z};transform-origin:${k.x}% ${k.y}%;` : ''}`; };
+    const thumbImg = (p) => `<img alt="" src="${esc(overrides[p] || p)}" style="${cropCss(p)}">`;
+
+    const CM_RATIOS = [['1/1', '1:1'], ['4/5', '4:5'], ['3/4', '3:4'], ['2/3', '2:3'], ['4/3', '4:3'], ['3/2', '3:2'], ['16/9', '16:9'], ['16/10', '지도 16:10'], ['6/13', '메인(폰 화면)']];
+    let cmState = null;
+    function openCrop(path, ratio, done) {
+      if (!path) { toast('먼저 사진을 넣어주세요'); return; }
+      const cm = $('cm'), frame = $('cm-frame'), img = $('cm-img'), zr = $('cm-z');
+      const k = cropOf(path);
+      cmState = { path, x: k.x, y: k.y, z: k.z, ratio: ratio || '4/5', done, nw: 0, nh: 0 };
+      img.onload = () => { cmState.nw = img.naturalWidth; cmState.nh = img.naturalHeight; layout(); };
+      img.src = overrides[path] || path;
+      cm.hidden = false;
+      const rat = () => { const [a, b] = String(cmState.ratio).split('/').map(Number); return (a / b) || 1; };
+      function layout() {
+        const r = rat(), W = Math.min(460, innerWidth - 90), H = Math.min(innerHeight * 0.52, 460);
+        const w = Math.min(W, H * r), h = w / r;
+        frame.style.width = w + 'px'; frame.style.height = h + 'px';
+        paint();
+      }
+      function paint() {
+        const st = cmState; img.style.objectPosition = st.x + '% ' + st.y + '%';
+        img.style.scale = st.z > 1 ? String(st.z) : ''; img.style.transformOrigin = st.x + '% ' + st.y + '%';
+        zr.value = Math.round(st.z * 100); $('cm-zo').textContent = Math.round(st.z * 100) + '%';
+      }
+      cmState.layout = layout; cmState.paint = paint;
+      const chips = $('cm-ratios'); chips.innerHTML = '';
+      const list = (ratio && !CM_RATIOS.some((r) => r[0] === ratio)) ? [[ratio, '현재 배치'], ...CM_RATIOS] : CM_RATIOS;
+      list.forEach(([v, t]) => {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.className = v === cmState.ratio ? 'on' : '';
+        b.onclick = () => { cmState.ratio = v; chips.querySelectorAll('button').forEach((x) => x.classList.remove('on')); b.classList.add('on'); layout(); };
+        chips.appendChild(b);
+      });
+      layout();
+    }
+    // 드래그로 초점 이동 (화면에서 사진이 움직이는 방향 그대로)
+    (() => {
+      const frame = $('cm-frame'); let drag = null;
+      frame.addEventListener('pointerdown', (e) => { if (!cmState) return; frame.setPointerCapture(e.pointerId); drag = { sx: e.clientX, sy: e.clientY, x0: cmState.x, y0: cmState.y }; });
+      frame.addEventListener('pointermove', (e) => {
+        if (!drag || !cmState || !cmState.nw) return;
+        const fw = frame.clientWidth, fh = frame.clientHeight, s = Math.max(fw / cmState.nw, fh / cmState.nh) * cmState.z;
+        const rx = cmState.nw * s - fw, ry = cmState.nh * s - fh;
+        const cl = (v) => Math.max(0, Math.min(100, v));
+        if (rx > 0.5) cmState.x = cl(drag.x0 - (e.clientX - drag.sx) / rx * 100);
+        if (ry > 0.5) cmState.y = cl(drag.y0 - (e.clientY - drag.sy) / ry * 100);
+        cmState.paint();
+      });
+      const end = () => { drag = null; };
+      frame.addEventListener('pointerup', end); frame.addEventListener('pointercancel', end);
+      $('cm-z').oninput = (e) => { if (!cmState) return; cmState.z = Number(e.target.value) / 100; cmState.paint(); };
+      $('cm-center').onclick = () => { if (!cmState) return; cmState.x = 50; cmState.y = 50; cmState.z = 1; cmState.paint(); };
+      const close = () => { $('cm').hidden = true; cmState = null; };
+      $('cm-x').onclick = close;
+      $('cm').addEventListener('pointerdown', (e) => { if (e.target === $('cm')) close(); });
+      $('cm-clear').onclick = () => { if (!cmState) return; if (cfg.crops) delete cfg.crops[cmState.path]; const d = cmState.done; close(); changed(); d && d(); toast('크롭을 해제했습니다'); };
+      $('cm-ok').onclick = () => {
+        if (!cmState) return; const r1 = (v) => Math.round(v * 10) / 10;
+        if (!cfg.crops) cfg.crops = {};
+        cfg.crops[cmState.path] = { x: r1(cmState.x), y: r1(cmState.y), z: Math.round(cmState.z * 100) / 100 };
+        const d = cmState.done; close(); changed(); d && d(); toast('크롭을 적용했습니다');
+      };
+      addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('cm').hidden) close(); });
+    })();
+
+    // ---- 사진 올리기 (GitHub 연결 시 바로 업로드, 아니면 내려받기) ----
+    async function uploadFiles(files, prefix, msg) {
+      const out = [];
+      for (const [i, f] of files.entries()) {
+        msg.textContent = `사진 줄이는 중 (${i + 1}/${files.length})`;
+        const blob = await shrink(f, 1600, .82);
+        const name = prefix + cleanName(f.name, 'photo') + '-' + stamp() + i + '.jpg';
+        const path = 'images/' + name;
+        overrides[path] = URL.createObjectURL(blob);
+        out.push({ name, blob, path });
+      }
+      if (GH.token) {
+        try {
+          for (const [i, o] of out.entries()) { msg.textContent = `GitHub에 올리는 중 (${i + 1}/${out.length})`; await GH.put(o.path, o.blob, 'Add ' + o.path); uploaded.add(o.path); }
+          msg.innerHTML = `${out.length}장을 올렸습니다. 위의 <b>저장하기</b>를 눌러주세요.`;
+          repoImages.push(...out.map((o) => o.path));
+        } catch (err) { console.error(err); msg.innerHTML = '<span class="gh-no">올리지 못했습니다: ' + esc(err.message) + '</span><br>대신 파일로 내려받습니다.'; await download(out); }
+      } else {
+        await download(out);
+        msg.innerHTML = `${out.length}장 준비 완료. 내려받은 파일을 GitHub <b>images</b> 폴더에 올려야 실제 청첩장에 보입니다. (위 <b>GitHub 연결</b>을 하면 바로 올라갑니다)`;
+      }
+      return out.map((o) => o.path);
+    }
+
+    // 사진 한 장 입력 칸: 미리보기 + 경로 + 올리기 + 크롭
+    function imgField(box, path, label, ratio, prefix) {
       const draw = () => {
-        const arr = cfg.gallery.images;
-        box.innerHTML = `<span style="font-size:12px;color:var(--muted)">사진 목록 (${arr.length}장) · 순서대로 보여집니다</span>`;
+        const p = getPath(cfg, path) || '';
+        box.innerHTML = `<span class="lbl">${esc(label)}</span>
+          <div class="imgf" style="--r:${esc(ratio)}"><div class="th" title="눌러서 크롭">${p ? thumbImg(p) : ''}</div>
+            <div class="col"><input class="in" list="dl-images" placeholder="images/파일명.jpg" value="${esc(p)}">
+              <div class="btns"><label class="b sm">사진 올리기<input type="file" accept="image/*" hidden></label><button type="button" class="b sm" data-a="crop">✂ 크롭·위치</button></div><p class="mm"></p></div></div>`;
+        const inp = box.querySelector('input.in'), msg = box.querySelector('.mm');
+        inp.onchange = () => { setPath(cfg, path, inp.value.trim()); changed(); draw(); };
+        const crop = () => openCrop(getPath(cfg, path), ratio, draw);
+        box.querySelector('[data-a=crop]').onclick = crop; box.querySelector('.th').onclick = crop;
+        box.querySelector('input[type=file]').onchange = async (e) => {
+          const f = [...e.target.files]; if (!f.length) return;
+          const paths = await uploadFiles([f[0]], prefix || '', msg);
+          setPath(cfg, path, paths[0]); changed(); draw(); e.target.value = '';
+        };
+      };
+      draw();
+    }
+
+    // 사진 여러 장 목록 (갤러리 / 직접 추가한 갤러리)
+    function imageList(box, path, ratio) {
+      const draw = () => {
+        if (!Array.isArray(getPath(cfg, path))) setPath(cfg, path, []);
+        const arr = getPath(cfg, path);
+        box.innerHTML = `<span class="lbl">사진 목록 (${arr.length}장) · 순서대로 보여집니다</span>`;
         const list = document.createElement('div'); list.className = 'list'; list.style.marginTop = '6px';
         arr.forEach((p, i) => {
           const el = document.createElement('div'); el.className = 'img-item';
-          el.innerHTML = `<img alt=""><input class="in" list="dl-images"><div class="acts"><button data-a="up">▲</button><button data-a="down">▼</button><button data-a="del">✕</button></div>`;
-          const img = el.querySelector('img'), inp = el.querySelector('input');
-          img.src = overrides[p] || p; inp.value = p;
-          inp.oninput = () => { arr[i] = inp.value.trim(); img.src = overrides[arr[i]] || arr[i]; changed(); };
+          el.innerHTML = `<div class="th" title="눌러서 크롭">${thumbImg(p)}</div><input class="in" list="dl-images"><div class="acts"><button type="button" data-a="up">▲</button><button type="button" data-a="down">▼</button><button type="button" data-a="crop" title="크롭">✂</button><button type="button" data-a="del">✕</button></div>`;
+          const inp = el.querySelector('input'); inp.value = p;
+          inp.onchange = () => { arr[i] = inp.value.trim(); changed(); draw(); };
+          const crop = () => openCrop(arr[i], getPath(cfg, 'gallery.ratio') && path === 'gallery.images' ? getPath(cfg, 'gallery.ratio') : ratio, draw);
+          el.querySelector('.th').onclick = crop;
           el.querySelector('.acts').onclick = (e) => {
             const a = e.target.dataset.a; if (!a) return;
+            if (a === 'crop') return crop();
             if (a === 'del') arr.splice(i, 1);
             if (a === 'up' && i > 0) [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]];
             if (a === 'down' && i < arr.length - 1) [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]];
@@ -384,54 +622,37 @@
           };
           list.appendChild(el);
         });
-        const add = document.createElement('button'); add.type = 'button'; add.className = 'b sm'; add.textContent = '+ 사진 경로 추가'; add.style.marginTop = '8px';
-        add.onclick = () => { arr.push('images/'); changed(); draw(); };
-        const pick = document.createElement('button'); pick.type = 'button'; pick.className = 'b sm'; pick.textContent = '저장소 사진에서 고르기'; pick.style.margin = '8px 0 0 6px';
+        const bar = document.createElement('div'); bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-top:8px';
+        bar.innerHTML = `<label class="b sm">사진 올리기 (여러 장)<input type="file" accept="image/*" multiple hidden></label><button type="button" class="b sm" data-a="path">+ 경로로 추가</button><button type="button" class="b sm" data-a="repo">저장소 사진에서 고르기</button>`;
+        const msg = document.createElement('p'); msg.className = 'mm'; msg.style.marginTop = '6px';
         const grid = document.createElement('div'); grid.className = 'gh-grid'; grid.hidden = true;
-        pick.onclick = async () => {
+        bar.querySelector('input').onchange = async (e) => {
+          const files = [...e.target.files]; if (!files.length) return;
+          const paths = await uploadFiles(files, '', msg); arr.push(...paths); changed(); draw(); e.target.value = '';
+        };
+        bar.querySelector('[data-a=path]').onclick = () => { arr.push('images/'); changed(); draw(); };
+        bar.querySelector('[data-a=repo]').onclick = async () => {
           grid.hidden = !grid.hidden; if (grid.hidden) return;
           if (!repoImages.length) { grid.innerHTML = '<p style="grid-column:1/-1;font-size:12px;color:var(--muted)">불러오는 중...</p>'; await loadAllRepoFiles(); }
-          grid.innerHTML = repoImages.length ? '' : '<p style="grid-column:1/-1;font-size:12px;color:var(--muted)">사진이 없습니다</p>';
-          repoImages.forEach((p) => { const b = document.createElement('button'); b.type = 'button'; b.title = p + ' 추가'; b.innerHTML = `<img src="${esc(overrides[p] || p)}" alt="" loading="lazy">`; b.onclick = () => { arr.push(p); changed(); draw(); toast('갤러리에 추가했습니다'); }; grid.appendChild(b); });
+          grid.innerHTML = repoImages.length ? '' : '<p style="grid-column:1/-1;font-size:12px;color:var(--muted)">사진이 없습니다 (GitHub 연결이 필요합니다)</p>';
+          repoImages.forEach((q) => { const b = document.createElement('button'); b.type = 'button'; b.title = q + ' 추가'; b.innerHTML = `<img src="${esc(overrides[q] || q)}" alt="" loading="lazy">`; b.onclick = () => { arr.push(q); changed(); draw(); toast('추가했습니다'); }; grid.appendChild(b); });
         };
-        box.append(list, add, pick, grid);
+        box.append(list, bar, msg, grid);
       };
-      redrawGallery = draw; draw();
+      draw();
     }
 
-    // 사진 준비 도우미: 크기 줄이기 + 이름 정리 + 다운로드
-    function photoHelper(box) {
-      const gh = !!GH.token;
-      box.innerHTML = `<div class="hint"><b>새 사진 넣기</b><br>사진을 고르면 가로·세로 최대 1600px로 줄인 뒤 ${gh ? '<b>GitHub images 폴더에 바로 올립니다.</b> 올린 뒤 <b>저장</b>을 눌러주세요.' : '내려받습니다. 내려받은 파일을 GitHub <b>images</b> 폴더에 올려야 실제 청첩장에 보입니다. (위 <b>GitHub 연결</b>을 하면 바로 올라갑니다)'}
-        <div class="row2" style="margin-top:8px"><select class="in" id="ph-target"><option value="gallery">갤러리에 추가</option><option value="hero">메인 사진으로</option></select>
-        <label class="b sm" style="text-align:center;padding-top:9px">사진 고르기<input type="file" accept="image/*" multiple hidden id="ph-file"></label></div><p id="ph-msg" style="margin-top:6px"></p></div>`;
-      box.querySelector('#ph-file').onchange = async (e) => {
-        const files = [...e.target.files]; if (!files.length) return;
-        const msg = box.querySelector('#ph-msg'); msg.textContent = '사진을 줄이는 중...';
-        const target = box.querySelector('#ph-target').value, out = [];
-        for (const [i, f] of files.entries()) {
-          msg.textContent = `사진 줄이는 중 (${i + 1}/${files.length})`;
-          const blob = await shrink(f, 1600, .82);
-          const name = (target === 'hero' ? 'main-' : '') + cleanName(f.name, 'photo') + '-' + stamp() + i + '.jpg';
-          const path = 'images/' + name;
-          overrides[path] = URL.createObjectURL(blob);
-          out.push({ name, blob, path });
-        }
-        if (GH.token) {
-          try {
-            for (const [i, o] of out.entries()) { msg.textContent = `GitHub에 올리는 중 (${i + 1}/${out.length})`; await GH.put(o.path, o.blob, 'Add ' + o.path); uploaded.add(o.path); }
-            msg.innerHTML = `${out.length}장을 올렸습니다. 이제 위의 <b>저장하기</b>를 눌러주세요.`;
-            repoImages.push(...out.map((o) => o.path));
-          } catch (err) { console.error(err); msg.innerHTML = '<span class="gh-no">올리지 못했습니다: ' + esc(err.message) + '</span><br>대신 파일로 내려받습니다.'; await download(out); }
-        } else {
-          await download(out);
-          msg.innerHTML = `${out.length}장 준비 완료. 내려받은 파일을 <b>images</b> 폴더에 올려주세요.`;
-        }
-        if (target === 'hero') cfg.hero.image = out[0].path; else out.forEach((o) => cfg.gallery.images.push(o.path));
-        changed(); redrawGallery(); if (target === 'hero') build();
-        e.target.value = '';
+    // 지도 확인 버튼: 청첩장과 같은 검색어로 세 지도를 열어 봄
+    function mapChecker(box) {
+      box.innerHTML = `<div class="hint">검색어가 정확한지 확인해 보세요. 아래 버튼은 청첩장의 지도 버튼과 같은 검색어로 열립니다. 비워두면 예식장 이름 → 주소 순으로 사용합니다.
+        <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="b sm" data-m="naver">네이버 지도</button><button class="b sm" data-m="kakao">카카오맵</button><button class="b sm" data-m="google">구글 지도</button></div></div>`;
+      box.onclick = (e) => {
+        const m = e.target.dataset.m; if (!m) return;
+        const q = encodeURIComponent((cfg.location.mapQuery || cfg.wedding.venue || cfg.wedding.address || '').trim());
+        open(({ naver: 'https://map.naver.com/p/search/', kakao: 'https://map.kakao.com/link/search/', google: 'https://www.google.com/maps/search/?api=1&query=' })[m] + q, '_blank', 'noopener');
       };
     }
+
     function shrink(file, max, q) {
       return new Promise((res, rej) => {
         const img = new Image(); img.onload = () => {
@@ -518,6 +739,117 @@
       };
       box.querySelector('#bk-revert').onclick = () => { if (!confirm('저장하지 않은 수정 내용을 버릴까요?')) return; cfg = merge(DEFAULT_CONFIG, JSON.parse(savedJSON || '{}')); build(); changed(); };
       box.querySelector('#bk-reset').onclick = () => { if (!confirm('모든 내용을 기본값으로 바꿀까요?')) return; cfg = structuredClone(DEFAULT_CONFIG); build(); changed(); };
+    }
+
+    // ---------- 섹션 순서·추가 ----------
+    const TYPE_NAMES = { text: '글', photo: '사진', quote: '인용구', photos: '갤러리', link: '링크 버튼' };
+    const CUSTOM_DEFAULTS = {
+      text: { label: '', title: '새 글', body: '여기에 내용을 적어주세요.' },
+      photo: { label: '', title: '', image: '', caption: '', ratio: '4/5', full: true },
+      quote: { body: '함께 걸어가는 길', author: '' },
+      photos: { label: '', title: '사진 모음', layout: 'grid', ratio: '', images: [] },
+      link: { label: '', title: '링크', body: '', btn: '바로가기', url: '' }
+    };
+    function customFields(i, s) {
+      const b = `custom.${i}.`;
+      const head = [ROW(T(b + 'label', '영문 라벨', { hint: '선택' }), T(b + 'title', '제목'))];
+      if (s.type === 'photo') return [...head, X((box) => imgField(box, b + 'image', '사진', s.ratio || '4/5')), TA(b + 'caption', '사진 설명 (선택)'),
+        ROW(S(b + 'ratio', '사진 비율', RATIO_OPTS.slice(1)), C(b + 'full', '화면 가득 (좌우 여백 없음)'))];
+      if (s.type === 'quote') return [TA(b + 'body', '문구'), T(b + 'author', '말한 사람 (선택)')];
+      if (s.type === 'photos') return [...head, ROW(S(b + 'layout', '배치', DESIGN_OPTIONS.gallery), S(b + 'ratio', '사진 비율', RATIO_OPTS)), X((box) => imageList(box, `custom.${i}.images`, s.ratio || '4/5'))];
+      if (s.type === 'link') return [...head, TA(b + 'body', '설명 (선택)'), ROW(T(b + 'btn', '버튼 글자'), T(b + 'url', '링크 주소', { hint: 'https://…' }))];
+      return [...head, TA(b + 'body', '내용')];
+    }
+    function sectionManager(box) {
+      const open = new Set(); let dragId = null;
+      const names = (cs) => cs.label || cs.title || ({ quote: (cs.body || '').slice(0, 14), photo: '사진' })[cs.type] || TYPE_NAMES[cs.type];
+      const draw = () => {
+        const order = fullOrder(cfg), customs = cfg.custom || [];
+        box.innerHTML = `<div class="hint">☰를 끌어서 순서를 바꾸거나 ▲▼를 누르세요. 체크를 풀면 청첩장에서 숨겨집니다. 이름을 누르면 미리보기가 그 위치로 이동합니다. 메인 화면은 항상 맨 위, 마무리는 맨 아래에 있습니다.</div>`;
+        const list = document.createElement('div'); list.className = 'sm-list'; list.style.marginTop = '10px';
+        const fixed = (t, tail) => { const d = document.createElement('div'); d.className = 'sm-item fixed'; d.innerHTML = `<div class="sm-row"><span class="sm-h" style="cursor:default">·</span><span class="sm-name" style="cursor:default">${t}</span>${tail || ''}</div>`; return d; };
+        list.appendChild(fixed('메인 화면 <small>(맨 위 고정)</small>'));
+        order.forEach((id) => {
+          const idx = customs.findIndex((c) => c && c.id === id), cs = idx >= 0 ? customs[idx] : null;
+          const on = cs ? cs.show !== false : !!cfg.sections[id];
+          const item = document.createElement('div'); item.className = 'sm-item'; item.dataset.id = id;
+          item.innerHTML = `<div class="sm-row" draggable="true"><span class="sm-h" title="끌어서 이동">☰</span><input type="checkbox" ${on ? 'checked' : ''} title="청첩장에 표시"><span class="sm-name">${esc(cs ? names(cs) : SECTION_LABELS[id])}</span>${cs ? `<span class="sm-tag">${TYPE_NAMES[cs.type] || '글'}</span>` : ''}
+            <span class="sm-acts"><button type="button" data-a="up">▲</button><button type="button" data-a="down">▼</button>${cs ? `<button type="button" data-a="edit">${open.has(id) ? '접기' : '편집'}</button><button type="button" data-a="del" class="danger">삭제</button>` : ''}</span></div>`;
+          const row = item.querySelector('.sm-row');
+          item.querySelector('input[type=checkbox]').onchange = (e) => { if (cs) cs.show = e.target.checked; else cfg.sections[id] = e.target.checked; changed(); };
+          item.querySelector('.sm-name').onclick = () => scrollPreview('sec-' + id);
+          const move = (d) => { const o = fullOrder(cfg), i = o.indexOf(id), j = i + d; if (j < 0 || j >= o.length) return; [o[i], o[j]] = [o[j], o[i]]; cfg.order = o; changed(); draw(); scrollPreview('sec-' + id); };
+          row.querySelector('.sm-acts').onclick = (e) => {
+            const a = e.target.dataset.a; if (!a) return;
+            if (a === 'up') move(-1); else if (a === 'down') move(1);
+            else if (a === 'edit') { open.has(id) ? open.delete(id) : open.add(id); draw(); }
+            else if (a === 'del') { if (!confirm('이 섹션을 삭제할까요?')) return; cfg.custom.splice(idx, 1); cfg.order = fullOrder(cfg).filter((x) => x !== id); open.delete(id); changed(); draw(); }
+          };
+          // 끌어서 순서 바꾸기 (놓은 자리 앞에 들어감)
+          row.addEventListener('dragstart', (e) => { dragId = id; e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', id); } catch {} });
+          row.addEventListener('dragend', () => { dragId = null; list.querySelectorAll('.over').forEach((x) => x.classList.remove('over')); });
+          item.addEventListener('dragover', (e) => { if (dragId && dragId !== id) { e.preventDefault(); item.classList.add('over'); } });
+          item.addEventListener('dragleave', () => item.classList.remove('over'));
+          item.addEventListener('drop', (e) => {
+            e.preventDefault(); item.classList.remove('over'); if (!dragId || dragId === id) return;
+            const o = fullOrder(cfg).filter((x) => x !== dragId); o.splice(o.indexOf(id), 0, dragId); cfg.order = o; dragId = null; changed(); draw();
+          });
+          if (cs && open.has(id)) {
+            const ed = document.createElement('div'); ed.className = 'sm-edit';
+            customFields(idx, cs).forEach((f) => ed.appendChild(fieldEl(f)));
+            item.appendChild(ed);
+          }
+          list.appendChild(item);
+        });
+        const cl = fixed('마무리 <small>(맨 아래 고정)</small>', `<input type="checkbox" ${cfg.sections.closing !== false ? 'checked' : ''} title="청첩장에 표시" style="margin-left:auto">`);
+        cl.querySelector('input').onchange = (e) => { cfg.sections.closing = e.target.checked; changed(); };
+        list.appendChild(cl);
+        const add = document.createElement('div'); add.className = 'sm-add';
+        add.innerHTML = '<span class="lbl" style="width:100%">새 섹션 추가</span>' + Object.entries(TYPE_NAMES).map(([t, n]) => `<button type="button" class="b sm" data-t="${t}">+ ${n}</button>`).join('');
+        add.onclick = (e) => {
+          const t = e.target.dataset.t; if (!t) return;
+          const id = 'c' + Date.now().toString(36).slice(-5) + Math.floor(Math.random() * 36).toString(36);
+          if (!Array.isArray(cfg.custom)) cfg.custom = [];
+          cfg.custom.push({ id, type: t, show: true, ...structuredClone(CUSTOM_DEFAULTS[t]) });
+          cfg.order = [...fullOrder(cfg).filter((x) => x !== id), id]; open.add(id);
+          changed(); draw(); toast(TYPE_NAMES[t] + ' 섹션을 맨 아래에 추가했습니다. 위치는 끌어서 바꾸세요');
+        };
+        box.append(list, add);
+      };
+      draw();
+    }
+
+    // ---------- 방명록 관리 (관리자) ----------
+    function gbManager(box) {
+      box.innerHTML = `<div class="hint"><b>방명록 메시지</b> — 삭제는 관리자 로그인 후 가능합니다. (청첩장에는 관리자 버튼이 없습니다)
+        <div style="display:flex;gap:6px;margin-top:8px"><button class="b sm" id="gbm-load">불러오기</button><button class="b sm" id="gbm-csv" disabled>엑셀(CSV) 받기</button></div><div id="gbm-out" style="margin-top:10px;display:grid;gap:6px"></div></div>`;
+      let rows = []; const out = box.querySelector('#gbm-out');
+      const load = async () => {
+        out.textContent = '불러오는 중...';
+        try {
+          const { fs, db } = fb;
+          const snap = await fs.getDocs(fs.query(fs.collection(db, 'guestbook'), fs.orderBy('createdAt', 'desc'), fs.limit(300)));
+          rows = snap.docs.map((d) => ({ id: d.id, name: d.data().name, message: d.data().message, at: d.data().createdAt ? d.data().createdAt.toDate() : null }));
+          out.innerHTML = rows.length ? '' : '<span style="color:var(--muted)">아직 메시지가 없습니다</span>';
+          rows.forEach((r) => {
+            const el = document.createElement('div'); el.className = 'gbm-item';
+            el.innerHTML = `<div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(r.name)}</b><small>${r.at ? esc(r.at.toLocaleString('ko-KR')) : ''}</small></div><p>${esc(r.message)}</p><div><button class="b sm danger">삭제</button></div>`;
+            el.querySelector('button').onclick = async () => {
+              if (!isAdmin) { toast('관리자 로그인 후 삭제할 수 있습니다'); return; }
+              if (!confirm(r.name + ' 님의 메시지를 삭제할까요?')) return;
+              try { await fs.deleteDoc(fs.doc(db, 'guestbook', r.id)); load(); } catch (e) { console.error(e); alert('삭제하지 못했습니다: ' + (e.code || e.message)); }
+            };
+            out.appendChild(el);
+          });
+          box.querySelector('#gbm-csv').disabled = !rows.length;
+        } catch (e) { console.error(e); out.textContent = '불러오지 못했습니다. (' + (e.code || e.message) + ')'; }
+      };
+      box.querySelector('#gbm-load').onclick = () => { if (!fb) return toast('잠시 후 다시 시도해 주세요'); load(); };
+      box.querySelector('#gbm-csv').onclick = () => {
+        const q = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+        const csv = '\ufeff' + ['이름,메시지,시각'].concat(rows.map((r) => [r.name, r.message, r.at ? r.at.toLocaleString('ko-KR') : ''].map(q).join(','))).join('\n');
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = '방명록.csv'; a.click();
+      };
     }
 
     // ---------- GitHub 바로 올리기 ----------
@@ -626,7 +958,7 @@
         const check = await fetchSavedConfig().catch(() => null);
         if (!check || JSON.stringify(merge(DEFAULT_CONFIG, check)) !== JSON.stringify(merge(DEFAULT_CONFIG, JSON.parse(json)))) throw new Error('저장 후 확인에서 내용이 다릅니다. 다시 저장해 주세요.');
         savedJSON = json; changed();
-        const missing = [cfg.hero.image, ...cfg.gallery.images, cfg.bgm.enabled ? cfg.bgm.src : ''].filter((p) => p && overrides[p] && !uploaded.has(p));
+        const missing = [cfg.hero.image, ...cfg.gallery.images, cfg.location.mapImage, ...(cfg.custom || []).flatMap((c) => [c.image, ...(c.images || [])]), cfg.bgm.enabled ? cfg.bgm.src : ''].filter((p) => p && overrides[p] && !uploaded.has(p));
         toast(missing.length ? '저장했습니다. 새 사진·음악 파일을 GitHub에 올려야 실제 청첩장에 보입니다.' : (uploaded.size ? '저장했습니다. 새로 올린 사진·음악은 1~2분 뒤 청첩장에 보입니다.' : '저장했습니다. 청첩장에 바로 반영됩니다.'));
       } catch (e) { console.error(e); alert('저장하지 못했습니다: ' + (e.code || e.message)); }
       finally { paintSave(); }
@@ -644,6 +976,7 @@
       if (draft && draft !== savedJSON && confirm('저장하지 않은 편집 내용이 있습니다. 이어서 편집할까요?')) cfg = merge(DEFAULT_CONFIG, JSON.parse(draft));
       else localStorage.removeItem(DRAFT_KEY);
     } catch {}
+    loaded = true;
     build(); changed();
     loadAllRepoFiles();
     initFirebase().catch((e) => { console.error(e); $('st-auth').textContent = 'Firebase 연결 실패'; });
