@@ -533,6 +533,14 @@
     .bb-blurb { margin-top: 14px; font-size: calc(13.5px * var(--ts, 1)); line-height: 1.95; color: #333; white-space: pre-line; text-align: justify; padding-bottom: 20px; border-bottom: 1px solid #ccc; }
     .bb-quotes { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; font-size: calc(13px * var(--ts, 1)); color: #444; line-height: 1.8; }
     .bb-quotes li { padding-left: 18px; position: relative; }
+    .bb-rec { margin-top: 18px; }
+    .bb-rec-t { font-size: calc(11px * var(--ts, 1)); letter-spacing: .4em; color: #888; margin-bottom: 8px; }
+    .bb-rec .stack { display: grid; }
+    .bb-rec .stack > li { grid-area: 1 / 1; opacity: 0; transition: opacity .7s ease; pointer-events: none; }
+    .bb-rec .stack > li.on { opacity: 1; pointer-events: auto; }
+    .bb-rec .stack .q { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line; }
+    .bb-rec-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: calc(12px * var(--ts, 1)); color: #888; }
+    .bb-rec-nav button { font: inherit; color: #333; background: none; border: 0; border-bottom: 1px solid #333; padding: 2px 0; cursor: pointer; letter-spacing: .08em; }
     .bb-quotes li::before { content: '▶'; position: absolute; left: 0; font-size: 9px; top: 4px; color: #666; }
     .bb-quotes small { color: #888; margin-left: 4px; }
     .bb-code { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 30px; }
@@ -1075,7 +1083,7 @@
         book: { series: '고전 문학 전집', no: String(w.m) + p2(w.d), title: bkTitle || `${G.name} & ${B.name}`, sub: `${G.nameEn} & ${B.nameEn}`,
           badge: '양가 부모님 선정 평생 필독서 | 하객 여러분 추천 도서',
           tagline: '서로 다른 두 사람이 만나 함께 써 내려갈 가장 긴 이야기\n오랜 「연애편」에 이은 본격 「결혼편」의 시작',
-          blurb: `${G.name}과(와) ${B.name}, 두 사람의 이야기는 우연한 만남에서 시작되었다. 같은 계절을 여러 번 지나며 서로의 하루가 되었고, 이제 한 권의 책으로 묶이려 한다.\n\n${w.y}년 ${w.m}월 ${w.d}일, ${W.venue}에서 이 이야기의 새로운 장이 펼쳐진다. 첫 페이지를 함께 넘겨 줄 소중한 분들을 초대한다.`,
+          blurb: `${G.name}, ${B.name} 두 사람의 이야기는 우연한 만남에서 시작되었다. 같은 계절을 여러 번 지나며 서로의 하루가 되었고, 이제 한 권의 책으로 묶이려 한다.\n\n${w.y}년 ${w.m}월 ${w.d}일, ${W.venue}에서 이 이야기의 새로운 장이 펼쳐진다. 첫 페이지를 함께 넘겨 줄 소중한 분들을 초대한다.`,
           quotes: '읽고 나니 나도 결혼하고 싶어졌다. | 신랑의 오랜 친구\n두 사람의 다음 장이 벌써 기다려진다. | 신부의 단짝', price: '축하의 마음' },
         record: { series: 'MKEC RECORDS', no: 'MKEC-' + p2(w.m) + p2(w.d), title: tx(c.hero.title, 'Our Wedding Day'), sub: `${G.nameEn} & ${B.nameEn}`,
           badge: '33⅓ RPM · STEREO · LIMITED EDITION', tagline: tx(c.bgm && c.bgm.enabled ? c.greeting.trackTitle : '', '우리 결혼식'),
@@ -1143,6 +1151,26 @@
           <p class="bp-no">${no++}</p></div>`;
       }).join('')}</section>`;
     }
+    // 추천사: 실제 방명록 최신 글 3개를 자동으로 넘겨 보여줌 (없으면 직접 쓴 추천사)
+    let recTimer = null, recIdx = 0;
+    function fillRecs() {
+      const box = $('bb-rec'); clearInterval(recTimer); if (!box || !cfg) return;
+      const F = cfg.frame || {}, D = frameData(cfg);
+      const stat = String(D.quotes || '').split('\n').map((l) => l.split('|').map((x) => x.trim())).filter((q) => q[0]);
+      const gb = (F.recFrom !== 'static' ? (lastItems || []) : []).filter((i) => i && i.message).slice(0, 3).map((i) => [i.message, i.name]);
+      const list = gb.length ? gb : stat.slice(0, 3);
+      if (!list.length) { box.innerHTML = ''; return; }
+      const nextTxt = (F.recNextText || '').trim() || '다음 ›';
+      box.innerHTML = `<p class="bb-rec-t">${esc((F.recTitle || '').trim() || '추천사')}</p>
+        <ul class="bb-quotes stack">${list.map(([t, n], i) => `<li class="${i === 0 ? 'on' : ''}"><span class="q">${esc(t)}</span>${n ? `<small>— ${esc(n)}</small>` : ''}</li>`).join('')}</ul>
+        ${list.length > 1 ? `<div class="bb-rec-nav"><span class="cnt">1 / ${list.length}</span>${F.recNext !== false ? `<button type="button" class="rec-next">${esc(nextTxt)}</button>` : '<span></span>'}</div>` : ''}`;
+      const lis = [...box.querySelectorAll('.stack > li')], cnt = box.querySelector('.cnt');
+      recIdx = 0; if (lis.length < 2) return;
+      const go = (n) => { recIdx = (n + lis.length) % lis.length; lis.forEach((l, i) => l.classList.toggle('on', i === recIdx)); if (cnt) cnt.textContent = (recIdx + 1) + ' / ' + lis.length; };
+      const start = () => { clearInterval(recTimer); recTimer = setInterval(() => go(recIdx + 1), 5500); };
+      const nb = box.querySelector('.rec-next'); if (nb) nb.onclick = () => { go(recIdx + 1); start(); };
+      start();
+    }
     function barcodeSVG(seed) {
       let h = 0; for (const ch of String(seed)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
       const rnd = () => (h = (h * 1103515245 + 12345) >>> 0) / 4294967296;
@@ -1159,7 +1187,7 @@
         <p class="bb-badge rv" data-rv="up">${esc(D.badge)}</p>
         <p class="bb-tag rv" data-rv="up">${esc(D.tagline)}</p>
         <p class="bb-blurb rv" data-rv="up">${esc(D.blurb)}</p>
-        ${quotes.length ? `<ul class="bb-quotes rv" data-rv="up">${quotes.map(([t, n]) => `<li>${esc(t)}${n ? `<small>— ${esc(n)}</small>` : ''}</li>`).join('')}</ul>` : ''}
+        <div class="bb-rec rv" data-rv="up" id="bb-rec"></div>
         <div class="bb-code rv" data-rv="up"><div><div class="bc">${barcodeSVG(digits)}</div><p class="bc-num">${digits.split('').join(' ')}</p></div>
           <p class="bb-isbn">ISBN ${w.y}-${String(w.m).padStart(2, '0')}${String(w.d).padStart(2, '0')}-${esc(D.no)}<br>값 ${esc(D.price)}</p></div>
       </section>`;
@@ -1273,7 +1301,7 @@
       gh.innerHTML = headInner(...titleOf('guestbook', 'Guestbook', '축하 메시지'));
       // 배경이 번갈아 나오도록 (순서를 바꿔도 자동)
       let n = 0;
-      applyFrame(c);
+      applyFrame(c); fillRecs();
       document.querySelectorAll('#app > section.sec').forEach((el) => { if (el.hidden || el.classList.contains('fr')) return; if (!el.classList.contains('paper')) el.classList.toggle('alt', n % 2 === 0); n++; });
       $('foot-names').textContent = c.couple.groom.nameEn + ' & ' + c.couple.bride.nameEn + ' · ' + w.dot;
 
@@ -1552,6 +1580,7 @@
         gbList.appendChild(li);
       });
       gbMore.hidden = !more;
+      if (typeof fillRecs === 'function' && $('bb-rec')) { const keep = recIdx; fillRecs(); }
     }
     gbMore.onclick = () => { pageSize += PAGE; backend.subscribe(pageSize); };
     gbForm.addEventListener('submit', async (e) => {

@@ -389,7 +389,7 @@
         H('배경음악'), C('bgm.enabled', '배경음악 사용'),
         T('bgm.src', '음악 파일', { list: 'dl-music', hint: 'music/파일명.mp3' }), R('bgm.volume', '볼륨', 5, 100, '%'), X(musicHelper)] },
       { id: 'closing', title: '마무리', go: 'sec-closing', fields: [T('closing.script', '필기체 문구'), TA('closing.message', '마무리 인사')] },
-      { id: 'gbook', title: '방명록 관리', sub: '메시지 삭제', keep: true, go: 'sec-guestbook', fields: [X(gbManager)] },
+      { id: 'gbook', title: '방명록 관리', sub: '메시지 삭제', keep: true, go: 'sec-guestbook', fields: [ROW(T('titles.guestbook.en', '방명록 영문 제목', { hint: '기본: Guestbook' }), T('titles.guestbook.ko', '방명록 제목', { hint: '예: 추천사 작성하기' })), X(gbManager)] },
       { id: 'backup', title: '백업·초기화', fields: [X(backupTools)] }
     ];
 
@@ -847,6 +847,10 @@
         if (!kind) { const p = document.createElement('p'); p.className = 'hint'; p.textContent = '지금 메인 디자인에는 자동으로 붙는 구성이 없습니다. 위에서 책·LP 바·매거진 중 하나를 직접 고를 수 있습니다.'; box.appendChild(p); return; }
         box.appendChild(fieldEl(ROW(C('frame.toc', '맨 앞 목차 보이기'), C('frame.back', '맨 뒤 뒷표지 보이기'))));
         if (kind === 'book') {
+          const rh = document.createElement('p'); rh.className = 'lbl'; rh.style.marginTop = '8px'; rh.textContent = '뒷표지 추천사'; box.appendChild(rh);
+          box.appendChild(fieldEl(S('frame.recFrom', '추천사 내용', [['guestbook', '실제 방명록 최신 글 3개 (자동으로 넘어감)'], ['static', '아래 "추천사" 칸에 직접 쓴 문구']])));
+          box.appendChild(fieldEl(ROW(T('frame.recTitle', '추천사 제목', { hint: '기본: 추천사' }), T('frame.recNextText', '넘기기 버튼 글자', { hint: '기본: 다음 ›' }))));
+          box.appendChild(fieldEl(C('frame.recNext', '넘기기 버튼 보이기 (끄면 자동으로만 넘어감)')));
           box.appendChild(fieldEl(C('frame.story', '차례 다음에 본문 페이지(소설 첫 장) 넣기')));
           const sh = document.createElement('p'); sh.className = 'hint'; sh.innerHTML = '<b>본문 쓰는 법</b> · 한 쪽이 끝나면 줄에 <code>---</code> 만 적기 · 장이 시작되는 쪽의 첫 줄은 <code># 서장 | 소제목</code> · <code>{신랑} {신부} {날짜} {장소}</code>는 자동으로 바뀝니다. 비워 두면 기본 이야기가 들어갑니다.';
           box.appendChild(sh);
