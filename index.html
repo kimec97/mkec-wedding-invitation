@@ -353,13 +353,14 @@
     .acc-open .acc-title { padding: 14px 18px; font-size: calc(14px * var(--ts, 1)); color: var(--accent); }
 
     /* 스냅 공유 */
-    .snap-fan { position: relative; height: 220px; margin: 6px 0 28px; }
-    .snap-fan .pc { position: absolute; top: 10px; left: 50%; width: 46%; background: #fff; padding: 7px 7px 24px; box-shadow: 0 8px 22px rgba(0,0,0,.14); }
-    .snap-fan .pc .im { aspect-ratio: 1; overflow: hidden; }
+    .snap-fan { display: grid; grid-template-areas: "a"; justify-items: center; align-items: start; margin: 6px 0 44px; padding-top: 6px; }
+    .snap-fan .pc { grid-area: a; width: 44%; background: #fff; padding: 7px 7px 24px; box-shadow: 0 8px 22px rgba(0,0,0,.14); }
+    .snap-fan .pc .im { aspect-ratio: var(--sr, 3/4); overflow: hidden; }
     .snap-fan .pc img { width: 100%; height: 100%; object-fit: cover; }
-    .snap-fan .pc:nth-child(1) { transform: translateX(-112%) rotate(-9deg); top: 30px; }
-    .snap-fan .pc:nth-child(2) { transform: translateX(-50%); z-index: 2; }
-    .snap-fan .pc:nth-child(3) { transform: translateX(12%) rotate(8deg); top: 30px; }
+    .snap-fan.n3 .pc:nth-child(1), .snap-fan.n2 .pc:nth-child(1) { transform: translate(-62%, 24px) rotate(-8deg); }
+    .snap-fan.n3 .pc:nth-child(2) { z-index: 2; }
+    .snap-fan.n3 .pc:nth-child(3), .snap-fan.n2 .pc:nth-child(2) { transform: translate(62%, 24px) rotate(7deg); }
+    .snap-fan.n1 .pc { width: 62%; transform: rotate(-2deg); }
     .snap-msg { font-size: calc(14px * var(--ts, 1)); white-space: pre-line; margin-bottom: 22px; }
 
     /* 메인: 초대장 */
@@ -498,7 +499,7 @@
     .fr-book .tb-label { margin: 44px 0 14px; font-weight: 700; font-size: calc(15px * var(--ts, 1)); letter-spacing: .5em; padding-bottom: 10px; border-bottom: 1px solid var(--text); }
     .tb-list { list-style: none; padding: 0; margin: 0; }
     .tb-list a { display: flex; align-items: baseline; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); }
-    .tb-list .n { width: 40px; flex-shrink: 0; color: var(--accent); font-size: calc(13px * var(--ts, 1)); font-weight: 600; }
+    .tb-list .n { min-width: 40px; flex-shrink: 0; white-space: nowrap; color: var(--accent); font-size: calc(13px * var(--ts, 1)); font-weight: 600; }
     .tb-list .t { font-size: calc(16px * var(--ts, 1)); }
     .tb-list i { flex: 1; border-bottom: 1px dotted #bbb; transform: translateY(-4px); }
     .tb-list .p { font-family: var(--f-display); font-size: calc(14px * var(--ts, 1)); color: var(--muted); }
@@ -1042,9 +1043,9 @@
     }
 
     function snapHTML(c) {
-      const S = c.snap, pics = [...c.gallery.images.filter(Boolean), c.hero.image].slice(0, 3);
+      const S = c.snap, own = (S.images || []).filter(Boolean), pics = (own.length ? own : [...c.gallery.images.filter(Boolean), c.hero.image].filter(Boolean)).slice(0, 3);
       return `<section class="sec" id="sec-snap">${headT('snap', 'Snap Sharing', S.title)}
-        <div class="snap-fan rv" data-rv="up">${pics.map((p) => `<div class="pc"><div class="im">${IMG(p, { loading: 'lazy' })}</div></div>`).join('')}</div>
+        <div class="snap-fan n${pics.length} rv" data-rv="up" style="--sr:${esc(S.ratio || '3/4')}">${pics.map((p) => `<div class="pc"><div class="im">${IMG(p, { loading: 'lazy' })}</div></div>`).join('')}</div>
         <p class="snap-msg rv" data-rv="up">${esc(S.message)}</p>
         ${S.url ? `<a class="btn solid rv" data-rv="scale" href="${esc(S.url)}" target="_blank" rel="noopener">사진 공유 앨범 열기</a>` : '<p class="muted rv" data-rv="up" style="font-size:12px">공유 앨범 링크가 아직 없습니다</p>'}
       </section>`;
@@ -1189,8 +1190,13 @@
         it.no = i + 1; it.page = page; page += 4 + ((i * 7 + 3) % 6);
         it.track = i < half ? 'A' + (i + 1) : 'B' + (i - half + 1);
         it.dur = (2 + ((i * 3 + 1) % 3)) + ':' + String((i * 37 + 11) % 60).padStart(2, '0');
+        const auto = kind === 'book' ? `제${it.no}장` : kind === 'record' ? it.track : 'P.' + String(it.page).padStart(2, '0');
+        const ov = String(((c.frame || {}).nos || {})[it.id.slice(4)] || '').trim();
+        it.lbl = ov || auto; it.el.dataset.frAuto = auto;
+        it.tocLbl = ov || (kind === 'book' ? `${it.no}장` : kind === 'record' ? it.track : String(it.page).padStart(2, '0'));
+        if ((c.frame || {}).nums === false) return;
         const m = document.createElement('p'); m.className = 'fr-no';
-        m.innerHTML = kind === 'book' ? `제${it.no}장` : kind === 'record' ? `<b>${it.track}</b><span>${it.dur}</span>` : `<b>P.${String(it.page).padStart(2, '0')}</b><span>${esc(it.en || 'Feature')}</span>`;
+        m.innerHTML = kind === 'book' ? esc(it.lbl) : kind === 'record' ? `<b>${esc(it.lbl)}</b><span>${it.dur}</span>` : `<b>${esc(it.lbl)}</b><span>${esc(it.en || 'Feature')}</span>`;
         it.el.querySelector('.sec-head').prepend(m);
       });
       const toc = $('sec-toc'); if (!toc) return;
@@ -1198,13 +1204,13 @@
       if (kind === 'book') toc.innerHTML = `<div class="rv" data-rv="up"><div class="tb-series"><span>${esc(D.series)}</span><b>${esc(D.no)}</b></div><i class="tb-rule"></i>
         <p class="tb-title">${esc(D.title)}</p><p class="tb-sub">${esc(D.sub)}</p></div>
         <p class="tb-label rv" data-rv="up">차례</p>
-        <ol class="tb-list rv" data-rv="up">${(c.frame || {}).story !== false ? link({ id: 'sec-story' }, `<span class="n">서장</span><span class="t">${esc((storyPages(c)[0] && storyPages(c)[0].ch ? storyPages(c)[0].ch.s || storyPages(c)[0].ch.t : '첫 페이지'))}</span><i></i><span class="p">5</span>`) : ''}${items.map((it) => link(it, `<span class="n">${it.no}장</span><span class="t">${esc(it.ko)}</span><i></i><span class="p">${it.page}</span>`)).join('')}</ol>`;
+        <ol class="tb-list rv" data-rv="up">${(c.frame || {}).story !== false ? link({ id: 'sec-story' }, `<span class="n">서장</span><span class="t">${esc((storyPages(c)[0] && storyPages(c)[0].ch ? storyPages(c)[0].ch.s || storyPages(c)[0].ch.t : '첫 페이지'))}</span><i></i><span class="p">5</span>`) : ''}${items.map((it) => link(it, `<span class="n">${esc(it.tocLbl)}</span><span class="t">${esc(it.ko)}</span><i></i><span class="p">${it.page}</span>`)).join('')}</ol>`;
       else if (kind === 'record') toc.innerHTML = `<div class="tr-sleeve rv" data-rv="up"><div class="tr-disc"></div>
         <p class="tr-cat">${esc(D.series)} · ${esc(D.no)}</p><p class="tr-title">${esc(D.title)}</p><p class="tr-sub">${esc(D.sub)}</p><p class="tr-badge">${esc(D.badge)}</p>
-        <div class="tr-sides">${[['SIDE A', items.slice(0, half)], ['SIDE B', items.slice(half)]].filter((s) => s[1].length).map(([t, list]) => `<div><p class="tr-side">${t}</p><ol>${list.map((it) => link(it, `<b>${it.track}</b><span>${esc(it.ko)}</span><em>${it.dur}</em>`)).join('')}</ol></div>`).join('')}</div></div>`;
+        <div class="tr-sides">${[['SIDE A', items.slice(0, half)], ['SIDE B', items.slice(half)]].filter((s) => s[1].length).map(([t, list]) => `<div><p class="tr-side">${t}</p><ol>${list.map((it) => link(it, `<b>${esc(it.tocLbl)}</b><span>${esc(it.ko)}</span><em>${it.dur}</em>`)).join('')}</ol></div>`).join('')}</div></div>`;
       else toc.innerHTML = `<div class="tm-top rv" data-rv="up"><span>${esc(D.series)}</span><span>${esc(D.no)}</span><span>${esc(D.sub)}</span></div>
         <p class="tm-big rv" data-rv="up">Con<i>tents</i></p><p class="tm-cover rv" data-rv="up">Cover story — ${esc(D.title)}</p>
-        <ol class="tm-list rv" data-rv="up">${items.map((it) => link(it, `<b>${String(it.page).padStart(2, '0')}</b><span><em>${esc(it.sub || 'Feature')}</em>${esc(it.ko)}</span>`)).join('')}</ol>`;
+        <ol class="tm-list rv" data-rv="up">${items.map((it) => link(it, `<b>${esc(it.tocLbl)}</b><span><em>${esc(it.sub || 'Feature')}</em>${esc(it.ko)}</span>`)).join('')}</ol>`;
       toc.querySelectorAll('[data-go]').forEach((a) => a.onclick = (e) => { e.preventDefault(); const t = $(a.dataset.go); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     }
 

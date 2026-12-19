@@ -376,6 +376,9 @@
       { id: 'rsvp', title: '참석 의사', sub: '응답 확인', keep: true, go: 'sec-rsvp', fields: [TA('rsvp.message', '안내 문구'), T('rsvp.deadline', '회신 기한', { hint: '예: 4월 30일까지, 비우면 숨김' }), X(rsvpViewer)] },
       { id: 'snap', title: '스냅 공유', sub: '하객 사진 모으기', go: 'sec-snap', fields: [
         T('snap.title', '제목'), TA('snap.message', '안내 문구'),
+        S('snap.ratio', '사진 비율', RATIO_OPTS.filter((r) => r[0])),
+        X((b) => imageList(b, 'snap.images', () => getPath(cfg, 'snap.ratio') || '3/4')),
+        X((b) => { b.innerHTML = '<p class="hint">최대 3장까지 보입니다 (1장·2장도 됩니다). 비워 두면 갤러리 앞의 3장이 자동으로 들어갑니다. <b>✂</b>로 위치·크기를 정하세요. 크롭 위치는 같은 사진이면 갤러리와 함께 바뀝니다.</p>'; }),
         T('snap.url', '공유 앨범 링크', { hint: '구글 포토 공유 앨범 등 · 표시 여부는 \'섹션 순서·추가\'에서' }),
         X((box) => { box.innerHTML = '<p class="hint">구글 포토 앱 → 새 앨범 → <b>공유</b> → 링크 만들기 → 다른 사람이 사진을 추가할 수 있게 설정 후 링크를 붙여넣으세요. 하객이 앨범에 직접 사진을 올립니다. (무료)</p>'; })] },
       { id: 'effects', title: '효과·배경음악', fields: [
@@ -690,7 +693,7 @@
           el.innerHTML = `<div class="th" title="눌러서 크롭">${thumbImg(p)}</div><input class="in" list="dl-images"><div class="acts"><button type="button" data-a="up">▲</button><button type="button" data-a="down">▼</button><button type="button" data-a="crop" title="크롭">✂</button><button type="button" data-a="del">✕</button></div>`;
           const inp = el.querySelector('input'); inp.value = p;
           inp.onchange = () => { arr[i] = inp.value.trim(); changed(); draw(); };
-          const crop = () => openCrop(arr[i], getPath(cfg, 'gallery.ratio') && path === 'gallery.images' ? getPath(cfg, 'gallery.ratio') : ratio, draw);
+          const crop = () => openCrop(arr[i], getPath(cfg, 'gallery.ratio') && path === 'gallery.images' ? getPath(cfg, 'gallery.ratio') : (typeof ratio === 'function' ? ratio() : ratio), draw);
           el.querySelector('.th').onclick = crop;
           el.querySelector('.acts').onclick = (e) => {
             const a = e.target.dataset.a; if (!a) return;
@@ -852,6 +855,27 @@
         }
         const t = document.createElement('p'); t.className = 'lbl'; t.style.marginTop = '8px'; t.textContent = '문구 (비우면 기본 문구가 자동으로 들어갑니다)'; box.appendChild(t);
         FRAME_FIELDS[kind].forEach(([k, label, hint, multi]) => box.appendChild(fieldEl((multi ? TA : T)('frame.' + k, label, { hint: '기본: ' + hint }))));
+        // 장·트랙·페이지 번호 직접 고치기
+        box.appendChild(fieldEl(C('frame.nums', '섹션 제목 위에 번호 보이기')));
+        const nb = document.createElement('div'); box.appendChild(nb);
+        const drawNos = () => {
+          if (!cfg.frame.nos || typeof cfg.frame.nos !== 'object') cfg.frame.nos = {};
+          const doc = (() => { try { return $('pv-frame').contentDocument; } catch { return null; } })();
+          const customs = {}; (cfg.custom || []).forEach((s) => { if (s && s.id) customs[s.id] = s; });
+          const ids = fullOrder(cfg).filter((id) => customs[id] ? customs[id].show !== false : cfg.sections[id]).filter((id) => id !== 'summary');
+          const ex = kind === 'book' ? '제1장, 첫 번째 이야기, Chapter 1' : kind === 'record' ? 'A1, Intro, Bonus' : 'P.07, 12';
+          nb.innerHTML = `<p class="lbl" style="margin-top:10px">번호 직접 바꾸기</p><p class="hint">비워 두면 순서대로 자동 번호가 붙습니다 (회색 글씨). 여기 적은 번호는 순서를 바꿔도 그 섹션에 그대로 붙어 있습니다. 예: ${ex}</p>`;
+          ids.forEach((id) => {
+            const auto = doc && doc.getElementById('sec-' + id) ? doc.getElementById('sec-' + id).dataset.frAuto || '' : '';
+            const row = document.createElement('div'); row.style.cssText = 'display:flex;align-items:center;gap:8px;margin-top:6px';
+            row.innerHTML = `<span style="flex:0 0 110px;font-size:13px">${esc(customs[id] ? (customs[id].title || customs[id].label || '직접 추가') : (SECTION_LABELS[id] || id))}</span><input class="in" style="flex:1" placeholder="${esc(auto || '자동')}">`;
+            const inp = row.querySelector('input'); inp.value = cfg.frame.nos[id] || '';
+            inp.oninput = () => { const v = inp.value.trim(); if (v) cfg.frame.nos[id] = inp.value; else delete cfg.frame.nos[id]; changed(); };
+            nb.appendChild(row);
+          });
+          const rf = document.createElement('button'); rf.type = 'button'; rf.className = 'b sm'; rf.style.marginTop = '6px'; rf.textContent = '자동 번호 다시 읽기 (순서를 바꾼 뒤)'; rf.onclick = drawNos; nb.appendChild(rf);
+        };
+        drawNos(); setTimeout(drawNos, 900);
         const go = document.createElement('div'); go.style.cssText = 'display:flex;gap:6px;margin-top:8px';
         go.innerHTML = '<button type="button" class="b sm" data-g="sec-toc">목차 보기</button><button type="button" class="b sm" data-g="sec-back">뒷표지 보기</button>';
         go.onclick = (e) => { const g = e.target.dataset.g; if (g) scrollPreview(g); };
