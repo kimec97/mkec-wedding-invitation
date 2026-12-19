@@ -21,7 +21,17 @@ export const KAKAO_JS_KEY = "b93df19cce1110808ca334e6da4e07b7";
 
 // ---------- 기본 설정값 (편집기에서 저장한 값이 없을 때 사용) ----------
 export const DEFAULT_CONFIG = {
-  theme: { palette: "ivory", scriptFont: "pinyon", displayFont: "cormorant", bodyFont: "gowun" },
+  theme: { palette: "ivory", scriptFont: "pinyon", displayFont: "cormorant", bodyFont: "gowun", handFont: "gaegu" },
+  // 섹션별 디자인 (편집기 '디자인 조합'에서 섞어서 고름)
+  design: {
+    intro: "none",        // none | envelope(봉투) | record(LP)
+    heading: "classic",   // classic | pill | ribbon | hand
+    greeting: "center",   // center | letter(줄 노트) | track(가사형)
+    parents: "inline",    // inline | card | columns
+    calendar: "month",    // month | strip
+    paper: false,         // 달력 찢어진 종이 장식
+    accounts: "accordion" // accordion | open
+  },
   hero: {
     preset: "script",
     image: "images/main.jpg",
@@ -49,6 +59,8 @@ export const DEFAULT_CONFIG = {
   greeting: {
     label: "INVITATION",
     title: "소중한 분들을 초대합니다",
+    trackTitle: "TRACK 01 : OUR PROMISE",
+    photoText: "저희 두 사람, 사랑으로 하나되는 날",
     message:
       "서로 다른 길을 걸어온 두 사람이\n이제 같은 곳을 바라보며\n한 길을 함께 걸어가려 합니다.\n\n저희의 새로운 시작을\n가까이에서 축복해 주시면\n더없는 기쁨으로 간직하겠습니다."
   },
@@ -58,6 +70,7 @@ export const DEFAULT_CONFIG = {
     images: ["images/gallery1.jpg", "images/gallery2.jpg", "images/gallery3.jpg"]
   },
   calendar: { countdown: true },
+  snap: { title: "우리의 스냅", message: "예식 당일, 여러분의 시선으로 담은\n저희의 행복한 순간을 공유해 주세요.", url: "" },
   location: {
     mapQuery: "",
     embedMap: true,
@@ -78,7 +91,7 @@ export const DEFAULT_CONFIG = {
   },
   effects: { reveal: true, speed: "slow", particles: "petals", amount: "mid" },
   bgm: { enabled: false, src: "music/bgm.mp3", volume: 40 },
-  sections: { greeting: true, gallery: true, calendar: true, location: true, accounts: true, rsvp: true, guestbook: true, share: true },
+  sections: { greeting: true, gallery: true, calendar: true, location: true, accounts: true, rsvp: true, snap: false, guestbook: true, share: true },
   closing: { script: "Thank you", message: "저희의 시작을 함께해 주셔서 감사합니다." }
 };
 
@@ -106,6 +119,13 @@ export const FONTS = {
     notoserif: { label: "Noto Serif KR (모던 명조)", css: "'Noto Serif KR', serif", g: "Noto+Serif+KR:wght@300;400;600" },
     pretendard: { label: "Pretendard (깔끔한 고딕)", css: "'Pretendard Variable', Pretendard, sans-serif", href: "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" },
     gowundodum: { label: "고운돋움 (둥근 고딕)", css: "'Gowun Dodum', sans-serif", g: "Gowun+Dodum" }
+  },
+  hand: {
+    gaegu: { label: "개구 (동글동글 손글씨)", css: "'Gaegu', cursive", g: "Gaegu:wght@400;700" },
+    nanumpen: { label: "나눔손글씨 펜", css: "'Nanum Pen Script', cursive", g: "Nanum+Pen+Script" },
+    himelody: { label: "하이멜로디 (귀여운 손글씨)", css: "'Hi Melody', cursive", g: "Hi+Melody" },
+    poorstory: { label: "푸어스토리 (일기장)", css: "'Poor Story', cursive", g: "Poor+Story" },
+    typewriter: { label: "타자기 (영문)", css: "'Special Elite', monospace", g: "Special+Elite" }
   }
 };
 
@@ -115,6 +135,9 @@ export const PALETTES = {
   blush: { label: "블러쉬", dark: false, bg: "#fbf3f1", surface: "#fffafa", text: "#4a3a3a", muted: "#9a8582", accent: "#c4877f", line: "#efdeda", page: "#f1e4e1" },
   sage: { label: "세이지", dark: false, bg: "#f0f2ec", surface: "#fbfcf9", text: "#2f3a32", muted: "#7f8a80", accent: "#7a9178", line: "#dde3d8", page: "#e2e7dd" },
   noir: { label: "누아르", dark: true, bg: "#0f0e0d", surface: "#191715", text: "#eee8df", muted: "#9b9388", accent: "#d6b892", line: "#2d2a26", page: "#000000" },
+  pinkpaper: { label: "핑크 레터", dark: false, bg: "#ffffff", surface: "#fff6f8", text: "#3d3437", muted: "#9c8b90", accent: "#e2849f", line: "#f3dde4", page: "#f3eef0", paper: "#f9d3dd" },
+  terracotta: { label: "테라코타", dark: false, bg: "#f7eee8", surface: "#fffaf6", text: "#4a3329", muted: "#9a7b6c", accent: "#c66f55", line: "#ecd8cb", page: "#d98d70", paper: "#f2d5c6" },
+  mono: { label: "모노", dark: false, bg: "#ffffff", surface: "#f5f5f4", text: "#1d1d1d", muted: "#8a8a8a", accent: "#1d1d1d", line: "#e4e4e4", page: "#e9e9e9", paper: "#ededed" },
   midnight: { label: "미드나잇", dark: true, bg: "#121726", surface: "#1a2033", text: "#e9e6de", muted: "#9aa0b0", accent: "#c9a96b", line: "#2a3147", page: "#0a0d16" }
 };
 
@@ -123,7 +146,35 @@ export const PRESETS = {
   editorial: "에디토리얼",
   vertical: "한글 세로 명조",
   arch: "아치 프레임",
-  magazine: "매거진 표지"
+  magazine: "매거진 표지",
+  invite: "초대장 (필기체+2열)",
+  record: "LP 레코드"
+};
+
+export const DESIGN_OPTIONS = {
+  intro: [["none", "없음"], ["envelope", "봉투 열기"], ["record", "LP 재생"]],
+  heading: [["classic", "클래식 (영문 이탤릭)"], ["pill", "알약 라벨"], ["ribbon", "리본 배너"], ["hand", "손글씨"]],
+  greeting: [["center", "가운데 정렬"], ["letter", "줄 노트"], ["track", "가사형 (트랙)"]],
+  parents: [["inline", "한 줄"], ["card", "액자 카드"], ["columns", "신랑 / 신부 2열"]],
+  gallery: [["slider", "넘기는 슬라이드"], ["grid", "3열 격자"], ["featured", "큰 사진 + 격자"], ["polaroid", "폴라로이드"], ["player", "음악 플레이어"]],
+  calendar: [["month", "한 달 달력"], ["strip", "3일 띠 + 하트"]],
+  accounts: [["accordion", "접기 / 펼치기"], ["open", "모두 펼침"]]
+};
+
+// 한 번에 고르는 테마 묶음 (고른 뒤 섹션별로 바꿀 수 있음)
+export const THEMES = {
+  classic: { label: "클래식", desc: "필기체 메인 · 아이보리",
+    set: { "theme.palette": "ivory", "theme.scriptFont": "pinyon", "theme.displayFont": "cormorant", "theme.bodyFont": "gowun", "hero.preset": "script",
+      "design.intro": "none", "design.heading": "classic", "design.greeting": "center", "design.parents": "inline", "gallery.layout": "slider", "design.calendar": "month", "design.paper": false, "design.accounts": "accordion", "effects.particles": "petals" } },
+  letter: { label: "러브레터", desc: "봉투 인트로 · 줄 노트 · 하트 달력",
+    set: { "theme.palette": "pinkpaper", "theme.scriptFont": "greatvibes", "theme.displayFont": "cormorant", "theme.bodyFont": "gowun", "theme.handFont": "gaegu", "hero.preset": "invite",
+      "design.intro": "envelope", "design.heading": "pill", "design.greeting": "letter", "design.parents": "columns", "gallery.layout": "featured", "design.calendar": "strip", "design.paper": true, "design.accounts": "accordion", "effects.particles": "snow" } },
+  playlist: { label: "플레이리스트", desc: "LP 인트로 · 리본 · 음악 플레이어",
+    set: { "theme.palette": "terracotta", "theme.scriptFont": "alexbrush", "theme.displayFont": "playfair", "theme.bodyFont": "nanum", "theme.handFont": "nanumpen", "hero.preset": "record",
+      "design.intro": "record", "design.heading": "ribbon", "design.greeting": "track", "design.parents": "card", "gallery.layout": "player", "design.calendar": "month", "design.paper": false, "design.accounts": "open", "effects.particles": "none" } },
+  mono: { label: "모노 에디토리얼", desc: "흑백 · 큰 영문 타이포",
+    set: { "theme.palette": "mono", "theme.scriptFont": "mrssaint", "theme.displayFont": "bodoni", "theme.bodyFont": "notoserif", "hero.preset": "editorial",
+      "design.intro": "none", "design.heading": "classic", "design.greeting": "center", "design.parents": "columns", "gallery.layout": "grid", "design.calendar": "month", "design.paper": false, "design.accounts": "open", "effects.particles": "none" } }
 };
 
 // ---------- 유틸 ----------
@@ -164,7 +215,7 @@ export async function fetchSavedConfig() {
 
 // 선택한 글꼴만 불러오기
 export function fontHrefs(theme) {
-  const picks = [FONTS.script[theme.scriptFont], FONTS.display[theme.displayFont], FONTS.body[theme.bodyFont]].filter(Boolean);
+  const picks = [FONTS.script[theme.scriptFont], FONTS.display[theme.displayFont], FONTS.body[theme.bodyFont], FONTS.hand[theme.handFont]].filter(Boolean);
   const g = picks.filter((f) => f.g).map((f) => "family=" + f.g);
   const hrefs = picks.filter((f) => f.href).map((f) => f.href);
   if (g.length) hrefs.unshift("https://fonts.googleapis.com/css2?" + g.join("&") + "&display=swap");

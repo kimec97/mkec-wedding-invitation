@@ -22,7 +22,7 @@
       --bg: #f6f2eb; --surface: #fffdf9; --text: #3b342e; --muted: #8c8279; --accent: #a8865f; --line: #e6ddd1; --page: #ebe5db;
       --f-script: 'Pinyon Script', cursive; --f-display: 'Cormorant Garamond', serif; --f-body: 'Gowun Batang', serif;
       --ease: cubic-bezier(.19, 1, .22, 1);
-      --rv-dur: 2.2s;
+      --rv-dur: 1.4s; --f-hand: 'Gaegu', cursive; --paper: #f9d3dd;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-text-size-adjust: 100%; }
@@ -45,16 +45,16 @@
     @keyframes spin { to { transform: rotate(360deg); } }
 
     /* ---------- 스크롤 등장 효과 ---------- */
-    .rv { opacity: 0; transition: opacity var(--rv-dur) var(--ease), transform calc(var(--rv-dur) * .7) var(--ease), filter calc(var(--rv-dur) * .7) var(--ease); transition-delay: var(--d, 0s); }
-    .rv[data-rv="up"] { transform: translateY(32px); }
-    .rv[data-rv="down"] { transform: translateY(-32px); }
-    .rv[data-rv="left"] { transform: translateX(-36px); }
-    .rv[data-rv="right"] { transform: translateX(36px); }
-    .rv[data-rv="scale"] { transform: scale(.92); }
-    .rv[data-rv="blur"] { filter: blur(10px); }
+    /* 화면에 들어오기 직전에 시작, 1.4초 안에 끝나도록 (느리게 늦게 나타나 빈 화면이 보이던 문제 수정) */
+    .rv { opacity: 0; transition: opacity var(--rv-dur) cubic-bezier(.25,.6,.3,1), transform var(--rv-dur) cubic-bezier(.16,1,.3,1); transition-delay: var(--d, 0s); }
+    .rv[data-rv="up"] { transform: translateY(24px); }
+    .rv[data-rv="down"] { transform: translateY(-24px); }
+    .rv[data-rv="left"] { transform: translateX(-24px); }
+    .rv[data-rv="right"] { transform: translateX(24px); }
+    .rv[data-rv="scale"] { transform: scale(.96); }
     .rv.in { opacity: 1; transform: none; filter: none; }
     body.no-reveal .rv { opacity: 1; transform: none; filter: none; transition: none; }
-    body.rv-normal { --rv-dur: 1.3s; }
+    body.rv-normal { --rv-dur: .9s; }
 
     /* ---------- 공통 섹션 ---------- */
     section.sec { padding: 84px 28px; text-align: center; position: relative; }
@@ -274,9 +274,140 @@
     .admin-bar.show { display: flex; }
     .admin-bar a, .admin-bar button { font-size: 11px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); text-decoration: none; background: var(--surface); color: var(--text); }
 
+    /* ================= 디자인 조합 ================= */
+    /* 섹션 제목 */
+    .h-pill .sec-en { display: inline-block; font-family: var(--f-body); font-style: normal; font-size: 11px; letter-spacing: .2em; padding: 6px 18px; border-radius: 999px; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+    .ribbon, .h-ribbon .sec-en { display: inline-block; font-family: var(--f-display); font-style: normal; text-transform: uppercase; letter-spacing: .16em; font-size: 12px; color: #fff; background: var(--accent); padding: 9px 32px; clip-path: polygon(0 0, 100% 0, calc(100% - 13px) 50%, 100% 100%, 0 100%, 13px 50%); }
+    .h-hand .sec-en { font-family: var(--f-script); font-style: normal; text-transform: none; letter-spacing: 0; font-size: 32px; line-height: 1.1; }
+    .h-hand .sec-ko { font-family: var(--f-hand); font-size: 25px; }
+
+    /* 인사말: 줄 노트 */
+    .letter { max-width: 300px; margin: 0 auto; }
+    .letter span { display: block; border-bottom: 1px solid var(--line); line-height: 2.7; min-height: 2.7em; font-size: 14px; }
+    /* 인사말: 가사형 */
+    .track-bar { display: flex; align-items: center; gap: 10px; font-family: var(--f-display); font-size: 11px; color: var(--muted); margin: 16px 0 22px; }
+    .track-bar i { flex: 1; height: 2px; background: var(--line); position: relative; border-radius: 2px; }
+    .track-bar i::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 14%; background: var(--text); }
+    .track-bar i::after { content: ''; position: absolute; left: 14%; top: 50%; width: 8px; height: 8px; border-radius: 50%; background: var(--text); transform: translate(-50%, -50%); }
+    .track-photo { position: relative; aspect-ratio: 4/5; overflow: hidden; border-radius: 4px; margin-bottom: 26px; }
+    .track-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .track-photo p { position: absolute; left: 18px; right: 18px; bottom: 22px; font-family: var(--f-hand); font-size: 30px; color: #fff; line-height: 1.25; text-align: left; text-shadow: 0 2px 10px rgba(0,0,0,.35); transform: rotate(-4deg); white-space: pre-line; }
+    .track-note { color: var(--accent); margin: 8px 0; }
+
+    /* 부모님: 액자 카드 / 2열 */
+    .p-card { margin-top: 40px; padding: 26px 18px; border: 1px solid var(--line); outline: 1px solid var(--line); outline-offset: -7px; background: var(--surface); }
+    .p-card .pp { font-size: 14px; } .p-card .pp b { color: var(--accent); font-weight: 400; margin: 0 6px; font-size: 9px; vertical-align: middle; }
+    .p-card .rel { font-size: 12px; color: var(--muted); margin-right: 6px; }
+    .p-card .nm { font-size: 19px; letter-spacing: .08em; }
+    .p-card .sep { color: var(--muted); letter-spacing: .6em; margin: 12px 0; font-size: 11px; }
+    .p-cols { margin-top: 44px; display: grid; grid-template-columns: 1fr 1fr; }
+    .p-cols > div + div { border-left: 1px solid var(--line); }
+    .p-cols .lb { font-family: var(--f-display); font-size: 11px; letter-spacing: .26em; color: var(--accent); }
+    .p-cols .nm { font-size: 20px; margin: 4px 0 6px; letter-spacing: .08em; }
+    .p-cols .pp { font-size: 12px; color: var(--muted); line-height: 1.7; }
+
+    /* 갤러리: 큰 사진+격자 / 폴라로이드 / 플레이어 */
+    .feat { margin: 0 -28px; }
+    .feat-main { aspect-ratio: 4/5; overflow: hidden; cursor: zoom-in; margin-bottom: 4px; }
+    .feat-main img { width: 100%; height: 100%; object-fit: cover; }
+    .pola { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 14px 50px 28px; margin: 0 -28px; scrollbar-width: none; }
+    .pola::-webkit-scrollbar { display: none; }
+    .pola .pc { flex: 0 0 72%; scroll-snap-align: center; background: #fff; padding: 10px 10px 36px; box-shadow: 0 8px 24px rgba(0,0,0,.12); transform: rotate(var(--r)); cursor: zoom-in; }
+    .pola .pc img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+    .player { background: var(--surface); border-radius: 22px; padding: 24px 20px; box-shadow: 0 10px 30px rgba(0,0,0,.06); }
+    .player .np { font-family: var(--f-display); font-size: 11px; letter-spacing: .3em; color: var(--muted); }
+    .player .pt { font-family: var(--f-display); font-size: 24px; margin: 2px 0 16px; }
+    .player .pf { aspect-ratio: 4/5; overflow: hidden; border-radius: 6px; position: relative; cursor: zoom-in; background: var(--line); }
+    .player .pf img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s; }
+    .player .pf img.on { opacity: 1; }
+    .player .pmeta { display: flex; justify-content: space-between; font-family: var(--f-display); font-size: 11px; letter-spacing: .14em; color: var(--muted); margin-top: 16px; }
+    .player .pbar { height: 3px; background: var(--line); border-radius: 3px; margin-top: 8px; overflow: hidden; }
+    .player .pbar i { display: block; height: 100%; width: 0; background: var(--accent); }
+    .player .pctl { display: flex; justify-content: center; align-items: center; gap: 30px; margin-top: 14px; }
+    .player .pctl button { border: 0; background: none; color: var(--text); font-size: 18px; width: 42px; height: 42px; }
+    .player .pctl .pp { width: 54px; height: 54px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 15px; }
+
+    /* 달력: 3일 띠 + 하트, 찢어진 종이 */
+    .month-pill { display: inline-block; font-family: var(--f-display); font-style: italic; font-size: 15px; padding: 4px 22px; background: var(--bg); box-shadow: 0 2px 6px rgba(0,0,0,.08); transform: rotate(-2deg); }
+    .strip { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(0,0,0,.18); border-bottom: 1px solid rgba(0,0,0,.18); margin: 20px -8px 0; }
+    .strip > div + div { border-left: 1px solid rgba(0,0,0,.18); }
+    .strip .wd { font-family: var(--f-display); font-style: italic; font-size: 14px; padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,.18); }
+    .strip .dn { font-family: var(--f-hand); font-size: 48px; line-height: 1; padding: 26px 0; position: relative; color: var(--muted); }
+    .strip .dn.on { color: var(--text); font-weight: 700; }
+    .strip .dn svg { position: absolute; left: 50%; top: 50%; width: 96px; height: 90px; transform: translate(-50%, -52%); overflow: visible; }
+    .strip .dn svg path { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 420; stroke-dashoffset: 420; transition: stroke-dashoffset 2s ease .5s; }
+    .strip.in .dn svg path, body.no-reveal .strip .dn svg path { stroke-dashoffset: 0; }
+    section.paper { background: var(--paper);
+      -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16' preserveAspectRatio='none'><path d='M0 16 V5 L8 9 L15 4 L24 10 L31 6 L40 11 L48 5 L57 10 L64 6 L73 12 L80 7 L89 11 L96 5 L105 10 L112 6 L120 9 V16 Z' fill='black'/></svg>") top / 120px 16px repeat-x, linear-gradient(#000 0 0) center / 100% calc(100% - 30px) no-repeat, url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16' preserveAspectRatio='none'><path d='M0 0 H120 V7 L112 11 L104 6 L96 12 L88 8 L80 13 L72 7 L64 11 L56 6 L48 12 L40 8 L32 13 L24 7 L16 11 L8 6 L0 10 Z' fill='black'/></svg>") bottom / 120px 16px repeat-x;
+      mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16' preserveAspectRatio='none'><path d='M0 16 V5 L8 9 L15 4 L24 10 L31 6 L40 11 L48 5 L57 10 L64 6 L73 12 L80 7 L89 11 L96 5 L105 10 L112 6 L120 9 V16 Z' fill='black'/></svg>") top / 120px 16px repeat-x, linear-gradient(#000 0 0) center / 100% calc(100% - 30px) no-repeat, url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16' preserveAspectRatio='none'><path d='M0 0 H120 V7 L112 11 L104 6 L96 12 L88 8 L80 13 L72 7 L64 11 L56 6 L48 12 L40 8 L32 13 L24 7 L16 11 L8 6 L0 10 Z' fill='black'/></svg>") bottom / 120px 16px repeat-x; }
+    section.paper .count div { background: rgba(255,255,255,.6); border-color: transparent; }
+
+    /* 계좌: 모두 펼침 */
+    .acc-open { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); margin-top: 12px; text-align: left; overflow: hidden; }
+    .acc-open .acc-title { padding: 14px 18px; font-size: 14px; color: var(--accent); }
+
+    /* 스냅 공유 */
+    .snap-fan { position: relative; height: 220px; margin: 6px 0 28px; }
+    .snap-fan .pc { position: absolute; top: 10px; left: 50%; width: 46%; background: #fff; padding: 7px 7px 24px; box-shadow: 0 8px 22px rgba(0,0,0,.14); }
+    .snap-fan .pc img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+    .snap-fan .pc:nth-child(1) { transform: translateX(-112%) rotate(-9deg); top: 30px; }
+    .snap-fan .pc:nth-child(2) { transform: translateX(-50%); z-index: 2; }
+    .snap-fan .pc:nth-child(3) { transform: translateX(12%) rotate(8deg); top: 30px; }
+    .snap-msg { font-size: 14px; white-space: pre-line; margin-bottom: 22px; }
+
+    /* 메인: 초대장 */
+    .p-invite { height: 100svh; min-height: 640px; max-height: 920px; }
+    .p-invite .shade { background: linear-gradient(180deg, transparent 36%, color-mix(in srgb, var(--bg) 70%, transparent) 66%, var(--bg) 100%); }
+    .p-invite .iv { position: absolute; left: 0; right: 0; bottom: 38px; text-align: center; color: var(--text); padding: 0 16px; }
+    .p-invite .iv-small { font-family: var(--f-display); font-size: 11px; letter-spacing: .34em; text-transform: uppercase; }
+    .p-invite .iv-title { font-family: var(--f-script); font-weight: 400; font-size: clamp(40px, 12.5vw, 58px); color: var(--accent); line-height: 1.1; margin: 4px 0 18px; }
+    .p-invite .iv-cols { display: flex; justify-content: center; gap: 38px; }
+    .p-invite .iv-cols span { display: block; font-family: var(--f-display); font-size: 10px; letter-spacing: .3em; color: var(--muted); }
+    .p-invite .iv-cols b { font-weight: 400; font-size: 17px; letter-spacing: .1em; }
+    .p-invite .iv-date { font-family: var(--f-display); letter-spacing: .14em; font-size: 14px; margin-top: 16px; }
+    .p-invite .iv-at { font-family: var(--f-display); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+
+    /* 메인 / 인트로: LP 레코드 */
+    .p-record { background: var(--accent); color: #fff; padding: 44px 24px 54px; text-align: center; }
+    .rec { position: relative; width: 82%; max-width: 330px; margin: 0 auto; aspect-ratio: 1; }
+    .rec .sleeve { position: absolute; inset: -5%; background: rgba(255,255,255,.14); border-radius: 6px; }
+    .rec .disc { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; box-shadow: 0 14px 34px rgba(0,0,0,.32); animation: spin 9s linear infinite; background: #111; }
+    .rec.paused .disc { animation-play-state: paused; }
+    .rec .disc img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); opacity: .9; }
+    .rec .disc::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: repeating-radial-gradient(circle, rgba(0,0,0,.22) 0 1px, transparent 1px 4px), radial-gradient(circle, transparent 55%, rgba(0,0,0,.45) 100%); }
+    .rec .label { position: absolute; left: 50%; top: 50%; width: 30%; aspect-ratio: 1; border-radius: 50%; background: var(--accent); transform: translate(-50%, -50%); z-index: 2; display: grid; place-items: center; font-family: var(--f-hand); color: #fff; font-size: 13px; line-height: 1.15; padding: 8px; text-align: center; }
+    .rec .label::after { content: ''; position: absolute; width: 9px; height: 9px; border-radius: 50%; background: #f3ede8; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+    .rec-btn { width: 54px; height: 54px; border-radius: 50%; background: #fff; color: var(--accent); border: 0; margin: -27px auto 0; position: relative; z-index: 3; display: grid; place-items: center; font-size: 15px; box-shadow: 0 6px 18px rgba(0,0,0,.2); }
+    .p-record .rt { font-family: var(--f-display); font-size: clamp(26px, 8vw, 34px); margin-top: 26px; font-weight: 600; line-height: 1.2; }
+    .p-record .rd { font-family: var(--f-display); letter-spacing: .1em; margin-top: 10px; font-size: 15px; }
+    .p-record .rvn { font-size: 13px; opacity: .85; margin-top: 4px; }
+
+    /* 인트로 화면 */
+    .intro-ov { position: fixed; inset: 0; z-index: 85; background: var(--page); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 1s ease, visibility 1s; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .intro-ov.gone { opacity: 0; visibility: hidden; }
+    .intro-ov .tap { font-family: var(--f-display); font-size: 11px; letter-spacing: .34em; color: var(--text); opacity: .7; margin-top: 38px; animation: blink 1.8s ease-in-out infinite; }
+    .intro-ov .who { font-family: var(--f-script); color: var(--accent); font-size: 30px; margin-bottom: 92px; }
+    @keyframes blink { 50% { opacity: .25; } }
+    .env { position: relative; width: 290px; height: 186px; perspective: 900px; }
+    .env .back, .env .front { position: absolute; inset: 0; border-radius: 4px; }
+    .env .back { background: #efebe7; box-shadow: 0 18px 40px rgba(0,0,0,.14); }
+    .env .letter { position: absolute; left: 14px; right: 14px; top: 10px; height: 164px; background: #fff; border-radius: 3px; box-shadow: 0 2px 8px rgba(0,0,0,.08); transition: transform 1.1s cubic-bezier(.2,.8,.2,1) .45s; display: grid; align-items: start; justify-items: center; text-align: center; padding: 14px 10px; z-index: 1; }
+    .env .letter b { font-family: var(--f-script); font-weight: 400; color: var(--accent); font-size: 24px; line-height: 1.15; }
+    .env .front { background: #faf8f6; clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%); z-index: 2; box-shadow: inset 0 0 0 1px rgba(0,0,0,.03); }
+    .env .flap { position: absolute; left: 0; right: 0; top: 0; height: 58%; background: #f5f2ee; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform .7s ease; z-index: 3; }
+    .env .band { position: absolute; left: 0; right: 0; top: calc(50% - 7px); height: 14px; background: var(--text); z-index: 4; transition: opacity .3s; }
+    .env .seal { position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; transform: translate(-50%, -50%); border-radius: 50%; z-index: 5; display: grid; place-items: center; font-size: 22px; color: rgba(255,255,255,.75);
+      background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent) 35%, #fff), var(--accent) 60%, color-mix(in srgb, var(--accent) 70%, #000)); box-shadow: 0 3px 8px rgba(0,0,0,.25), inset 0 0 0 5px rgba(255,255,255,.25); transition: opacity .35s, transform .35s; }
+    .intro-ov.opening .seal { opacity: 0; transform: translate(-50%, -50%) scale(1.3); }
+    .intro-ov.opening .band { opacity: 0; }
+    .intro-ov.opening .flap { transform: rotateX(180deg); z-index: 0; transition: transform .7s ease, z-index 0s .35s; }
+    .intro-ov.opening .letter { transform: translateY(-70px); }
+    .intro-ov .rec { width: 250px; }
+    .intro-ov.opening .rec .disc { animation-duration: 1.6s; }
+
     /* ---------- 떠 있는 요소 ---------- */
     #fx { position: fixed; inset: 0; pointer-events: none; z-index: 40; }
-    .bgm-btn { position: fixed; z-index: 60; bottom: 18px; right: max(16px, calc(50vw - 240px + 16px)); width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.5); background: rgba(30,28,26,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: grid; place-items: center; }
+    .bgm-btn { position: fixed; z-index: 60; bottom: 18px; right: max(16px, calc(50vw - 240px + 16px)); width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.5); background: rgba(30,28,26,.62); display: grid; place-items: center; }
     .bgm-btn .bars { display: flex; gap: 2px; align-items: flex-end; height: 14px; }
     .bgm-btn .bars i { width: 2px; background: #fff; height: 4px; border-radius: 1px; }
     .bgm-btn.playing .bars i { animation: eq 1s ease-in-out infinite; }
@@ -294,13 +425,14 @@
 <body>
   <div id="loader"><span></span></div>
   <canvas id="fx"></canvas>
+  <div class="intro-ov gone" id="intro" hidden></div>
 
   <main class="wrap">
     <div id="app"></div>
 
     <!-- 방명록 (실시간 동기화) -->
     <section class="sec" id="sec-guestbook">
-      <div class="sec-head rv" data-rv="up"><p class="sec-en">Guestbook</p><h2 class="sec-ko">축하 메시지</h2></div>
+      <div class="sec-head rv" data-rv="up" id="gb-head"><p class="sec-en">Guestbook</p><h2 class="sec-ko">축하 메시지</h2></div>
       <p class="test-note" id="test-note" hidden>미리보기 모드입니다. 여기서 쓴 메시지는 저장되지 않습니다.</p>
       <form class="gb-form rv" data-rv="up" id="gb-form" autocomplete="off">
         <input class="inp" id="gb-name" maxlength="20" placeholder="이름" required />
@@ -406,6 +538,8 @@
       r.setProperty('--f-script', (FONTS.script[c.theme.scriptFont] || FONTS.script.pinyon).css);
       r.setProperty('--f-display', (FONTS.display[c.theme.displayFont] || FONTS.display.cormorant).css);
       r.setProperty('--f-body', (FONTS.body[c.theme.bodyFont] || FONTS.body.gowun).css);
+      r.setProperty('--f-hand', (FONTS.hand[c.theme.handFont] || FONTS.hand.gaegu).css);
+      r.setProperty('--paper', pal.paper || pal.surface);
       const key = JSON.stringify(c.theme);
       if (key !== fontKey) {
         fontKey = key;
@@ -452,6 +586,23 @@
             <p class="a-date fade-in" style="--d:1.4s">${w.md.replace('.', ' · ')} · ${w.y}</p>
             <p class="a-sub fade-in" style="--d:1.8s">${esc(H.subtitle)}</p>
           </section>`;
+        case 'invite':
+          return `<section class="hero p-invite">${img}${shade}
+            <div class="iv">
+              <p class="iv-small rise" style="--d:.5s">You're invited to</p>
+              <h1 class="iv-title write" style="--d:.9s">${esc(H.title)}</h1>
+              <div class="iv-cols rise" style="--d:2.2s"><div><span>GROOM</span><b>${esc(G.name)}</b></div><div><span>BRIDE</span><b>${esc(B.name)}</b></div></div>
+              <p class="iv-date rise" style="--d:2.5s">${w.dot} ${w.dowEn} ${w.t12}</p>
+              <p class="iv-at rise" style="--d:2.7s">at. ${esc(c.wedding.venue)}</p>
+            </div></section>`;
+        case 'record':
+          return `<section class="hero p-record">
+            <div class="rec rise" style="--d:.2s" id="hero-rec"><div class="sleeve"></div><div class="disc"><img src="${src(H.image)}" alt=""><div class="label">${esc(G.nameEn)}<br>&amp;<br>${esc(B.nameEn)}</div></div></div>
+            <button class="rec-btn" id="rec-btn" aria-label="재생">&#10074;&#10074;</button>
+            <p class="rt rise" style="--d:.8s">${esc(H.title)}</p>
+            <p class="rd rise" style="--d:1.1s">${w.dot} &nbsp; ${w.t12}</p>
+            <p class="rvn rise" style="--d:1.3s">${esc(c.wedding.venue)} ${esc(c.wedding.hall)}</p>
+          </section>`;
         case 'magazine':
           return `<section class="hero p-magazine" ${st}>${img}${shade}
             <div class="m-mast fade-in" style="--d:.3s" data-fit>${esc(H.masthead)}</div>
@@ -479,7 +630,7 @@
     }
 
     // ---------- 섹션들 ----------
-    const head = (en, ko) => `<div class="sec-head rv" data-rv="up"><p class="sec-en">${esc(en)}</p>${ko ? `<h2 class="sec-ko">${esc(ko)}</h2>` : ''}</div>`;
+    const head = (en, ko) => `<div class="sec-head h-${cfg.design.heading} rv" data-rv="up"><p class="sec-en">${esc(en)}</p>${ko ? `<h2 class="sec-ko">${esc(ko)}</h2>` : ''}</div>`;
 
     function parentRow(p, sideLabel) {
       const late = (on) => on ? '<span class="late">故 </span>' : '';
@@ -488,25 +639,74 @@
       return `<div class="row"><span>${names.join(' · ')}</span><span class="rel">의 ${esc(p.relation)}</span><span class="who">${esc(p.name.length === 3 ? p.name.slice(1) : p.name)}</span></div>`;
     }
 
+    function parentsHTML(c) {
+      const G = c.couple.groom, B = c.couple.bride, st = c.design.parents;
+      const late = (on) => on ? '<span class="late">故 </span>' : '';
+      const pp = (p, sep) => [p.father && late(p.fatherLate) + esc(p.father), p.mother && late(p.motherLate) + esc(p.mother)].filter(Boolean).join(sep);
+      if (st === 'card') {
+        const one = (p) => `<p class="pp">${pp(p, '<b>●</b>')}</p><p><span class="rel">${pp(p, '') ? '의 ' + esc(p.relation) : (p === G ? '신랑' : '신부')}</span><span class="nm">${esc(p.name)}</span></p>`;
+        return `<div class="p-card rv" data-rv="up">${one(G)}<p class="sep">✻ ✻ ✻</p>${one(B)}</div>`;
+      }
+      if (st === 'columns') {
+        const col = (p, lb) => `<div><p class="lb">${lb}</p><p class="nm">${esc(p.name)}</p><p class="pp">${pp(p, '<br>')}${pp(p, '') ? '<br>의 ' + esc(p.relation) : ''}</p></div>`;
+        return `<div class="p-cols rv" data-rv="up">${col(G, 'GROOM')}${col(B, 'BRIDE')}</div>`;
+      }
+      return `<div class="parents rv" data-rv="up">${parentRow(G, '신랑')}${parentRow(B, '신부')}</div>`;
+    }
+
     function greetingHTML(c) {
-      const g = c.greeting;
-      return `<section class="sec alt" id="sec-greeting">${head(g.label, g.title)}
-        <p class="greet-msg rv" data-rv="blur">${nl(g.message)}</p>
-        <div class="parents rv" data-rv="up">${parentRow(c.couple.groom, '신랑')}${parentRow(c.couple.bride, '신부')}</div>
-      </section>`;
+      const g = c.greeting, st = c.design.greeting, w = when(c.wedding);
+      if (st === 'track') {
+        const photo = c.gallery.images.filter(Boolean)[0] || c.hero.image;
+        return `<section class="sec alt" id="sec-greeting">
+          <div class="sec-head rv" data-rv="up"><p class="ribbon">${esc(g.trackTitle)}</p></div>
+          <div class="track-bar rv" data-rv="fade"><span>00:01</span><i></i><span>${String(w.m).padStart(2, '0')}:${String(w.d).padStart(2, '0')}</span></div>
+          <div class="track-photo rv" data-rv="up"><img src="${src(photo)}" alt="" loading="lazy">${g.photoText ? `<p>${esc(g.photoText)}</p>` : ''}</div>
+          <p class="track-note rv" data-rv="fade">♪</p>
+          <p class="greet-msg rv" data-rv="up">${nl(g.message)}</p>
+          <p class="track-note rv" data-rv="fade">♬</p>
+          ${parentsHTML(c)}
+        </section>`;
+      }
+      const body = st === 'letter'
+        ? `<div class="letter rv" data-rv="up">${String(g.message || '').split('\n').map((l) => `<span>${esc(l) || '&nbsp;'}</span>`).join('')}</div>`
+        : `<p class="greet-msg rv" data-rv="up">${nl(g.message)}</p>`;
+      return `<section class="sec alt" id="sec-greeting">${head(g.label, g.title)}${body}${parentsHTML(c)}</section>`;
     }
 
     function galleryHTML(c) {
       const imgs = c.gallery.images.filter(Boolean);
       if (!imgs.length) return '';
-      if (c.gallery.layout === 'grid') {
+      const L = c.gallery.layout;
+      if (L === 'featured') {
+        const rest = imgs.slice(1);
         return `<section class="sec" id="sec-gallery">${head(c.gallery.title, '')}
-          <div class="grid rv" data-rv="up">${imgs.map((p, i) => `<div class="g-cell" data-i="${i}" ${i >= 9 ? 'hidden' : ''}><img src="${src(p)}" alt="" loading="lazy"></div>`).join('')}</div>
+          <div class="feat rv" data-rv="up"><div class="feat-main gi" data-i="0"><img src="${src(imgs[0])}" alt="" loading="lazy"></div>
+          ${rest.length ? `<div class="grid">${rest.map((p, i) => `<div class="g-cell gi" data-i="${i + 1}" ${i >= 9 ? 'hidden' : ''}><img src="${src(p)}" alt="" loading="lazy"></div>`).join('')}</div>` : ''}</div>
+          ${rest.length > 9 ? '<button class="btn g-more" id="g-more">사진 더보기</button>' : ''}</section>`;
+      }
+      if (L === 'polaroid') {
+        return `<section class="sec" id="sec-gallery">${head(c.gallery.title, '')}
+          <div class="pola rv" data-rv="fade">${imgs.map((p, i) => `<div class="pc gi" data-i="${i}" style="--r:${[-2.5, 2, -1.5, 2.5][i % 4]}deg"><img src="${src(p)}" alt="" loading="lazy"></div>`).join('')}</div>
+          <p class="muted" style="font-size:12px;letter-spacing:.1em">옆으로 넘겨 보세요 →</p></section>`;
+      }
+      if (L === 'player') {
+        return `<section class="sec" id="sec-gallery">
+          <div class="player rv" data-rv="up"><p class="np">NOW PLAYING</p><p class="pt">${esc(c.gallery.title)}</p>
+            <div class="pf gi" id="pl-frame" data-i="0">${imgs.map((p, i) => `<img src="${src(p)}" alt="" class="${i ? '' : 'on'}" loading="${i < 2 ? 'eager' : 'lazy'}">`).join('')}</div>
+            <div class="pmeta"><span id="pl-count">TRACK 1 / ${imgs.length}</span><span>♥</span></div>
+            <div class="pbar"><i id="pl-bar"></i></div>
+            <div class="pctl"><button id="pl-prev" aria-label="이전">&#9664;&#9664;</button><button class="pp" id="pl-play" aria-label="재생">&#10074;&#10074;</button><button id="pl-next" aria-label="다음">&#9654;&#9654;</button></div>
+          </div></section>`;
+      }
+      if (L === 'grid') {
+        return `<section class="sec" id="sec-gallery">${head(c.gallery.title, '')}
+          <div class="grid rv" data-rv="up">${imgs.map((p, i) => `<div class="g-cell gi" data-i="${i}" ${i >= 9 ? 'hidden' : ''}><img src="${src(p)}" alt="" loading="lazy"></div>`).join('')}</div>
           ${imgs.length > 9 ? '<button class="btn g-more" id="g-more">사진 더보기</button>' : ''}</section>`;
       }
       return `<section class="sec" id="sec-gallery">${head(c.gallery.title, '')}
         <div class="slider rv" data-rv="scale">
-          <div class="slider-track" id="slider-track">${imgs.map((p, i) => `<div class="slide" data-i="${i}"><img src="${src(p)}" alt="" loading="${i ? 'lazy' : 'eager'}"></div>`).join('')}</div>
+          <div class="slider-track" id="slider-track">${imgs.map((p, i) => `<div class="slide gi" data-i="${i}"><img src="${src(p)}" alt="" loading="${i ? 'lazy' : 'eager'}"></div>`).join('')}</div>
           <button class="s-nav s-prev" id="s-prev" aria-label="이전">&#8249;</button><button class="s-nav s-next" id="s-next" aria-label="다음">&#8250;</button>
         </div>
         <div class="s-meta"><span id="s-count">1 / ${imgs.length}</span><span class="dots" id="s-dots">${imgs.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</span></div>
@@ -519,7 +719,19 @@
       let cells = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((x, i) => `<span class="wd ${i ? '' : 'sun'}">${x}</span>`).join('');
       for (let i = 0; i < first; i++) cells += '<span></span>';
       for (let d = 1; d <= days; d++) cells += `<span class="day ${(first + d - 1) % 7 === 0 ? 'sun' : ''} ${d === w.d ? 'on' : ''}">${d}</span>`;
-      return `<section class="sec alt" id="sec-calendar">${head('Wedding Day', '')}
+      const paper = c.design.paper ? 'paper' : 'alt';
+      if (c.design.calendar === 'strip') {
+        const D3 = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const days = [-1, 0, 1].map((k) => new Date(w.y, w.m - 1, w.d + k));
+        const heart = `<svg viewBox="0 0 96 90"><path d="M48 80 C 22 62, 4 44, 9 25 C 14 7, 38 4, 47 24 C 55 5, 82 6, 87 24 C 92 44, 72 62, 47 81 M 44 79 C 30 70, 12 52, 13 34"/></svg>`;
+        return `<section class="sec ${paper}" id="sec-calendar">${head('Calendar', '')}
+          <p class="rv" data-rv="up"><span class="month-pill">${MON_EN[w.m - 1]}</span></p>
+          <div class="strip rv" data-rv="up">${days.map((dt, k) => `<div><p class="wd">${D3[dt.getDay()]}</p><p class="dn ${k === 1 ? 'on' : ''}">${String(dt.getDate()).padStart(2, '0')}${k === 1 ? heart : ''}</p></div>`).join('')}</div>
+          <p class="cal-sub rv" data-rv="up" style="margin-top:22px;font-size:14px">${w.ko}</p>
+          ${c.calendar.countdown ? `<div class="count rv" data-rv="up" id="count"></div><p class="count-text rv" data-rv="up" id="count-text"></p>` : ''}
+        </section>`;
+      }
+      return `<section class="sec ${paper}" id="sec-calendar">${head('Wedding Day', '')}
         <p class="cal-big rv" data-rv="up">${w.dot}</p><p class="cal-sub rv" data-rv="up">${w.ko}</p>
         <div class="cal rv" data-rv="up"><div class="cal-grid">${cells}</div></div>
         ${c.calendar.countdown ? `<div class="count rv" data-rv="up" id="count"></div><p class="count-text rv" data-rv="up" id="count-text"></p>` : ''}
@@ -548,13 +760,23 @@
       const group = (title, list) => {
         const rows = (list || []).filter((a) => a.number || a.holder || a.bank);
         if (!rows.length) return '';
-        return `<details class="acc rv" data-rv="up"><summary>${title}</summary>${rows.map((a) => `
+        const open = c.design.accounts === 'open';
+        return `${open ? `<div class="acc-open rv" data-rv="up"><p class="acc-title">${title}</p>` : `<details class="acc rv" data-rv="up"><summary>${title}</summary>`}${rows.map((a) => `
           <div class="acc-row"><p><span class="role">${esc(a.role)}</span><br>${esc(a.bank)} ${esc(a.number)}<br>${esc(a.holder)}</p>
-          ${a.number ? `<button class="copy" data-copy="${esc((a.bank + ' ' + a.number).trim())}" data-label="계좌번호가">복사</button>` : ''}</div>`).join('')}</details>`;
+          ${a.number ? `<button class="copy" data-copy="${esc((a.bank + ' ' + a.number).trim())}" data-label="계좌번호가">복사</button>` : ''}</div>`).join('')}${open ? '</div>' : '</details>'}`;
       };
       return `<section class="sec alt" id="sec-accounts">${head('With Heart', '마음 전하실 곳')}
         <p class="acc-intro rv" data-rv="up">${esc(A.intro)}</p>
         ${group('신랑측 계좌번호', A.groom)}${group('신부측 계좌번호', A.bride)}
+      </section>`;
+    }
+
+    function snapHTML(c) {
+      const S = c.snap, pics = [...c.gallery.images.filter(Boolean), c.hero.image].slice(0, 3);
+      return `<section class="sec alt" id="sec-snap">${head('Snap Sharing', S.title)}
+        <div class="snap-fan rv" data-rv="up">${pics.map((p) => `<div class="pc"><img src="${src(p)}" alt="" loading="lazy"></div>`).join('')}</div>
+        <p class="snap-msg rv" data-rv="up">${esc(S.message)}</p>
+        ${S.url ? `<a class="btn solid rv" data-rv="scale" href="${esc(S.url)}" target="_blank" rel="noopener">사진 공유 앨범 열기</a>` : '<p class="muted rv" data-rv="up" style="font-size:12px">공유 앨범 링크가 아직 없습니다</p>'}
       </section>`;
     }
 
@@ -572,7 +794,7 @@
       return `${c.sections.share ? `<section class="sec alt" id="sec-share">${head('Share', '')}
           <div class="share rv" data-rv="up">${KAKAO_JS_KEY ? '<button class="btn solid" id="share-kakao">카카오톡 공유</button>' : ''}<button class="btn" id="share-link">링크 복사</button><button class="btn" id="share-native">공유하기</button></div></section>` : ''}
         <section class="sec" id="sec-closing">
-          <p class="closing-script rv" data-rv="blur">${esc(c.closing.script)}</p>
+          <p class="closing-script rv" data-rv="fade">${esc(c.closing.script)}</p>
           <p class="closing-msg rv" data-rv="up">${esc(c.closing.message)}</p>
           <p class="muted rv" data-rv="up" style="margin-top:18px;font-size:13px;letter-spacing:.14em">${esc(G.name)} · ${esc(B.name)}</p>
         </section>`;
@@ -589,14 +811,17 @@
         `<section class="intro rv" data-rv="up"><p class="intro-names">${esc(c.couple.groom.name)}<span>&amp;</span>${esc(c.couple.bride.name)}</p>
          <p class="intro-date">${w.ko}<br>${esc(c.wedding.venue)} ${esc(c.wedding.hall)}</p><div class="divider" style="margin-top:40px"></div></section>` +
         (S.greeting ? greetingHTML(c) : '') + (S.gallery ? galleryHTML(c) : '') + (S.calendar ? calendarHTML(c) : '') +
-        (S.location ? locationHTML(c) : '') + (S.accounts ? accountsHTML(c) : '') + (S.rsvp ? rsvpHTML(c) : '');
+        (S.location ? locationHTML(c) : '') + (S.accounts ? accountsHTML(c) : '') + (S.rsvp ? rsvpHTML(c) : '') + (S.snap ? snapHTML(c) : '');
       $('app-tail').innerHTML = tailHTML(c);
       $('sec-guestbook').hidden = !S.guestbook;
+      $('gb-head').className = 'sec-head h-' + c.design.heading + ' rv' + ($('gb-head').classList.contains('in') ? ' in' : '');
       $('foot-names').textContent = c.couple.groom.nameEn + ' & ' + c.couple.bride.nameEn + ' · ' + w.dot;
 
       requestAnimationFrame(fitMasthead);
       document.fonts && document.fonts.ready.then(fitMasthead);
       initGallery(c.gallery.images.filter(Boolean), c.gallery.layout);
+      initRecord();
+      showIntro(c);
       initCountdown(c);
       initReveal();
       setupBgm(c.bgm);
@@ -636,7 +861,7 @@
       if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
       revealObs = new IntersectionObserver((ents) => ents.forEach((en) => {
         if (en.isIntersecting) { en.target.classList.add('in'); revealObs.unobserve(en.target); }
-      }), { rootMargin: '0px 0px -8% 0px', threshold: .12 });
+      }), { rootMargin: '0px 0px -4% 0px', threshold: 0 });
       els.forEach((e) => revealObs.observe(e));
     }
 
@@ -672,7 +897,8 @@
     function initGallery(imgs, layout) {
       lbCount = imgs.length;
       lbTrack.innerHTML = imgs.map((p) => `<div class="lb-slide"><img src="${src(p)}" alt="" loading="lazy"></div>`).join('');
-      document.querySelectorAll('.slide, .g-cell').forEach((el) => el.onclick = () => openLb(Number(el.dataset.i)));
+      document.querySelectorAll('.gi').forEach((el) => el.onclick = () => openLb(Number(el.dataset.i)));
+      initPlayer(imgs);
       const more = $('g-more'); if (more) more.onclick = () => { document.querySelectorAll('.g-cell[hidden]').forEach((x) => x.hidden = false); more.remove(); };
       const track = $('slider-track'); if (!track) return;
       const dots = [...$('s-dots').children], step = () => track.firstElementChild.offsetWidth + 10;
@@ -683,12 +909,69 @@
       $('s-prev').onclick = () => go(cur - 1); $('s-next').onclick = () => go(cur + 1);
     }
 
+    // ---------- 갤러리 플레이어 ----------
+    let plTimer = null;
+    function initPlayer(imgs) {
+      clearInterval(plTimer);
+      const fr = $('pl-frame'); if (!fr) return;
+      const pics = [...fr.querySelectorAll('img')], n = pics.length, bar = $('pl-bar');
+      let i = 0, playing = true, t0 = Date.now(); const DUR = 3500;
+      const show = (k) => { i = (k + n) % n; pics.forEach((p, j) => p.classList.toggle('on', j === i)); fr.dataset.i = i; $('pl-count').textContent = 'TRACK ' + (i + 1) + ' / ' + n; t0 = Date.now(); };
+      $('pl-prev').onclick = () => show(i - 1); $('pl-next').onclick = () => show(i + 1);
+      $('pl-play').onclick = () => { playing = !playing; $('pl-play').innerHTML = playing ? '&#10074;&#10074;' : '&#9654;'; t0 = Date.now() - (parseFloat(bar.style.width) || 0) / 100 * DUR; };
+      plTimer = setInterval(() => {
+        if (!playing || document.hidden) return;
+        const r = Math.min(1, (Date.now() - t0) / DUR); bar.style.width = (r * 100) + '%';
+        if (r >= 1) show(i + 1);
+      }, 100);
+    }
+
+    // ---------- LP 레코드 (메인) ----------
+    function initRecord() {
+      const rec = $('hero-rec'), btn = $('rec-btn'); if (!rec) return;
+      const sync = () => { const on = cfg.bgm.enabled ? !au.paused : !rec.classList.contains('paused'); rec.classList.toggle('paused', !on); btn.innerHTML = on ? '&#10074;&#10074;' : '&#9654;'; };
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        if (cfg.bgm.enabled && cfg.bgm.src) { if (au.paused) { userPaused = false; au.play().catch(() => {}); } else { userPaused = true; au.pause(); } }
+        else rec.classList.toggle('paused');
+        setTimeout(sync, 50);
+      };
+      au.onplay = au.onpause = () => { playUI(); sync(); };
+      if (cfg.bgm.enabled) { rec.classList.toggle('paused', au.paused); btn.innerHTML = au.paused ? '&#9654;' : '&#10074;&#10074;'; }
+    }
+
+    // ---------- 인트로 (봉투 / LP) ----------
+    let introKey = null;
+    function showIntro(c) {
+      const ov = $('intro'), type = c.design.intro, G = c.couple.groom, B = c.couple.bride;
+      if (!type || type === 'none') { ov.hidden = true; ov.classList.add('gone'); document.body.style.overflow = ''; return; }
+      const key = type + '|' + (PREVIEW ? JSON.stringify([c.hero.image, G.nameEn, B.nameEn, c.theme]) : '');
+      if (introKey === key) return; introKey = key;
+      ov.className = 'intro-ov'; ov.hidden = false;
+      ov.innerHTML = type === 'envelope'
+        ? `<p class="who">${esc(G.nameEn)} &amp; ${esc(B.nameEn)}</p><div class="env"><div class="back"></div><div class="letter"><b>${esc(c.hero.title)}</b></div><div class="front"></div><div class="flap"></div><div class="band"></div><div class="seal">♥</div></div><p class="tap">TAP TO OPEN</p>`
+        : `<div class="rec"><div class="sleeve"></div><div class="disc"><img src="${src(c.hero.image)}" alt=""><div class="label">${esc(G.nameEn)}<br>&amp;<br>${esc(B.nameEn)}</div></div></div><p class="tap">TAP TO PLAY</p>`;
+      document.body.style.overflow = 'hidden';
+      ov.onclick = () => {
+        if (ov.classList.contains('opening')) return;
+        ov.classList.add('opening');
+        // 탭 = 사용자 동작이므로 이때 배경음악을 시작할 수 있음
+        if (cfg.bgm.enabled && cfg.bgm.src && !userPaused) au.play().catch(() => {});
+        setTimeout(() => {
+          ov.classList.add('gone'); document.body.style.overflow = '';
+          // 첫 화면 애니메이션을 인트로가 끝난 뒤 다시 재생
+          document.body.classList.remove('anim'); void document.body.offsetWidth; document.body.classList.toggle('anim', cfg.hero.animate !== false);
+          setTimeout(() => { ov.hidden = true; }, 1000);
+        }, type === 'envelope' ? 1700 : 1300);
+      };
+    }
+
     // ---------- 떨어지는 효과 (꽃잎·눈·하트·반짝임) ----------
     const FX = (() => {
       const cv = $('fx'), ctx = cv.getContext('2d');
       let items = [], kind = 'none', raf = 0, W = 0, H = 0, pal = null, key = '';
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      function size() { const dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+      function size() { const dpr = Math.min(1.5, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
       function make(initial) {
         return { x: Math.random() * W, y: initial ? Math.random() * H : -20, r: 4 + Math.random() * 6, vy: .35 + Math.random() * .7, vx: -.3 + Math.random() * .6,
           rot: Math.random() * 6.28, vr: -.02 + Math.random() * .04, ph: Math.random() * 6.28, a: .45 + Math.random() * .45 };
@@ -705,8 +988,8 @@
             ctx.fillStyle = p.ph > 3 ? '#f4c3c9' : '#f9dbe0';
             ctx.beginPath(); ctx.ellipse(0, 0, p.r, p.r * .62, 0, 0, 6.28); ctx.fill();
           } else if (kind === 'snow') {
-            ctx.fillStyle = pal.dark ? '#ffffff' : '#ffffff'; ctx.shadowColor = 'rgba(0,0,0,.18)'; ctx.shadowBlur = 3;
-            ctx.beginPath(); ctx.arc(0, 0, p.r * .45, 0, 6.28); ctx.fill();
+            ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(0, 0, p.r * .45, 0, 6.28); ctx.fill();
+            if (!pal.dark) { ctx.strokeStyle = 'rgba(0,0,0,.10)'; ctx.lineWidth = .6; ctx.stroke(); }
           } else if (kind === 'hearts') {
             ctx.fillStyle = pal.accent; ctx.globalAlpha = p.a * .6; heart(0, -p.r / 2, p.r * 1.3);
           } else if (kind === 'sparkle') {
@@ -716,8 +999,9 @@
           }
           ctx.restore();
         }
-        raf = requestAnimationFrame(draw);
+        raf = document.hidden ? 0 : requestAnimationFrame(draw);
       }
+      document.addEventListener('visibilitychange', () => { if (!document.hidden && kind !== 'none' && items.length && !raf) raf = requestAnimationFrame(draw); });
       addEventListener('resize', () => { if (kind !== 'none') size(); });
       return {
         start(k, amount, p) {
@@ -862,9 +1146,11 @@
     if (PREVIEW) {
       // 편집기 미리보기: 편집기가 보내는 설정으로 다시 그림
       backend = localBackend(true); backend.subscribe(pageSize);
+      let gotConfig = false;
       const onMsg = (data) => {
         if (!data) return;
         if (data.type === 'config') {
+          gotConfig = true;
           overrides = data.overrides || {};
           const y = scrollY; render(merge(DEFAULT_CONFIG, data.config)); scrollTo(0, y); hideLoader();
         } else if (data.type === 'scrollTo') {
@@ -877,7 +1163,7 @@
       chan.onmessage = (e) => onMsg(e.data);
       chan.postMessage({ type: 'preview-ready' });
       // 편집기가 닫혀 있으면 저장된 설정으로 보여줌
-      setTimeout(async () => { if (!$('loader').classList.contains('hide')) { let sv = null; try { sv = await fetchSavedConfig(); } catch {} render(merge(DEFAULT_CONFIG, sv || {})); hideLoader(); } }, 1500);
+      setTimeout(async () => { if (gotConfig) return; let sv = null; try { sv = await fetchSavedConfig(); } catch {} if (!gotConfig) { render(merge(DEFAULT_CONFIG, sv || {})); hideLoader(); } }, 1500);
     } else {
       let saved = null;
       try { saved = await fetchSavedConfig(); } catch (e) { console.warn('저장된 설정을 불러오지 못해 기본값을 사용합니다', e); }

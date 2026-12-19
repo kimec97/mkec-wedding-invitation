@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>청첩장 편집기</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Great+Vibes&family=Allura&family=Parisienne&family=Alex+Brush&family=Mrs+Saint+Delafield&family=Italiana&family=Bodoni+Moda&family=Cormorant+Garamond:ital@0;1&family=Playfair+Display&family=Cinzel&family=Gowun+Batang&family=Nanum+Myeongjo&family=Noto+Serif+KR:wght@400&family=Gowun+Dodum&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Great+Vibes&family=Allura&family=Parisienne&family=Alex+Brush&family=Mrs+Saint+Delafield&family=Italiana&family=Bodoni+Moda&family=Cormorant+Garamond:ital@0;1&family=Playfair+Display&family=Cinzel&family=Gowun+Batang&family=Nanum+Myeongjo&family=Noto+Serif+KR:wght@400&family=Gowun+Dodum&family=Gaegu&family=Nanum+Pen+Script&family=Hi+Melody&family=Poor+Story&family=Special+Elite&display=swap" />
   <style>
     :root { --bg: #f4f3f1; --panel: #fff; --line: #e4e1dc; --text: #2b2724; --muted: #8a837b; --accent: #8a6a4a; --ok: #3f7a52; --warn: #b4552d; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -56,7 +56,7 @@
     .card.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent); font-weight: 600; }
     .card .thumb { height: 64px; border-radius: 6px; margin-bottom: 6px; position: relative; overflow: hidden; background: #d9d1c6 center/cover; }
     .thumb .t { position: absolute; left: 0; right: 0; color: #fff; font-size: 13px; line-height: 1; text-shadow: 0 1px 4px rgba(0,0,0,.4); }
-    .swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .sw { border: 1px solid var(--line); border-radius: 10px; padding: 8px 4px; background: #fff; font-size: 12px; text-align: center; }
     .sw.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
     .sw i { display: flex; height: 26px; border-radius: 6px; overflow: hidden; margin-bottom: 5px; }
@@ -112,7 +112,7 @@
   <div class="toast" id="toast"></div>
 
   <script type="module">
-    import { FIREBASE_CONFIG, ADMIN_EMAILS, SDK, DEFAULT_CONFIG, FONTS, PALETTES, PRESETS, merge, getPath, setPath, fetchSavedConfig } from './common.js';
+    import { FIREBASE_CONFIG, ADMIN_EMAILS, SDK, DEFAULT_CONFIG, FONTS, PALETTES, PRESETS, DESIGN_OPTIONS, THEMES, merge, getPath, setPath, fetchSavedConfig } from './common.js';
 
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -182,15 +182,25 @@
         ROW(T('hero.titleKo', '한글 세로 문구', { hint: '세로 명조' }), T('hero.masthead', '표지 제목', { hint: '매거진' })),
         T('hero.cornerCenter', '모서리 문구', { hint: '필기체·에디토리얼·매거진' }),
         C('hero.animate', '첫 화면 등장 애니메이션 (글씨가 써지는 효과)')] },
+      { id: 'design', title: '디자인 조합', sub: '테마·섹션별 스타일', go: 'top', fields: [
+        X(themePicker), H('섹션별 스타일 (자유롭게 섞어보세요)'),
+        S('design.intro', '인트로 (청첩장을 열기 전 탭하는 화면)', DESIGN_OPTIONS.intro, { hint: '탭할 때 배경음악도 함께 시작' }),
+        S('design.heading', '섹션 제목 모양', DESIGN_OPTIONS.heading),
+        ROW(S('design.greeting', '인사말', DESIGN_OPTIONS.greeting), S('design.parents', '부모님 표기', DESIGN_OPTIONS.parents)),
+        ROW(S('gallery.layout', '갤러리', DESIGN_OPTIONS.gallery), S('design.calendar', '달력', DESIGN_OPTIONS.calendar)),
+        ROW(S('design.accounts', '계좌', DESIGN_OPTIONS.accounts), C('design.paper', '달력 배경을 찢어진 종이로')),
+        X((box) => { box.innerHTML = '<p class="hint">메인 화면 모양은 <b>메인 화면</b> 메뉴, 색과 글꼴은 <b>색상·글꼴</b> 메뉴에서 바꿉니다. 테마를 누르면 이 값들이 한 번에 바뀌고, 그 뒤 하나씩 다시 바꿀 수 있습니다.</p>'; })] },
       { id: 'theme', title: '색상·글꼴', sub: '분위기', go: 'top', fields: [
         X(palettePicker),
         S('theme.scriptFont', '필기체 (영문 타이틀)', fontOpts('script'), { sample: 'script' }),
         S('theme.displayFont', '영문 세리프 (날짜·라벨)', fontOpts('display'), { sample: 'display' }),
-        S('theme.bodyFont', '본문 (한글)', fontOpts('body'), { sample: 'body' })] },
+        S('theme.bodyFont', '본문 (한글)', fontOpts('body'), { sample: 'body' }),
+        S('theme.handFont', '손글씨 (손글씨 제목·하트 달력·사진 위 문구)', fontOpts('hand'), { sample: 'hand' })] },
       { id: 'greeting', title: '인사말', go: 'sec-greeting', fields: [
-        ROW(T('greeting.label', '영문 라벨'), T('greeting.title', '제목')), TA('greeting.message', '인사말')] },
+        ROW(T('greeting.label', '영문 라벨'), T('greeting.title', '제목')), TA('greeting.message', '인사말'),
+        ROW(T('greeting.trackTitle', '트랙 제목', { hint: '가사형' }), T('greeting.photoText', '사진 위 손글씨', { hint: '가사형' }))] },
       { id: 'gallery', title: '갤러리', go: 'sec-gallery', fields: [
-        ROW(T('gallery.title', '제목'), S('gallery.layout', '배치', [['slider', '넘기는 슬라이드'], ['grid', '3열 격자']])), X(galleryEditor), X(photoHelper)] },
+        ROW(T('gallery.title', '제목'), S('gallery.layout', '배치', DESIGN_OPTIONS.gallery)), X(galleryEditor), X(photoHelper)] },
       { id: 'calendar', title: '달력', go: 'sec-calendar', fields: [C('calendar.countdown', 'D-day 카운트다운 표시')] },
       { id: 'location', title: '오시는 길', go: 'sec-location', fields: [
         T('location.mapQuery', '지도 앱 검색어', { hint: '비우면 예식장 이름으로 검색' }), C('location.embedMap', '지도 미리보기 표시 (구글 지도)'),
@@ -201,6 +211,10 @@
         H('신부측'),
         X((box) => listEditor(box, 'accounts.bride', [{ k: 'role', ph: '신부 / 아버지 / 어머니' }, { k: 'bank', ph: '은행' }, { k: 'number', ph: '계좌번호' }, { k: 'holder', ph: '예금주' }], { role: '', bank: '', number: '', holder: '' }, '신부측 계좌 추가'))] },
       { id: 'rsvp', title: '참석 의사', sub: '응답 확인', go: 'sec-rsvp', fields: [TA('rsvp.message', '안내 문구'), T('rsvp.deadline', '회신 기한', { hint: '예: 4월 30일까지, 비우면 숨김' }), X(rsvpViewer)] },
+      { id: 'snap', title: '스냅 공유', sub: '하객 사진 모으기', go: 'sec-snap', fields: [
+        C('sections.snap', '스냅 공유 섹션 표시'), T('snap.title', '제목'), TA('snap.message', '안내 문구'),
+        T('snap.url', '공유 앨범 링크', { hint: '구글 포토 공유 앨범 등' }),
+        X((box) => { box.innerHTML = '<p class="hint">구글 포토 앱 → 새 앨범 → <b>공유</b> → 링크 만들기 → 다른 사람이 사진을 추가할 수 있게 설정 후 링크를 붙여넣으세요. 하객이 앨범에 직접 사진을 올립니다. (무료)</p>'; })] },
       { id: 'effects', title: '효과·배경음악', fields: [
         C('effects.reveal', '스크롤하면 내용이 나타나는 효과'),
         S('effects.speed', '나타나는 속도', [['slow', '천천히 (은은하게)'], ['normal', '보통']]),
@@ -210,7 +224,7 @@
         T('bgm.src', '음악 파일', { list: 'dl-music', hint: 'music/파일명.mp3' }), R('bgm.volume', '볼륨', 5, 100, '%'), X(musicHelper)] },
       { id: 'sections', title: '섹션 표시', fields: [
         ROW(C('sections.greeting', '인사말'), C('sections.gallery', '갤러리')), ROW(C('sections.calendar', '달력'), C('sections.location', '오시는 길')),
-        ROW(C('sections.accounts', '마음 전하실 곳'), C('sections.rsvp', '참석 의사')), ROW(C('sections.guestbook', '방명록'), C('sections.share', '공유 버튼'))] },
+        ROW(C('sections.accounts', '마음 전하실 곳'), C('sections.rsvp', '참석 의사')), ROW(C('sections.snap', '스냅 공유'), C('sections.guestbook', '방명록')), C('sections.share', '공유 버튼')] },
       { id: 'closing', title: '마무리', go: 'sec-closing', fields: [T('closing.script', '필기체 문구'), TA('closing.message', '마무리 인사')] },
       { id: 'backup', title: '백업·초기화', fields: [X(backupTools)] }
     ];
@@ -245,7 +259,7 @@
       const paintSample = () => { const F = FONTS[f.sample][inp.value]; sample.style.fontFamily = F.css; };
       if (f.sample) {
         sample = document.createElement('div'); sample.className = 'font-sample';
-        sample.textContent = f.sample === 'body' ? '저희 두 사람, 결혼합니다' : f.sample === 'script' ? 'Our Wedding Day' : '2027.05.15 SATURDAY';
+        sample.textContent = f.sample === 'body' ? '저희 두 사람, 결혼합니다' : f.sample === 'script' ? 'Our Wedding Day' : f.sample === 'hand' ? '우리 결혼해요 15' : '2027.05.15 SATURDAY';
         l.appendChild(sample); paintSample();
       }
       return l;
@@ -279,14 +293,32 @@
         editorial: `<span class="t" style="bottom:6px;left:6px;right:auto;font-family:'Italiana';font-size:14px;text-align:left;line-height:.9">OUR<br>WEDDING</span>`,
         vertical: `<span class="t" style="top:6px;right:6px;left:auto;writing-mode:vertical-rl;font-family:'Gowun Batang';font-size:11px;color:#3b342e;text-shadow:none">결혼합니다</span>`,
         arch: `<span class="t" style="top:4px;font-family:'Pinyon Script';font-size:12px;color:#a8865f;text-shadow:none">A &amp; B</span><span style="position:absolute;left:30%;right:30%;top:20px;bottom:0;border-radius:99px 99px 0 0;background:#b9ab98"></span>`,
-        magazine: `<span class="t" style="top:4px;font-family:'Bodoni Moda';font-weight:600;font-size:17px;letter-spacing:-.5px">WEDDING</span>`
+        magazine: `<span class="t" style="top:4px;font-family:'Bodoni Moda';font-weight:600;font-size:17px;letter-spacing:-.5px">WEDDING</span>`,
+        invite: `<span style="position:absolute;inset:0;background:linear-gradient(transparent 30%,#fff 85%)"></span><span class="t" style="bottom:8px;font-family:'Great Vibes';font-size:15px;color:#e2849f;text-shadow:none">Getting married</span>`,
+        record: `<span style="position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:repeating-radial-gradient(circle,#222 0 2px,#3a3a3a 2px 3px)"></span><span style="position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:#c66f55"></span>`
       };
       Object.entries(PRESETS).forEach(([k, label]) => {
         const c = document.createElement('button'); c.type = 'button'; c.className = 'card' + (cfg.hero.preset === k ? ' on' : '');
-        const light = k === 'vertical' || k === 'arch';
-        c.innerHTML = `<div class="thumb" style="${light ? 'background:#f6f2eb' : 'background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url(' + esc(overrides[cfg.hero.image] || cfg.hero.image) + ')'}">${thumbs[k]}</div>${esc(label)}`;
+        const light = k === 'vertical' || k === 'arch' || k === 'record';
+        c.innerHTML = `<div class="thumb" style="${k === 'record' ? 'background:#c66f55' : light ? 'background:#f6f2eb' : 'background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url(' + esc(overrides[cfg.hero.image] || cfg.hero.image) + ')'}">${thumbs[k]}</div>${esc(label)}`;
         c.onclick = () => { cfg.hero.preset = k; wrap.querySelectorAll('.card').forEach((x) => x.classList.remove('on')); c.classList.add('on'); changed(); scrollPreview('top'); };
         wrap.appendChild(c);
+      });
+    }
+
+    function themePicker(box) {
+      box.innerHTML = `<span style="font-size:12px;color:var(--muted)">테마 (누르면 디자인이 한 번에 바뀌고, 글·사진은 그대로)</span><div class="cards" style="margin-top:6px;grid-template-columns:repeat(2,1fr)"></div>`;
+      const wrap = box.querySelector('.cards');
+      Object.entries(THEMES).forEach(([k, t]) => {
+        const pal = PALETTES[t.set['theme.palette']];
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'card';
+        b.innerHTML = `<div class="thumb" style="height:40px;background:linear-gradient(90deg,${pal.bg} 0 50%,${pal.accent} 50% 75%,${pal.page} 75%)"></div><b>${esc(t.label)}</b><br><span style="font-size:11px;color:var(--muted)">${esc(t.desc)}</span>`;
+        b.onclick = () => {
+          if (!confirm(`'${t.label}' 테마를 적용할까요?\n색·글꼴·섹션 모양이 바뀌고, 글과 사진은 그대로입니다.`)) return;
+          Object.entries(t.set).forEach(([path, v]) => setPath(cfg, path, v));
+          build(); changed(); scrollPreview('top'); toast(t.label + ' 테마를 적용했습니다');
+        };
+        wrap.appendChild(b);
       });
     }
 
