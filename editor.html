@@ -283,6 +283,10 @@
         X(presetPicker),
         X((b) => imgField(b, 'hero.image', '메인 사진 (얼굴이 잘리면 크롭·위치로 조절)', '6/13', 'main-')),
         R('hero.shade', '사진 어둡게 (글씨가 잘 보이도록)', 0, 70, '%'),
+        X((b) => { const draw = () => { if (cfg.hero.preset !== 'bookcover') { b.innerHTML = ''; return; }
+          b.innerHTML = '<div class="hint"><b>북커버 직접 조정</b> — 바꾸면 오른쪽 미리보기에 바로 보입니다. 0은 자동입니다.</div>'; if (!cfg.hero.bk) cfg.hero.bk = {};
+          [['hero.bk.barH', '띠 두께', 6, 40, 'px'], ['hero.bk.barW', '띠·글자 영역 너비 (0=제목 너비에 맞춤)', 0, 100, '%'], ['hero.bk.titleSize', '제목 글자 크기 (0=자동)', 0, 64, 'px'], ['hero.bk.photoRatio', '사진 높이 (0=기본, 클수록 길쭉)', 0, 160, '%']].forEach(([p, l, a, z, u]) => b.appendChild(fieldEl(R(p, l, a, z, u))));
+        }; draw(); document.addEventListener('preset-changed', () => { if (b.isConnected) draw(); }); }),
         T('hero.title', '영문 타이틀', { hint: '필기체·에디토리얼' }),
         T('hero.subtitle', '작은 문구', { hint: '필기체·에디토리얼·아치·매거진' }),
         ROW(T('hero.titleKo', '한글 세로 문구', { hint: '세로 명조' }), T('hero.masthead', '표지 제목', { hint: '매거진' })),
@@ -303,6 +307,17 @@
         S('theme.displayFont', '영문 세리프 (날짜·라벨)', fontOpts('display'), { sample: 'display' }),
         S('theme.bodyFont', '본문 (한글)', fontOpts('body'), { sample: 'body' }),
         S('theme.handFont', '손글씨 (손글씨 제목·하트 달력·사진 위 문구)', fontOpts('hand'), { sample: 'hand' })] },
+      { id: 'type', title: '글자 크기·위치·섹션 제목', sub: '디자인이 깨지지 않는 범위에서 조절', go: 'top', fields: [
+        X((b) => { b.innerHTML = '<p class="hint">글꼴 종류는 위 <b>색상·글꼴</b>에서 고릅니다. 여기서는 크기와 메인 화면 글자 위치를 조절합니다. 100%가 기본입니다.</p>'; }),
+        R('type.body', '본문 글자 크기', 80, 130, '%'),
+        R('type.heading', '섹션 제목 크기', 70, 140, '%'),
+        R('type.hero', '메인 화면 글자 크기', 70, 140, '%'),
+        R('type.heroX', '메인 화면 글자 좌우 이동', -60, 60, 'px'),
+        R('type.heroY', '메인 화면 글자 위아래 이동', -160, 160, 'px'),
+        X((b) => { b.innerHTML = '<button type="button" class="b sm">크기·위치 모두 기본으로</button>'; b.firstChild.onclick = () => { cfg.type = { body: 100, heading: 100, hero: 100, heroX: 0, heroY: 0 }; changed(); build(); toast('기본으로 되돌렸습니다'); }; }),
+        X((b) => { b.innerHTML = '<p class="lbl" style="margin-top:6px">섹션 제목 문구 (비우면 기본 문구)</p>'; }),
+        ...[['calendar', '달력', 'Wedding Day', ''], ['location', '오시는 길', 'Location', '오시는 길'], ['accounts', '마음 전하실 곳', 'With Heart', '마음 전하실 곳'], ['rsvp', '참석 의사', 'R.S.V.P', '참석 의사 전달'], ['snap', '스냅 공유', 'Snap Sharing', ''], ['guestbook', '방명록', 'Guestbook', '축하 메시지'], ['share', '공유 버튼', 'Share', '']]
+          .map(([id, n, en, ko]) => ROW(T(`titles.${id}.en`, n + ' · 영문', { hint: '기본 ' + en }), T(`titles.${id}.ko`, n + ' · 한글', { hint: '기본 ' + (ko || '없음') })))] },
       { id: 'greeting', title: '인사말', go: 'sec-greeting', fields: [
         ROW(T('greeting.label', '영문 라벨'), T('greeting.title', '제목')), TA('greeting.message', '인사말'),
         ROW(T('greeting.trackTitle', '트랙 제목', { hint: '가사형' }), T('greeting.photoText', '사진 위 손글씨', { hint: '가사형' }))] },
@@ -415,7 +430,7 @@
         const c = document.createElement('button'); c.type = 'button'; c.className = 'card' + (cfg.hero.preset === k ? ' on' : '');
         const light = k === 'vertical' || k === 'arch' || k === 'record' || k === 'bookcover';
         c.innerHTML = `<div class="thumb" style="${k === 'record' ? 'background:#c66f55' : k === 'bookcover' ? 'background:#e8e6e1' : light ? 'background:#f6f2eb' : 'background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url(' + esc(overrides[cfg.hero.image] || cfg.hero.image) + ')'}">${thumbs[k]}</div>${esc(label)}`;
-        c.onclick = () => { cfg.hero.preset = k; wrap.querySelectorAll('.card').forEach((x) => x.classList.remove('on')); c.classList.add('on'); changed(); scrollPreview('top'); };
+        c.onclick = () => { cfg.hero.preset = k; wrap.querySelectorAll('.card').forEach((x) => x.classList.remove('on')); c.classList.add('on'); changed(); document.dispatchEvent(new Event('preset-changed')); scrollPreview('top'); };
         wrap.appendChild(c);
       });
     }

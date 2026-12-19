@@ -40,7 +40,10 @@ export const DEFAULT_CONFIG = {
     paper: false,         // 달력 찢어진 종이 장식
     accounts: "accordion" // accordion | open
   },
+  type: { body: 100, heading: 100, hero: 100, heroX: 0, heroY: 0 }, // 글자 크기(%)·메인 글자 위치(px)
+  titles: {}, // 섹션 제목 바꾸기 { location: { en, ko } }
   hero: {
+    bk: { barH: 15, barW: 0, titleSize: 0, photoRatio: 0 }, // 북커버: 띠 두께(px), 띠 너비(%, 0=제목 너비에 맞춤), 제목 크기(px, 0=자동), 사진 높이 비율(%, 0=기본)
     preset: "script",
     image: "images/main.jpg",
     focusY: 40,
