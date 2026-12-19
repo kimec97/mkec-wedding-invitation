@@ -301,7 +301,12 @@
         X((b) => imgField(b, 'hero.image', '메인 사진 (얼굴이 잘리면 크롭·위치로 조절)', '6/13', 'main-')),
         R('hero.shade', '사진 어둡게 (글씨가 잘 보이도록)', 0, 70, '%'),
         X((b) => { const draw = () => { if (cfg.hero.preset !== 'bookcover') { b.innerHTML = ''; return; }
-          b.innerHTML = '<div class="hint"><b>북커버 직접 조정</b> — 바꾸면 오른쪽 미리보기에 바로 보입니다. 0은 자동입니다.</div>'; if (!cfg.hero.bk) cfg.hero.bk = {};
+          b.innerHTML = '<div class="hint"><b>북커버 직접 조정</b> — 바꾸면 오른쪽 미리보기에 바로 보입니다. 글자 칸은 비우면 기본 문구, 숫자 0은 자동입니다.</div>'; if (!cfg.hero.bk) cfg.hero.bk = {};
+          [ROW(T('hero.bk.left', '왼쪽 위 글자', { hint: '기본 WEDDING' }), T('hero.bk.right', '오른쪽 위 글자', { hint: '기본 No. 날짜' })),
+           TA('hero.bk.title', '큰 제목', { hint: '기본: 신랑 & 신부 이름 · 줄바꿈 가능 · &는 포인트 색' }),
+           T('hero.bk.band', '띠 안 영문 글자', { hint: '기본: 영문 타이틀' }),
+           TA('hero.bk.by', '아래 안내 글', { hint: '기본: 날짜·예식장 · 줄바꿈 가능' }),
+           T('hero.bk.foot', '맨 아래 글자', { hint: '기본: 이니셜 E ♥ M' })].forEach((f) => b.appendChild(fieldEl(f)));
           [['hero.bk.barH', '띠 두께', 6, 40, 'px'], ['hero.bk.barW', '띠·글자 영역 너비 (0=제목 너비에 맞춤)', 0, 100, '%'], ['hero.bk.titleSize', '제목 글자 크기 (0=자동)', 0, 64, 'px'], ['hero.bk.photoRatio', '사진 높이 (0=기본, 클수록 길쭉)', 0, 160, '%']].forEach(([p, l, a, z, u]) => b.appendChild(fieldEl(R(p, l, a, z, u))));
         }; draw(); document.addEventListener('preset-changed', () => { if (b.isConnected) draw(); }); }),
         T('hero.title', '영문 타이틀', { hint: '필기체·에디토리얼' }),

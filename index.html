@@ -714,6 +714,7 @@
           </section>`;
         case 'bookcover': {
           const ini = (n) => String(n || '').trim().charAt(0).toUpperCase();
+          const tx = (v, d) => (typeof v === 'string' && v.trim() ? v : d);
           const K = H.bk || {}, kn = (v, lo, hi, d) => { v = Number(v); return v >= lo && v <= hi ? v : d; };
           const BKS = `--bh:${kn(K.barH, 6, 40, 15)}px;` + (kn(K.barW, 20, 100, 0) ? `width:${kn(K.barW, 20, 100, 0)}%;` : '');
           const BKT = kn(K.titleSize, 16, 64, 0) ? `;font-size:${kn(K.titleSize, 16, 64, 0)}px` : '';
@@ -721,14 +722,14 @@
           return `<section class="hero p-book">
             <div class="bk-card rise" style="--d:.15s">
               <div class="bk-photo"${BKP}>${img}</div>
-              <div class="bk-meta fade-in" style="--d:.9s"><span>${esc(H.masthead || 'WEDDING')}</span><span>No. ${w.md.replace('.', '')}</span></div>
+              <div class="bk-meta fade-in" style="--d:.9s"><span>${esc(tx(K.left, H.masthead || 'WEDDING'))}</span><span>${esc(tx(K.right, 'No. ' + w.md.replace('.', '')))}</span></div>
               <div class="bk-block" style="${BKS}">
                 <i class="bk-bar"></i>
-                <h1 class="bk-title rise" style="--d:.7s${BKT}">${esc(G.name)} <span>&amp;</span> ${esc(B.name)}</h1>
-                <p class="bk-sub fade-in" style="--d:1.1s">${esc(H.title)}</p>
+                <h1 class="bk-title rise" style="--d:.7s${BKT}">${tx(K.title, '') ? esc(K.title).replace(/&amp;/g, '<span>&amp;</span>').replace(/\n/g, '<br>') : `${esc(G.name)} <span>&amp;</span> ${esc(B.name)}`}</h1>
+                <p class="bk-sub fade-in" style="--d:1.1s">${esc(tx(K.band, H.title))}</p>
               </div>
-              <p class="bk-by fade-in" style="--d:1.3s">${w.ko}<br>${esc(c.wedding.venue)} ${esc(c.wedding.hall)}</p>
-              <p class="bk-foot">${esc(ini(G.nameEn))} ♥ ${esc(ini(B.nameEn))}</p>
+              <p class="bk-by fade-in" style="--d:1.3s">${tx(K.by, '') ? esc(K.by).replace(/\n/g, '<br>') : `${w.ko}<br>${esc(c.wedding.venue)} ${esc(c.wedding.hall)}`}</p>
+              <p class="bk-foot">${esc(tx(K.foot, ini(G.nameEn) + ' ♥ ' + ini(B.nameEn)))}</p>
             </div></section>`;
         }
         default:
