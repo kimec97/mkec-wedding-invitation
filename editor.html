@@ -95,9 +95,16 @@
     .pv { width: 440px; flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px; background: #e8e5df; border-left: 1px solid var(--line); }
     .pv-bar { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
     .pv-bar b { color: var(--text); margin-right: auto; font-size: 13px; }
-    .pv iframe { width: 390px; align-self: center; flex: 1; min-height: 0; border: 0; border-radius: 10px; background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
+    .pv { position: relative; width: 460px; min-width: 300px; max-width: 80vw; }
+    .pv-stage { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+    .pv-stage iframe { position: absolute; left: 50%; top: 0; width: 390px; height: 100%; border: 0; border-radius: 10px; background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.18); transform-origin: top center; }
+    .split { width: 9px; flex-shrink: 0; cursor: col-resize; background: transparent; position: relative; margin: 0 -4px; z-index: 5; touch-action: none; }
+    .split::after { content: ''; position: absolute; left: 4px; top: 0; bottom: 0; width: 1px; background: var(--line); transition: .15s; }
+    .split:hover::after, .split.on::after { left: 3px; width: 3px; background: var(--accent); }
+    body.dragging { user-select: none; cursor: col-resize; } body.dragging iframe { pointer-events: none; }
+    body.no-pv .split { display: none; }
     body.no-pv .pv { display: none; }
-    @media (max-width: 1100px) { .pv, #btn-pv { display: none; } }
+    @media (max-width: 1100px) { .pv, .split, #btn-pv { display: none; } }
     .lbl { font-size: 12px; color: var(--muted); }
     /* 사진 크롭 창 */
     .cm { position: fixed; inset: 0; z-index: 80; background: rgba(20,18,16,.62); display: grid; place-items: center; padding: 14px; }
@@ -165,9 +172,10 @@
       <p class="note">오른쪽 <b>실시간 미리보기</b>에 고치는 내용이 저장 전에도 바로 보입니다. <b>저장하기</b>를 눌러야 실제 청첩장에 적용됩니다. (화면이 좁으면 <b>새 탭 미리보기 ↗</b>를 쓰세요)</p>
       <aside class="panel" id="panel"></aside>
     </div>
+    <div class="split" id="split" title="끌어서 미리보기 크기 조절 (더블클릭: 기본 크기)"></div>
     <section class="pv" id="pv">
-      <div class="pv-bar"><b>실시간 미리보기</b><button class="b sm" id="pv-intro" title="인트로(봉투·LP)를 켠 상태로 새 탭에서 확인">인트로 보기 ↗</button></div>
-      <iframe id="pv-frame" src="index.html?preview&nointro" title="청첩장 미리보기"></iframe>
+      <div class="pv-bar"><b>실시간 미리보기</b><output id="pv-zoom" style="font-size:12px"></output><button class="b sm" id="pv-intro" title="인트로(봉투·LP)를 켠 상태로 새 탭에서 확인">인트로 보기 ↗</button></div>
+      <div class="pv-stage" id="pv-stage"><iframe id="pv-frame" src="index.html?preview&nointro" title="청첩장 미리보기"></iframe></div>
     </section>
   </div>
   <div class="cm" id="cm" hidden>
@@ -218,6 +226,28 @@
     const scrollPreview = (id) => id && chan.postMessage({ type: 'scrollTo', id });
     $('btn-preview').onclick = () => open('index.html?preview&nointro', 'wedding-preview');
     $('pv-intro').onclick = () => open('index.html?preview', 'wedding-preview');
+    // 미리보기 크기 조절: 가운데 구분선을 끌면 패널 폭이 바뀌고, 청첩장 화면도 같은 비율로 커집니다
+    (() => {
+      const pv = $('pv'), sp = $('split'), st = $('pv-stage'), fr = $('pv-frame'); let w0 = 460;
+      const fit = () => {
+        const W = st.clientWidth, H = st.clientHeight; if (!W || !H) return;
+        const k = Math.max(0.6, Math.min(2.2, W / 390));
+        fr.style.width = '390px'; fr.style.height = (H / k) + 'px';
+        fr.style.transform = `translateX(-50%) scale(${k})`;
+        $('pv-zoom').textContent = Math.round(k * 100) + '%';
+      };
+      const set = (w) => { w = Math.max(300, Math.min(innerWidth * 0.8, w)); pv.style.width = w + 'px'; fit(); return w; };
+      try { const v = Number(localStorage.getItem('ed_pv_w')); if (v) w0 = v; } catch {}
+      set(w0);
+      let d = null;
+      sp.addEventListener('pointerdown', (e) => { sp.setPointerCapture(e.pointerId); d = { x: e.clientX, w: pv.getBoundingClientRect().width }; sp.classList.add('on'); document.body.classList.add('dragging'); });
+      sp.addEventListener('pointermove', (e) => { if (d) set(d.w + (d.x - e.clientX)); });
+      const end = () => { if (!d) return; d = null; sp.classList.remove('on'); document.body.classList.remove('dragging'); try { localStorage.setItem('ed_pv_w', String(Math.round(pv.getBoundingClientRect().width))); } catch {} };
+      sp.addEventListener('pointerup', end); sp.addEventListener('pointercancel', end);
+      sp.addEventListener('dblclick', () => { set(460); try { localStorage.removeItem('ed_pv_w'); } catch {} });
+      addEventListener('resize', fit);
+      new ResizeObserver(fit).observe(st);
+    })();
     $('btn-pv').onclick = () => { document.body.classList.toggle('no-pv'); try { localStorage.setItem('ed_no_pv', document.body.classList.contains('no-pv') ? '1' : ''); } catch {} };
     try { if (localStorage.getItem('ed_no_pv')) document.body.classList.add('no-pv'); } catch {}
     $('btn-open').onclick = () => {
