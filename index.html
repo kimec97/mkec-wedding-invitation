@@ -839,18 +839,22 @@
     if (PREVIEW) {
       // 편집기 미리보기: 편집기가 보내는 설정으로 다시 그림
       backend = localBackend(true); backend.subscribe(pageSize);
-      addEventListener('message', (e) => {
-        if (e.origin !== location.origin || !e.data) return;
-        if (e.data.type === 'config') {
-          overrides = e.data.overrides || {};
-          const y = scrollY; render(merge(DEFAULT_CONFIG, e.data.config)); scrollTo(0, y); hideLoader();
-        } else if (e.data.type === 'scrollTo') {
-          const el = e.data.id === 'top' ? document.body : $(e.data.id);
+      const onMsg = (data) => {
+        if (!data) return;
+        if (data.type === 'config') {
+          overrides = data.overrides || {};
+          const y = scrollY; render(merge(DEFAULT_CONFIG, data.config)); scrollTo(0, y); hideLoader();
+        } else if (data.type === 'scrollTo') {
+          const el = data.id === 'top' ? document.body : $(data.id);
           if (el) { el.querySelectorAll('.rv').forEach((x) => x.classList.add('in')); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
         }
-      });
-      addEventListener('message', (e) => { if (e.origin === location.origin && e.data && e.data.type === 'hello') parent.postMessage({ type: 'preview-ready' }, location.origin); });
-      parent.postMessage({ type: 'preview-ready' }, location.origin);
+      };
+      addEventListener('message', (e) => { if (e.origin === location.origin) onMsg(e.data); });
+      const chan = new BroadcastChannel('wedding-preview');
+      chan.onmessage = (e) => onMsg(e.data);
+      chan.postMessage({ type: 'preview-ready' });
+      // 편집기가 닫혀 있으면 저장된 설정으로 보여줌
+      setTimeout(async () => { if (!$('loader').classList.contains('hide')) { let sv = null; try { sv = await fetchSavedConfig(); } catch {} render(merge(DEFAULT_CONFIG, sv || {})); hideLoader(); } }, 1500);
     } else {
       let saved = null;
       try { saved = await fetchSavedConfig(); } catch (e) { console.warn('저장된 설정을 불러오지 못해 기본값을 사용합니다', e); }
