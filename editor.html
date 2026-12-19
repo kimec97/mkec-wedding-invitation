@@ -25,9 +25,10 @@
     .b.danger { color: var(--warn); }
 
     .main { flex: 1; display: flex; min-height: 0; }
-    .panel { width: 460px; flex-shrink: 0; overflow-y: auto; background: var(--panel); border-right: 1px solid var(--line); }
-    .stage { flex: 1; display: grid; place-items: center; padding: 20px; min-width: 0; }
-    .phone { width: 390px; height: min(844px, calc(100vh - 100px)); border-radius: 40px; background: #111; padding: 12px; box-shadow: 0 30px 60px rgba(0,0,0,.18); }
+    .panel { width: 440px; flex-shrink: 0; overflow-y: auto; background: var(--panel); border-right: 1px solid var(--line); }
+    .stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; min-width: 0; overflow: hidden; }
+    .phone-box { position: relative; }
+    .phone { width: 414px; height: 868px; border-radius: 44px; background: #111; padding: 12px; box-shadow: 0 30px 60px rgba(0,0,0,.18); transform-origin: top left; position: absolute; left: 0; top: 0; }
     .phone iframe { width: 100%; height: 100%; border: 0; border-radius: 30px; background: #fff; }
     .stage-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 10px; }
 
@@ -84,32 +85,39 @@
     .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); background: #2b2724; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; opacity: 0; transition: .3s; pointer-events: none; z-index: 99; }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
     .mob-only { display: none; }
-    @media (max-width: 900px) {
+    @media (max-width: 1000px) { .panel { width: 360px; } }
+    /* 휴대폰처럼 아주 좁은 화면에서만 한 줄 배치 */
+    @media (max-width: 640px) {
       .panel { width: 100%; border-right: 0; }
-      .stage { position: fixed; inset: 56px 0 0; background: rgba(0,0,0,.55); z-index: 50; display: none; padding: 10px; }
-      body.show-preview .stage { display: grid; }
-      .phone { width: min(390px, 100%); height: calc(100vh - 90px); }
+      .stage { position: fixed; inset: 56px 0 0; background: rgba(0,0,0,.6); z-index: 50; display: none; }
+      body.show-preview .stage { display: flex; }
       .mob-only { display: inline-flex; }
-      header h1 .chip { display: none; }
-      .hide-mob { display: none; }
+      header { gap: 4px; padding: 0 8px; }
+      header h1 { font-size: 13px; }
+      header h1 .t-full, #st-auth { display: none; }
+      #st-dirty { font-size: 11px; padding: 3px 7px; }
+      header .b { padding: 6px 7px; font-size: 12px; }
     }
+    .b.primary.dirty { background: var(--accent); border-color: var(--accent); }
+    .gh-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; max-height: 260px; overflow: auto; }
+    .gh-grid button { border: 1px solid var(--line); border-radius: 6px; padding: 0; overflow: hidden; aspect-ratio: 1; background: #eee; }
+    .gh-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .gh-ok { color: var(--ok); font-weight: 600; } .gh-no { color: var(--warn); font-weight: 600; }
   </style>
 </head>
 <body>
   <header>
-    <h1>청첩장 편집기 <span class="chip" id="st-auth">로그인 필요</span><span class="chip" id="st-dirty" hidden>저장 안 됨</span></h1>
+    <h1><span class="t-full">청첩장 편집기</span> <span class="chip" id="st-auth">로그인 필요</span><span class="chip warn" id="st-dirty" hidden>저장 안 된 변경 있음</span></h1>
     <button class="b mob-only" id="btn-preview">미리보기</button>
-    <a class="b hide-mob" href="./" target="_blank" rel="noopener">청첩장 열기 ↗</a>
+    <button class="b" id="btn-open">청첩장 열기 ↗</button>
     <button class="b" id="btn-login">관리자 로그인</button>
     <button class="b primary" id="btn-save" disabled>저장</button>
   </header>
   <div class="main">
     <aside class="panel" id="panel"></aside>
     <div class="stage" id="stage">
-      <div>
-        <div class="phone"><iframe id="preview" src="index.html?preview" title="미리보기"></iframe></div>
-        <p class="stage-note">미리보기에는 저장 전 내용이 바로 반영됩니다. 저장해야 실제 청첩장에 적용됩니다.</p>
-      </div>
+      <div class="phone-box" id="phone-box"><div class="phone" id="phone"><iframe id="preview" src="index.html?preview" title="미리보기"></iframe></div></div>
+      <p class="stage-note">미리보기에는 저장 전 내용이 바로 반영됩니다. <b>저장</b>을 눌러야 실제 청첩장에 적용됩니다.</p>
     </div>
   </div>
   <datalist id="dl-images"></datalist>
@@ -132,10 +140,24 @@
     // ---------- 미리보기 ----------
     let pvTimer = null, pvReady = false;
     function pushPreview() { if (pvReady) frame.contentWindow.postMessage({ type: 'config', config: cfg, overrides }, location.origin); }
+    function fitPhone() {
+      const st = $('stage'), box = $('phone-box');
+      const s = Math.min(1, (st.clientWidth - 32) / 414, (st.clientHeight - 64) / 868);
+      $('phone').style.transform = 'scale(' + s + ')';
+      box.style.width = 414 * s + 'px'; box.style.height = 868 * s + 'px';
+    }
+    addEventListener('resize', fitPhone); fitPhone();
+    function paintSave() {
+      const dirty = JSON.stringify(cfg) !== savedJSON, b = $('btn-save');
+      $('st-dirty').hidden = !dirty;
+      b.classList.toggle('dirty', dirty && isAdmin);
+      b.disabled = !isAdmin || !dirty;
+      b.textContent = !isAdmin ? '저장 (로그인 필요)' : dirty ? '저장하기' : '저장됨 ✓';
+      return dirty;
+    }
     function changed() {
       clearTimeout(pvTimer); pvTimer = setTimeout(pushPreview, 200);
-      const dirty = JSON.stringify(cfg) !== savedJSON;
-      $('st-dirty').hidden = !dirty;
+      const dirty = paintSave();
       try { if (dirty) localStorage.setItem(DRAFT_KEY, JSON.stringify(cfg)); else localStorage.removeItem(DRAFT_KEY); } catch {}
     }
     addEventListener('message', (e) => { if (e.origin === location.origin && e.data && e.data.type === 'preview-ready') { pvReady = true; pushPreview(); } });
@@ -143,7 +165,11 @@
     const hello = () => { try { frame.contentWindow.postMessage({ type: 'hello' }, location.origin); } catch {} };
     frame.addEventListener('load', hello); hello();
     const scrollPreview = (id) => pvReady && id && frame.contentWindow.postMessage({ type: 'scrollTo', id }, location.origin);
-    $('btn-preview').onclick = () => document.body.classList.toggle('show-preview');
+    $('btn-preview').onclick = () => { document.body.classList.toggle('show-preview'); fitPhone(); };
+    $('btn-open').onclick = () => {
+      if (!$('st-dirty').hidden && !confirm('저장하지 않은 변경이 있습니다. 실제 청첩장에는 저장한 내용만 보입니다. 그래도 열까요?')) return;
+      open('./?v=' + Date.now(), '_blank', 'noopener');
+    };
     $('stage').addEventListener('click', (e) => { if (e.target === $('stage')) document.body.classList.remove('show-preview'); });
 
     // ---------- 필드 정의 ----------
@@ -163,6 +189,7 @@
       T(`couple.${s}.relation`, '관계', { hint: '아들, 장남, 차녀 등' })];
 
     const GROUPS = [
+      { id: 'github', title: 'GitHub 연결', sub: '사진·음악 바로 올리기', fields: [X(githubTools)] },
       { id: 'basic', title: '기본 정보', sub: '이름·부모님·예식', go: 'top', fields: [
         ...person('groom', '신랑'), ...person('bride', '신부'), H('예식'),
         ROW(T('wedding.date', '날짜', { type: 'date' }), T('wedding.time', '시간', { type: 'time' })),
@@ -350,33 +377,48 @@
         });
         const add = document.createElement('button'); add.type = 'button'; add.className = 'b sm'; add.textContent = '+ 사진 경로 추가'; add.style.marginTop = '8px';
         add.onclick = () => { arr.push('images/'); changed(); draw(); };
-        box.append(list, add);
+        const pick = document.createElement('button'); pick.type = 'button'; pick.className = 'b sm'; pick.textContent = '저장소 사진에서 고르기'; pick.style.margin = '8px 0 0 6px';
+        const grid = document.createElement('div'); grid.className = 'gh-grid'; grid.hidden = true;
+        pick.onclick = async () => {
+          grid.hidden = !grid.hidden; if (grid.hidden) return;
+          if (!repoImages.length) { grid.innerHTML = '<p style="grid-column:1/-1;font-size:12px;color:var(--muted)">불러오는 중...</p>'; await loadAllRepoFiles(); }
+          grid.innerHTML = repoImages.length ? '' : '<p style="grid-column:1/-1;font-size:12px;color:var(--muted)">사진이 없습니다</p>';
+          repoImages.forEach((p) => { const b = document.createElement('button'); b.type = 'button'; b.title = p + ' 추가'; b.innerHTML = `<img src="${esc(overrides[p] || p)}" alt="" loading="lazy">`; b.onclick = () => { arr.push(p); changed(); draw(); toast('갤러리에 추가했습니다'); }; grid.appendChild(b); });
+        };
+        box.append(list, add, pick, grid);
       };
       redrawGallery = draw; draw();
     }
 
     // 사진 준비 도우미: 크기 줄이기 + 이름 정리 + 다운로드
     function photoHelper(box) {
-      box.innerHTML = `<div class="hint"><b>새 사진 넣기</b><br>① 아래에서 사진을 고르면 가로·세로 최대 1600px로 줄이고 이름을 정리해 내려받습니다. 미리보기에는 바로 보입니다.<br>② 내려받은 파일을 GitHub 저장소의 <b>images</b> 폴더에 올리면 실제 청첩장에도 보입니다. (여러 장이면 zip으로 받습니다)
+      const gh = !!GH.token;
+      box.innerHTML = `<div class="hint"><b>새 사진 넣기</b><br>사진을 고르면 가로·세로 최대 1600px로 줄인 뒤 ${gh ? '<b>GitHub images 폴더에 바로 올립니다.</b> 올린 뒤 <b>저장</b>을 눌러주세요.' : '내려받습니다. 내려받은 파일을 GitHub <b>images</b> 폴더에 올려야 실제 청첩장에 보입니다. (위 <b>GitHub 연결</b>을 하면 바로 올라갑니다)'}
         <div class="row2" style="margin-top:8px"><select class="in" id="ph-target"><option value="gallery">갤러리에 추가</option><option value="hero">메인 사진으로</option></select>
         <label class="b sm" style="text-align:center;padding-top:9px">사진 고르기<input type="file" accept="image/*" multiple hidden id="ph-file"></label></div><p id="ph-msg" style="margin-top:6px"></p></div>`;
       box.querySelector('#ph-file').onchange = async (e) => {
         const files = [...e.target.files]; if (!files.length) return;
         const msg = box.querySelector('#ph-msg'); msg.textContent = '사진을 줄이는 중...';
         const target = box.querySelector('#ph-target').value, out = [];
-        const stamp = new Date().toISOString().slice(2, 10).replace(/-/g, '');
         for (const [i, f] of files.entries()) {
+          msg.textContent = `사진 줄이는 중 (${i + 1}/${files.length})`;
           const blob = await shrink(f, 1600, .82);
-          let base = f.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '');
-          if (!base) base = 'photo-' + stamp + '-' + (i + 1);
-          const name = (target === 'hero' ? 'main-' : '') + base + '.jpg';
+          const name = (target === 'hero' ? 'main-' : '') + cleanName(f.name, 'photo') + '-' + stamp() + i + '.jpg';
           const path = 'images/' + name;
           overrides[path] = URL.createObjectURL(blob);
           out.push({ name, blob, path });
         }
+        if (GH.token) {
+          try {
+            for (const [i, o] of out.entries()) { msg.textContent = `GitHub에 올리는 중 (${i + 1}/${out.length})`; await GH.put(o.path, o.blob, 'Add ' + o.path); uploaded.add(o.path); }
+            msg.innerHTML = `${out.length}장을 올렸습니다. 이제 위의 <b>저장하기</b>를 눌러주세요.`;
+            repoImages.push(...out.map((o) => o.path));
+          } catch (err) { console.error(err); msg.innerHTML = '<span class="gh-no">올리지 못했습니다: ' + esc(err.message) + '</span><br>대신 파일로 내려받습니다.'; await download(out); }
+        } else {
+          await download(out);
+          msg.innerHTML = `${out.length}장 준비 완료. 내려받은 파일을 <b>images</b> 폴더에 올려주세요.`;
+        }
         if (target === 'hero') cfg.hero.image = out[0].path; else out.forEach((o) => cfg.gallery.images.push(o.path));
-        await download(out);
-        msg.innerHTML = `${out.length}장 준비 완료. 내려받은 파일을 <b>images</b> 폴더에 올려주세요.`;
         changed(); redrawGallery(); if (target === 'hero') build();
         e.target.value = '';
       };
@@ -404,11 +446,22 @@
 
     function musicHelper(box) {
       box.innerHTML = `<div class="hint"><b>음악 넣기</b><br>mp3 파일 이름을 영문으로 바꿔(예: bgm.mp3) GitHub 저장소에 <b>music</b> 폴더를 만들어 올리고, 위 칸에 <b>music/bgm.mp3</b>처럼 적어주세요. 공개 페이지이므로 저작권 걱정 없는 음원(유튜브 오디오 보관함, Pixabay Music 등)을 권장합니다.<br>
-        <label class="b sm" style="display:inline-block;margin-top:8px">내 컴퓨터 음악으로 미리 들어보기<input type="file" accept="audio/*" hidden></label></div>`;
-      box.querySelector('input').onchange = (e) => {
+        <label class="b sm" style="display:inline-block;margin-top:8px">${GH.token ? '음악 파일 골라서 GitHub에 올리기' : '내 컴퓨터 음악으로 미리 들어보기'}<input type="file" accept="audio/*" hidden></label><p class="mz-msg" style="margin-top:6px"></p></div>`;
+      box.querySelector('input').onchange = async (e) => {
         const f = e.target.files[0]; if (!f) return;
-        overrides[cfg.bgm.src] = URL.createObjectURL(f); cfg.bgm.enabled = true; changed(); build();
-        toast('미리보기 화면의 음악 버튼을 눌러 들어보세요');
+        const msg = box.querySelector('.mz-msg');
+        if (GH.token) {
+          if (f.size > 20 * 1024 * 1024) { msg.innerHTML = '<span class="gh-no">20MB 이하 파일을 사용해 주세요.</span>'; return; }
+          const ext = (f.name.match(/\.[a-z0-9]+$/i) || ['.mp3'])[0].toLowerCase();
+          const path = 'music/' + cleanName(f.name, 'bgm') + '-' + stamp() + ext;
+          overrides[path] = URL.createObjectURL(f);
+          msg.textContent = 'GitHub에 올리는 중...';
+          try { await GH.put(path, f, 'Add ' + path); uploaded.add(path); cfg.bgm.src = path; cfg.bgm.enabled = true; changed(); build(); toast('음악을 올렸습니다. 저장하기를 눌러주세요'); }
+          catch (err) { msg.innerHTML = '<span class="gh-no">올리지 못했습니다: ' + esc(err.message) + '</span>'; }
+        } else {
+          overrides[cfg.bgm.src] = URL.createObjectURL(f); cfg.bgm.enabled = true; changed(); build();
+          toast('미리보기 화면의 음악 버튼을 눌러 들어보세요');
+        }
       };
     }
 
@@ -458,14 +511,79 @@
       box.querySelector('#bk-reset').onclick = () => { if (!confirm('모든 내용을 기본값으로 바꿀까요?')) return; cfg = structuredClone(DEFAULT_CONFIG); build(); changed(); };
     }
 
-    // ---------- 저장소의 사진·음악 목록 (입력 자동완성) ----------
+    // ---------- GitHub 바로 올리기 ----------
+    const GH = {
+      get token() { try { return localStorage.getItem('gh_token_v1') || ''; } catch { return ''; } },
+      set token(v) { try { v ? localStorage.setItem('gh_token_v1', v) : localStorage.removeItem('gh_token_v1'); } catch {} },
+      headers() { const h = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }; if (this.token) h.Authorization = 'Bearer ' + this.token; return h; },
+      api(path, opt = {}) { return fetch('https://api.github.com/repos/' + REPO + path, { ...opt, headers: { ...this.headers(), ...(opt.headers || {}) } }); },
+      async check() {
+        const r = await this.api('');
+        if (r.status === 401) throw new Error('토큰이 올바르지 않거나 만료되었습니다');
+        if (!r.ok) throw new Error('저장소에 접근할 수 없습니다 (' + r.status + ')');
+        return true;
+      },
+      async put(path, blob, message) {
+        const content = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.onerror = rej; fr.readAsDataURL(blob); });
+        const url = '/contents/' + path.split('/').map(encodeURIComponent).join('/');
+        let sha; const g = await this.api(url + '?ref=main'); if (g.ok) sha = (await g.json()).sha;
+        const r = await this.api(url, { method: 'PUT', body: JSON.stringify({ message, content, sha, branch: 'main' }) });
+        if (!r.ok) {
+          const j = await r.json().catch(() => ({}));
+          if (r.status === 403 || r.status === 404) throw new Error('쓰기 권한이 없습니다. 토큰의 Contents 권한을 Read and write로 설정해 주세요.');
+          throw new Error(j.message || ('업로드 실패 (' + r.status + ')'));
+        }
+        return r.json();
+      }
+    };
+    const uploaded = new Set();
+    const stamp = () => Date.now().toString(36).slice(-5);
+    const cleanName = (n, fallback) => (n.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || fallback);
+
+    function githubTools(box) {
+      const draw = () => {
+        const has = !!GH.token;
+        box.innerHTML = `<div class="hint">
+          상태: ${has ? '<span class="gh-ok">연결됨</span> (이 브라우저에만 저장)' : '<span class="gh-no">연결 안 됨</span>'}<br>
+          연결하면 <b>갤러리·메인 사진·음악</b>을 고르는 즉시 GitHub 저장소에 올라갑니다. 올린 뒤 <b>저장</b>을 누르고 약 1분 뒤 실제 청첩장에 보입니다.
+          ${has ? '' : `<br><br><b>토큰 만드는 법 (처음 한 번)</b><br>
+          ① <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 토큰 만들기 페이지</a> 열기<br>
+          ② Token name: wedding-editor, Expiration: 결혼식 이후 날짜<br>
+          ③ Repository access: <b>Only select repositories</b> → mkec-wedding-invitation<br>
+          ④ Permissions → Repository permissions → <b>Contents: Read and write</b><br>
+          ⑤ Generate token → 나온 값(github_pat_...)을 아래에 붙여넣기<br>
+          <span style="color:var(--warn)">공용 컴퓨터에서는 연결하지 마세요.</span>
+          <div style="display:flex;gap:6px;margin-top:8px"><input class="in" type="password" id="gh-tok" placeholder="github_pat_..." autocomplete="off"><button class="b sm" id="gh-save">연결</button></div>`}
+          ${has ? '<div style="margin-top:8px"><button class="b sm danger" id="gh-clear">연결 해제</button></div>' : ''}
+          <p id="gh-msg" style="margin-top:6px"></p></div>`;
+        const msg = box.querySelector('#gh-msg');
+        const sv = box.querySelector('#gh-save');
+        if (sv) sv.onclick = async () => {
+          const v = box.querySelector('#gh-tok').value.trim(); if (!v) return;
+          GH.token = v; msg.textContent = '확인 중...';
+          try { await GH.check(); toast('GitHub 연결 완료'); draw(); loadAllRepoFiles(); }
+          catch (e) { GH.token = ''; msg.innerHTML = '<span class="gh-no">' + esc(e.message) + '</span>'; }
+        };
+        const cl = box.querySelector('#gh-clear');
+        if (cl) cl.onclick = () => { GH.token = ''; draw(); toast('연결을 해제했습니다'); };
+      };
+      draw();
+    }
+
+    // ---------- 저장소의 사진·음악 목록 ----------
+    let repoImages = [];
     async function loadRepoFiles(dir, dl, re) {
       try {
-        const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${dir}`);
-        if (!r.ok) return;
-        const files = (await r.json()).filter((f) => f.type === 'file' && re.test(f.name));
-        $(dl).innerHTML = files.map((f) => `<option value="${esc(dir + '/' + f.name)}">`).join('');
-      } catch {}
+        const r = await GH.api('/contents/' + dir + '?ref=main');
+        if (!r.ok) return [];
+        const files = (await r.json()).filter((f) => f.type === 'file' && re.test(f.name)).map((f) => dir + '/' + f.name);
+        $(dl).innerHTML = files.map((f) => `<option value="${esc(f)}">`).join('');
+        return files;
+      } catch { return []; }
+    }
+    async function loadAllRepoFiles() {
+      repoImages = await loadRepoFiles('images', 'dl-images', /\.(jpe?g|png|webp|gif)$/i);
+      loadRepoFiles('music', 'dl-music', /\.(mp3|m4a|aac|ogg|wav)$/i);
     }
 
     // ---------- Firebase (로그인·저장) ----------
@@ -480,7 +598,7 @@
         $('st-auth').textContent = isAdmin ? '관리자 · ' + u.email : '로그인 필요';
         $('st-auth').className = 'chip ' + (isAdmin ? 'ok' : '');
         $('btn-login').textContent = isAdmin ? '로그아웃' : '관리자 로그인';
-        $('btn-save').disabled = !isAdmin;
+        paintSave();
       });
     }
     $('btn-login').onclick = async () => {
@@ -495,11 +613,14 @@
       try {
         const json = JSON.stringify(cfg);
         await fb.fs.setDoc(fb.fs.doc(fb.db, 'site', 'config'), { json, updatedAt: fb.fs.serverTimestamp(), updatedBy: user.email });
+        // 실제 청첩장이 읽는 곳에서 다시 읽어 저장 확인
+        const check = await fetchSavedConfig().catch(() => null);
+        if (!check || JSON.stringify(merge(DEFAULT_CONFIG, check)) !== JSON.stringify(merge(DEFAULT_CONFIG, JSON.parse(json)))) throw new Error('저장 후 확인에서 내용이 다릅니다. 다시 저장해 주세요.');
         savedJSON = json; changed();
-        const missing = [cfg.hero.image, ...cfg.gallery.images, cfg.bgm.enabled ? cfg.bgm.src : ''].filter((p) => p && overrides[p]);
-        toast(missing.length ? '저장했습니다. 새 사진·음악 파일을 GitHub에 올려야 실제 청첩장에 보입니다.' : '저장했습니다. 청첩장에 바로 반영됩니다.');
+        const missing = [cfg.hero.image, ...cfg.gallery.images, cfg.bgm.enabled ? cfg.bgm.src : ''].filter((p) => p && overrides[p] && !uploaded.has(p));
+        toast(missing.length ? '저장했습니다. 새 사진·음악 파일을 GitHub에 올려야 실제 청첩장에 보입니다.' : (uploaded.size ? '저장했습니다. 새로 올린 사진·음악은 1~2분 뒤 청첩장에 보입니다.' : '저장했습니다. 청첩장에 바로 반영됩니다.'));
       } catch (e) { console.error(e); alert('저장하지 못했습니다: ' + (e.code || e.message)); }
-      finally { btn.disabled = !isAdmin; btn.textContent = '저장'; }
+      finally { paintSave(); }
     };
     addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); $('btn-save').click(); } });
     addEventListener('beforeunload', (e) => { if (!$('st-dirty').hidden) { e.preventDefault(); e.returnValue = ''; } });
@@ -515,8 +636,7 @@
       else localStorage.removeItem(DRAFT_KEY);
     } catch {}
     build(); changed();
-    loadRepoFiles('images', 'dl-images', /\.(jpe?g|png|webp|gif)$/i);
-    loadRepoFiles('music', 'dl-music', /\.(mp3|m4a|aac|ogg|wav)$/i);
+    loadAllRepoFiles();
     initFirebase().catch((e) => { console.error(e); $('st-auth').textContent = 'Firebase 연결 실패'; });
   </script>
 </body>
