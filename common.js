@@ -108,6 +108,8 @@ export const DEFAULT_CONFIG = {
   effects: { reveal: true, speed: "slow", particles: "petals", amount: "mid" },
   bgm: { enabled: false, src: "music/bgm.mp3", volume: 40 },
   sections: { summary: true, greeting: true, gallery: true, calendar: true, location: true, accounts: true, rsvp: true, snap: false, guestbook: true, share: true, closing: true },
+  // 테마별 전체 구성: 맨 앞 '목차', 맨 뒤 '뒷표지'. style auto = 메인 디자인에 맞춰 자동 (북커버→책, LP→LP바, 매거진·에디토리얼→매거진)
+  frame: { style: "auto", toc: true, back: true, series: "", no: "", title: "", sub: "", badge: "", tagline: "", blurb: "", quotes: "", price: "" },
   closing: { script: "Thank you", message: "저희의 시작을 함께해 주셔서 감사합니다." }
 };
 
@@ -155,6 +157,8 @@ export const PALETTES = {
   terracotta: { label: "테라코타", dark: false, bg: "#f7eee8", surface: "#fffaf6", text: "#4a3329", muted: "#9a7b6c", accent: "#c66f55", line: "#ecd8cb", page: "#d98d70", paper: "#f2d5c6" },
   mono: { label: "모노", dark: false, bg: "#ffffff", surface: "#f5f5f4", text: "#1d1d1d", muted: "#8a8a8a", accent: "#1d1d1d", line: "#e4e4e4", page: "#e9e9e9", paper: "#ededed" },
   book: { label: "북커버 그린", dark: false, bg: "#ffffff", surface: "#f7f5f0", text: "#1a1a1a", muted: "#777777", accent: "#1f6f57", line: "#e6e3dc", page: "#e8e6e1", paper: "#eeeae2" },
+  lpbar: { label: "LP 바 (앰버)", dark: true, bg: "#16110d", surface: "#211912", text: "#efe3d0", muted: "#a8957c", accent: "#d9a25b", line: "#3a2c20", page: "#0b0806", paper: "#2a1f16" },
+  magazine: { label: "매거진 레드", dark: false, bg: "#ffffff", surface: "#f4f2ef", text: "#111111", muted: "#7a7a7a", accent: "#c8102e", line: "#e2e2e2", page: "#e9e7e3", paper: "#f4f2ef" },
   midnight: { label: "미드나잇", dark: true, bg: "#121726", surface: "#1a2033", text: "#e9e6de", muted: "#9aa0b0", accent: "#c9a96b", line: "#2a3147", page: "#0a0d16" }
 };
 
@@ -185,19 +189,25 @@ export const DESIGN_OPTIONS = {
 export const THEMES = {
   classic: { label: "클래식", desc: "필기체 메인 · 아이보리",
     set: { "theme.palette": "ivory", "theme.scriptFont": "pinyon", "theme.displayFont": "cormorant", "theme.bodyFont": "gowun", "hero.preset": "script",
-      "design.intro": "none", "design.heading": "classic", "design.greeting": "center", "design.parents": "inline", "gallery.layout": "slider", "design.calendar": "month", "design.paper": false, "design.accounts": "accordion", "effects.particles": "petals" } },
+      "design.intro": "none", "design.heading": "classic", "design.greeting": "center", "design.parents": "inline", "gallery.layout": "slider", "design.calendar": "month", "design.paper": false, "design.accounts": "accordion", "effects.particles": "petals", "frame.style": "auto" } },
   letter: { label: "러브레터", desc: "봉투 인트로 · 줄 노트 · 하트 달력",
     set: { "theme.palette": "pinkpaper", "theme.scriptFont": "greatvibes", "theme.displayFont": "cormorant", "theme.bodyFont": "gowun", "theme.handFont": "gaegu", "hero.preset": "invite",
-      "design.intro": "envelope", "design.heading": "pill", "design.greeting": "letter", "design.parents": "columns", "gallery.layout": "featured", "design.calendar": "strip", "design.paper": true, "design.accounts": "accordion", "effects.particles": "snow" } },
+      "design.intro": "envelope", "design.heading": "pill", "design.greeting": "letter", "design.parents": "columns", "gallery.layout": "featured", "design.calendar": "strip", "design.paper": true, "design.accounts": "accordion", "effects.particles": "snow", "frame.style": "auto" } },
   playlist: { label: "플레이리스트", desc: "LP 인트로 · 리본 · 음악 플레이어",
     set: { "theme.palette": "terracotta", "theme.scriptFont": "alexbrush", "theme.displayFont": "playfair", "theme.bodyFont": "nanum", "theme.handFont": "nanumpen", "hero.preset": "record",
-      "design.intro": "record", "design.heading": "ribbon", "design.greeting": "track", "design.parents": "card", "gallery.layout": "player", "design.calendar": "month", "design.paper": false, "design.accounts": "open", "effects.particles": "none" } },
+      "design.intro": "record", "design.heading": "ribbon", "design.greeting": "track", "design.parents": "card", "gallery.layout": "player", "design.calendar": "month", "design.paper": false, "design.accounts": "open", "effects.particles": "none", "frame.style": "auto" } },
   book: { label: "고전 문학 전집", desc: "흰 표지 · 색 띠 · 굵은 제목",
     set: { "theme.palette": "book", "theme.scriptFont": "pinyon", "theme.displayFont": "cormorant", "theme.bodyFont": "notoserif", "hero.preset": "bookcover",
-      "design.intro": "none", "design.heading": "bar", "design.greeting": "center", "design.parents": "columns", "gallery.layout": "covers", "design.calendar": "month", "design.paper": false, "design.accounts": "accordion", "effects.particles": "none" } },
+      "design.intro": "none", "design.heading": "bar", "design.greeting": "center", "design.parents": "columns", "gallery.layout": "covers", "design.calendar": "month", "design.paper": false, "design.accounts": "accordion", "effects.particles": "none", "frame.style": "book" } },
+  lpbar: { label: "LP 바", desc: "어두운 앰버 조명 · 트랙리스트 · 뒷면 크레딧",
+    set: { "theme.palette": "lpbar", "theme.scriptFont": "alexbrush", "theme.displayFont": "playfair", "theme.bodyFont": "nanum", "theme.handFont": "typewriter", "hero.preset": "record",
+      "design.intro": "record", "design.heading": "classic", "design.greeting": "track", "design.parents": "card", "gallery.layout": "film", "design.calendar": "month", "design.paper": false, "design.accounts": "open", "effects.particles": "none", "frame.style": "record" } },
+  magazine: { label: "웨딩 매거진", desc: "표지 · 차례 · 페이지 번호 · 편집자 편지",
+    set: { "theme.palette": "magazine", "theme.scriptFont": "mrssaint", "theme.displayFont": "bodoni", "theme.bodyFont": "notoserif", "hero.preset": "magazine",
+      "design.intro": "none", "design.heading": "classic", "design.greeting": "center", "design.parents": "columns", "gallery.layout": "mosaic", "design.calendar": "month", "design.paper": false, "design.accounts": "open", "effects.particles": "none", "frame.style": "magazine" } },
   mono: { label: "모노 에디토리얼", desc: "흑백 · 큰 영문 타이포",
     set: { "theme.palette": "mono", "theme.scriptFont": "mrssaint", "theme.displayFont": "bodoni", "theme.bodyFont": "notoserif", "hero.preset": "editorial",
-      "design.intro": "none", "design.heading": "classic", "design.greeting": "center", "design.parents": "columns", "gallery.layout": "grid", "design.calendar": "month", "design.paper": false, "design.accounts": "open", "effects.particles": "none" } }
+      "design.intro": "none", "design.heading": "classic", "design.greeting": "center", "design.parents": "columns", "gallery.layout": "grid", "design.calendar": "month", "design.paper": false, "design.accounts": "open", "effects.particles": "none", "frame.style": "auto" } }
 };
 
 // ---------- 유틸 ----------
@@ -276,6 +286,14 @@ export async function fetchSavedConfig() {
 }
 
 // 선택한 글꼴만 불러오기
+// ---------- 테마별 전체 구성 ----------
+export const FRAME_STYLES = [["auto", "자동 (메인 디자인에 맞춤)"], ["none", "없음"], ["book", "책 (차례 · 장 번호 · 뒷표지)"], ["record", "LP 바 (트랙리스트 · 트랙 번호 · 뒷면 크레딧)"], ["magazine", "매거진 (차례 · 페이지 번호 · 편집자 편지)"]];
+export function frameOf(c) {
+  const s = (c.frame && c.frame.style) || "auto";
+  if (s !== "auto") return s === "none" ? "" : s;
+  return ({ bookcover: "book", record: "record", magazine: "magazine", editorial: "magazine" })[c.hero && c.hero.preset] || "";
+}
+
 // ---------- 글자별 글꼴·크기 ----------
 export const TEXT_ROLES = [
   ["heroTitle", "메인 화면 · 큰 제목", "hero"], ["heroNames", "메인 화면 · 이름·장식 글자", "hero"], ["heroSub", "메인 화면 · 작은 문구", "hero"], ["heroDate", "메인 화면 · 날짜·장소", "hero"],

@@ -199,7 +199,7 @@
   <div class="toast" id="toast"></div>
 
   <script type="module">
-    import { FIREBASE_CONFIG, ADMIN_EMAILS, SDK, DEFAULT_CONFIG, FONTS, PALETTES, PRESETS, DESIGN_OPTIONS, THEMES, merge, getPath, setPath, fetchSavedConfig, resolvePalette, deriveColors, fullOrder, SECTION_LABELS, TEXT_ROLES, HERO_TEXT, FONT_CHOICES } from './common.js?v=5';
+    import { FIREBASE_CONFIG, ADMIN_EMAILS, SDK, DEFAULT_CONFIG, FONTS, PALETTES, PRESETS, DESIGN_OPTIONS, THEMES, merge, getPath, setPath, fetchSavedConfig, resolvePalette, deriveColors, fullOrder, SECTION_LABELS, TEXT_ROLES, HERO_TEXT, FONT_CHOICES, FRAME_STYLES, frameOf } from './common.js?v=6';
 
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -322,6 +322,7 @@
         ROW(S('gallery.layout', '갤러리', DESIGN_OPTIONS.gallery), S('design.calendar', '달력', DESIGN_OPTIONS.calendar)),
         ROW(S('design.accounts', '계좌', DESIGN_OPTIONS.accounts), C('design.paper', '달력 배경을 찢어진 종이로')),
         X((box) => { box.innerHTML = '<p class="hint">메인 화면 모양은 <b>메인 화면</b> 메뉴, 색과 글꼴은 <b>색상·글꼴</b> 메뉴에서 바꿉니다. 테마를 누르면 이 값들이 한 번에 바뀌고, 그 뒤 하나씩 다시 바꿀 수 있습니다.</p>'; })] },
+      { id: 'frame', title: '전체 구성 (목차·뒷표지)', sub: '책 · LP 바 · 매거진', go: 'sec-toc', fields: [X(frameEditor)] },
       { id: 'order', title: '섹션 순서·추가', sub: '끌어서 이동 · 새 섹션 만들기', fields: [X(sectionManager)] },
       { id: 'theme', title: '색상·글꼴', sub: '분위기', go: 'top', fields: [
         X(palettePicker),
@@ -818,6 +819,39 @@
       };
       box.querySelector('#bk-revert').onclick = () => { if (!confirm('저장하지 않은 수정 내용을 버릴까요?')) return; cfg = merge(DEFAULT_CONFIG, JSON.parse(savedJSON || '{}')); build(); changed(); };
       box.querySelector('#bk-reset').onclick = () => { if (!confirm('모든 내용을 기본값으로 바꿀까요?')) return; cfg = structuredClone(DEFAULT_CONFIG); build(); changed(); };
+    }
+
+    // ---------- 테마별 전체 구성 ----------
+    const FRAME_FIELDS = {
+      book: [['series', '시리즈 이름', '고전 문학 전집'], ['no', '권 번호', '예식 날짜 (522)'], ['title', '책 제목', '메인 표지 제목'], ['sub', '부제 (영문)', '영문 이름'],
+        ['badge', '추천 문구 (굵은 한 줄)', '양가 부모님 선정 평생 필독서 | …'], ['tagline', '포인트 색 소개 문구', '두 줄 소개', 1], ['blurb', '줄거리 (책 소개)', '두 사람 이야기 + 날짜·장소', 1],
+        ['quotes', '추천사 (한 줄에 하나: 문구 | 이름)', '읽고 나니 나도 결혼하고 싶어졌다. | 신랑의 오랜 친구', 1], ['price', '가격', '축하의 마음']],
+      record: [['series', '레이블 이름', 'MKEC RECORDS'], ['no', '음반 번호', 'MKEC-0522'], ['title', '앨범 제목', '메인 영문 타이틀'], ['sub', '아티스트', '영문 이름'],
+        ['badge', '음반 정보 띠', '33⅓ RPM · STEREO · LIMITED EDITION'], ['tagline', '신청곡 메모지 문구', '우리 결혼식', 1], ['blurb', '라이너 노트 (앨범 소개)', '두 사람 이야기 + 날짜·장소', 1],
+        ['quotes', '크레딧 (한 줄에 하나: 항목 | 내용)', 'Produced by | 신랑 & 신부', 1], ['price', '맨 아래 저작권 문구', '℗ 2027 · All rights reserved by love']],
+      magazine: [['series', '잡지 이름', '메인 표지 제목 또는 THE WEDDING'], ['no', '호수', 'ISSUE 05'], ['title', '커버 스토리', '영문 이름'], ['sub', '발행월', 'MAY 2027'],
+        ['tagline', '편지 제목', "Editor's Letter"], ['blurb', '편집장의 편지', '두 사람 인사 + 날짜·장소', 1], ['badge', '다음 호 예고', '우리의 신혼 이야기 / Coming soon', 1], ['price', '가격', '₩ 축하의 마음']]
+    };
+    function frameEditor(box) {
+      const draw = () => {
+        box.innerHTML = `<div class="hint">테마에 맞춰 청첩장 <b>맨 앞에 목차</b>, <b>맨 뒤에 뒷표지</b>가 붙고, 각 섹션 제목에 <b>장·트랙·페이지 번호</b>가 자동으로 붙습니다. 목차는 섹션 순서를 바꾸면 자동으로 따라갑니다.<br>
+          · 책: 차례 → 제1장… → 책 뒷표지(줄거리·추천사·바코드)<br>· LP 바: 트랙리스트(SIDE A/B) → A1, A2… → 뒷면(라이너 노트·크레딧·신청곡 메모)<br>· 매거진: Contents → P.07… → 편집장의 편지·다음 호 예고</div>`;
+        if (!cfg.frame) cfg.frame = {};
+        const sel = fieldEl(S('frame.style', '구성 방식', FRAME_STYLES));
+        sel.querySelector('select').addEventListener('change', () => setTimeout(draw, 0));
+        box.appendChild(sel);
+        const kind = frameOf(cfg);
+        if (!kind) { const p = document.createElement('p'); p.className = 'hint'; p.textContent = '지금 메인 디자인에는 자동으로 붙는 구성이 없습니다. 위에서 책·LP 바·매거진 중 하나를 직접 고를 수 있습니다.'; box.appendChild(p); return; }
+        box.appendChild(fieldEl(ROW(C('frame.toc', '맨 앞 목차 보이기'), C('frame.back', '맨 뒤 뒷표지 보이기'))));
+        const t = document.createElement('p'); t.className = 'lbl'; t.style.marginTop = '8px'; t.textContent = '문구 (비우면 기본 문구가 자동으로 들어갑니다)'; box.appendChild(t);
+        FRAME_FIELDS[kind].forEach(([k, label, hint, multi]) => box.appendChild(fieldEl((multi ? TA : T)('frame.' + k, label, { hint: '기본: ' + hint }))));
+        const go = document.createElement('div'); go.style.cssText = 'display:flex;gap:6px;margin-top:8px';
+        go.innerHTML = '<button type="button" class="b sm" data-g="sec-toc">목차 보기</button><button type="button" class="b sm" data-g="sec-back">뒷표지 보기</button>';
+        go.onclick = (e) => { const g = e.target.dataset.g; if (g) scrollPreview(g); };
+        box.appendChild(go);
+      };
+      draw();
+      document.addEventListener('preset-changed', () => { if (box.isConnected) draw(); });
     }
 
     // ---------- 섹션 순서·추가 ----------
