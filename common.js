@@ -110,7 +110,7 @@ export const DEFAULT_CONFIG = {
   bgm: { enabled: false, src: "music/bgm.mp3", volume: 40 },
   sections: { summary: true, greeting: true, gallery: true, calendar: true, location: true, accounts: true, rsvp: true, snap: false, toon: false, guestbook: true, share: true, closing: true },
   // 테마별 전체 구성: 맨 앞 '목차', 맨 뒤 '뒷표지'. style auto = 메인 디자인에 맞춰 자동 (북커버→책, LP→LP바, 매거진·에디토리얼→매거진)
-  frame: { style: "auto", toc: true, back: true, story: true, chapters: "", nums: true, nos: {}, recFrom: "guestbook", recTitle: "", recNext: true, recNextText: "", series: "", no: "", title: "", sub: "", badge: "", tagline: "", blurb: "", quotes: "", price: "" },
+  frame: { style: "auto", toc: true, back: true, story: true, chapters: "", nums: true, nos: {}, recFrom: "guestbook", recTitle: "", recNext: true, recNextText: "", series: "", no: "", title: "", sub: "", badge: "", tagline: "", blurb: "", quotes: "", price: "", tags: "" },
   closing: { script: "Thank you", message: "저희의 시작을 함께해 주셔서 감사합니다." }
 };
 
@@ -210,7 +210,7 @@ export const THEMES = {
       "design.intro": "none", "design.heading": "classic", "design.greeting": "center", "design.parents": "columns", "gallery.layout": "mosaic", "design.calendar": "month", "design.paper": false, "design.accounts": "open", "effects.particles": "none", "frame.style": "magazine" } },
   toon: { label: "색종이 비행기 동화", desc: "스톱모션 만화 컷 · 색종이 비행기 → 숲속 결혼식",
     set: { "theme.palette": "toon", "theme.scriptFont": "pinyon", "theme.displayFont": "playfair", "theme.bodyFont": "nanum", "theme.handFont": "gaegu", "hero.preset": "paperplane",
-      "design.intro": "none", "design.heading": "classic", "design.greeting": "center", "design.parents": "card", "gallery.layout": "grid", "design.calendar": "month", "design.paper": false, "design.accounts": "open", "effects.particles": "none", "frame.style": "none", "sections.toon": true,
+      "design.intro": "none", "design.heading": "classic", "design.greeting": "center", "design.parents": "card", "gallery.layout": "grid", "design.calendar": "month", "design.paper": false, "design.accounts": "open", "effects.particles": "none", "frame.style": "toon", "sections.toon": true, "titles.greeting": { en: "Once upon a time", ko: "옛날 옛적에" }, "titles.gallery": { en: "Forest album", ko: "숲속 사진첩" }, "titles.calendar": { en: "The big day", ko: "약속의 날" }, "titles.location": { en: "Follow the map", ko: "숲으로 가는 길" }, "titles.accounts": { en: "Gift boxes", ko: "마음을 담은 선물상자" }, "titles.rsvp": { en: "Boarding request", ko: "탑승 신청" }, "titles.snap": { en: "Snapshots", ko: "숲속 스냅" }, "titles.share": { en: "Send it by wind", ko: "바람에 실어 보내기" }, 
       "order": ["summary", "greeting", "toon", "gallery", "calendar", "location", "accounts", "rsvp", "snap", "guestbook", "share"] } },
   mono: { label: "모노 에디토리얼", desc: "흑백 · 큰 영문 타이포",
     set: { "theme.palette": "mono", "theme.scriptFont": "mrssaint", "theme.displayFont": "bodoni", "theme.bodyFont": "notoserif", "hero.preset": "editorial",
@@ -294,11 +294,11 @@ export async function fetchSavedConfig() {
 
 // 선택한 글꼴만 불러오기
 // ---------- 테마별 전체 구성 ----------
-export const FRAME_STYLES = [["auto", "자동 (메인 디자인에 맞춤)"], ["none", "없음"], ["book", "책 (차례 · 장 번호 · 뒷표지)"], ["record", "LP 바 (트랙리스트 · 트랙 번호 · 뒷면 크레딧)"], ["magazine", "매거진 (차례 · 페이지 번호 · 편집자 편지)"]];
+export const FRAME_STYLES = [["auto", "자동 (메인 디자인에 맞춤)"], ["none", "없음"], ["book", "책 (차례 · 장 번호 · 뒷표지)"], ["record", "LP 바 (트랙리스트 · 트랙 번호 · 뒷면 크레딧)"], ["magazine", "매거진 (차례 · 페이지 번호 · 편집자 편지)"], ["toon", "동화 만화책 (프롤로그 · 제N화 · 말풍선 · 끝)"]];
 export function frameOf(c) {
   const s = (c.frame && c.frame.style) || "auto";
   if (s !== "auto") return s === "none" ? "" : s;
-  return ({ bookcover: "book", record: "record", magazine: "magazine", editorial: "magazine" })[c.hero && c.hero.preset] || "";
+  return ({ bookcover: "book", record: "record", magazine: "magazine", editorial: "magazine", paperplane: "toon" })[c.hero && c.hero.preset] || "";
 }
 
 // ---------- 글자별 글꼴·크기 ----------

@@ -199,7 +199,7 @@
   <div class="toast" id="toast"></div>
 
   <script type="module">
-    import { FIREBASE_CONFIG, ADMIN_EMAILS, SDK, DEFAULT_CONFIG, FONTS, PALETTES, PRESETS, DESIGN_OPTIONS, THEMES, merge, getPath, setPath, fetchSavedConfig, resolvePalette, deriveColors, fullOrder, SECTION_LABELS, TEXT_ROLES, HERO_TEXT, FONT_CHOICES, FRAME_STYLES, frameOf } from './common.js?v=7';
+    import { FIREBASE_CONFIG, ADMIN_EMAILS, SDK, DEFAULT_CONFIG, FONTS, PALETTES, PRESETS, DESIGN_OPTIONS, THEMES, merge, getPath, setPath, fetchSavedConfig, resolvePalette, deriveColors, fullOrder, SECTION_LABELS, TEXT_ROLES, HERO_TEXT, FONT_CHOICES, FRAME_STYLES, frameOf } from './common.js?v=8';
 
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -840,6 +840,9 @@
       record: [['series', '레이블 이름', 'MKEC RECORDS'], ['no', '음반 번호', 'MKEC-0522'], ['title', '앨범 제목', '메인 영문 타이틀'], ['sub', '아티스트', '영문 이름'],
         ['badge', '음반 정보 띠', '33⅓ RPM · STEREO · LIMITED EDITION'], ['tagline', '신청곡 메모지 문구', '우리 결혼식', 1], ['blurb', '라이너 노트 (앨범 소개)', '두 사람 이야기 + 날짜·장소', 1],
         ['quotes', '크레딧 (한 줄에 하나: 항목 | 내용)', 'Produced by | 신랑 & 신부', 1], ['price', '맨 아래 저작권 문구', '℗ 2027 · All rights reserved by love']],
+      toon: [['series', '동화책 이름', '두 사람의 종이비행기 동화'], ['no', '권 번호', 'No.0522'], ['title', '표지 제목', '신랑 & 신부의 종이비행기 동화', 1], ['sub', '표지 작은 글씨', '영문 이름 · 날짜'],
+        ['tagline', '프롤로그 (옛날 옛적에…)', '옛날 옛적, 하늘 높은 곳에서…', 1], ['tags', '말풍선 문구 (한 줄에 하나: 섹션|문구)', 'greeting|옛날 옛적에… / 섹션: summary greeting toon gallery calendar location accounts rsvp snap guestbook share', 1],
+        ['blurb', '마지막 컷 (끝) 글', '오래오래 행복하게 살았답니다', 1], ['quotes', '추천사 (한 줄에 하나: 문구 | 이름)', '읽고 나니 괜히 웃음이 났어요. | 숲속 토끼', 1], ['badge', '다음 이야기 예고', '두 사람의 신혼 일기 (연재 예정)'], ['price', '맨 아래 문구', '© 2027 신랑 & 신부']],
       magazine: [['series', '잡지 이름', '메인 표지 제목 또는 THE WEDDING'], ['no', '호수', 'ISSUE 05'], ['title', '커버 스토리', '영문 이름'], ['sub', '발행월', 'MAY 2027'],
         ['tagline', '편지 제목', "Editor's Letter"], ['blurb', '편집장의 편지', '두 사람 인사 + 날짜·장소', 1], ['badge', '다음 호 예고', '우리의 신혼 이야기 / Coming soon', 1], ['price', '가격', '₩ 축하의 마음']]
     };
@@ -854,6 +857,12 @@
         const kind = frameOf(cfg);
         if (!kind) { const p = document.createElement('p'); p.className = 'hint'; p.textContent = '지금 메인 디자인에는 자동으로 붙는 구성이 없습니다. 위에서 책·LP 바·매거진 중 하나를 직접 고를 수 있습니다.'; box.appendChild(p); return; }
         box.appendChild(fieldEl(ROW(C('frame.toc', '맨 앞 목차 보이기'), C('frame.back', '맨 뒤 뒷표지 보이기'))));
+        if (kind === 'toon') {
+          const rh = document.createElement('p'); rh.className = 'lbl'; rh.style.marginTop = '8px'; rh.textContent = '마지막 컷 추천사'; box.appendChild(rh);
+          box.appendChild(fieldEl(S('frame.recFrom', '추천사 내용', [['guestbook', '실제 방명록 최신 글 (3개씩 자동으로 넘어감)'], ['static', '아래 "추천사" 칸에 직접 쓴 문구']])));
+          box.appendChild(fieldEl(ROW(T('frame.recTitle', '추천사 제목', { hint: '기본: 추천사' }), T('frame.recNextText', '넘기기 버튼 글자', { hint: '기본: 다음 ›' }))));
+          box.appendChild(fieldEl(C('frame.recNext', '넘기기 버튼 보이기 (끄면 자동으로만 넘어감)')));
+        }
         if (kind === 'book') {
           const rh = document.createElement('p'); rh.className = 'lbl'; rh.style.marginTop = '8px'; rh.textContent = '뒷표지 추천사'; box.appendChild(rh);
           box.appendChild(fieldEl(S('frame.recFrom', '추천사 내용', [['guestbook', '실제 방명록 최신 글 (3개씩 자동으로 넘어감)'], ['static', '아래 "추천사" 칸에 직접 쓴 문구']])));
@@ -875,7 +884,7 @@
           const doc = (() => { try { return $('pv-frame').contentDocument; } catch { return null; } })();
           const customs = {}; (cfg.custom || []).forEach((s) => { if (s && s.id) customs[s.id] = s; });
           const ids = fullOrder(cfg).filter((id) => customs[id] ? customs[id].show !== false : cfg.sections[id]).filter((id) => id !== 'summary');
-          const ex = kind === 'book' ? '제1장, 첫 번째 이야기, Chapter 1' : kind === 'record' ? 'A1, Intro, Bonus' : 'P.07, 12';
+          const ex = kind === 'toon' ? '제1화, 첫 번째 컷, Cut 1' : kind === 'book' ? '제1장, 첫 번째 이야기, Chapter 1' : kind === 'record' ? 'A1, Intro, Bonus' : 'P.07, 12';
           nb.innerHTML = `<p class="lbl" style="margin-top:10px">번호 직접 바꾸기</p><p class="hint">비워 두면 순서대로 자동 번호가 붙습니다 (회색 글씨). 여기 적은 번호는 순서를 바꿔도 그 섹션에 그대로 붙어 있습니다. 예: ${ex}</p>`;
           ids.forEach((id) => {
             const auto = doc && doc.getElementById('sec-' + id) ? doc.getElementById('sec-' + id).dataset.frAuto || '' : '';
