@@ -750,7 +750,7 @@
   </script>
 
   <script type="module">
-    import { FIREBASE_CONFIG, SDK, KAKAO_JS_KEY, DEFAULT_CONFIG, FONTS, merge, fetchSavedConfig, fontHrefs, resolvePalette, fullOrder, textStyleCss, frameOf } from './common.js?v=6';
+    import { FIREBASE_CONFIG, SDK, KAKAO_JS_KEY, DEFAULT_CONFIG, FONTS, merge, fetchSavedConfig, fontHrefs, resolvePalette, fullOrder, textStyleCss, frameOf } from './common.js?v=7';
 
     const $ = (id) => document.getElementById(id);
     const PREVIEW = new URLSearchParams(location.search).has('preview');
@@ -1251,13 +1251,27 @@
       <path d="M-13 -82Q-17 -60 -11 -56L11 -56Q17 -60 13 -82Z" fill="#7a4a3a" class="ink" style="stroke-width:1.8"/>
       <g>${tnFace(-80, 12)}<path d="M-12 -82Q-10 -98 2 -96Q13 -94 12 -80Q4 -90 -4 -86Q-9 -84 -12 -82Z" fill="#7a4a3a" class="ink" style="stroke-width:1.8"/><circle cx="9" cy="-92" r="3.4" fill="#ff8fa3" class="ink" style="stroke-width:1.4"/></g>
       <g transform="translate(-21 -41)"><circle r="4.5" fill="#ff8fa3" class="ink" style="stroke-width:1.4"/><circle cx="-4" cy="3" r="3.4" fill="#ffd0d8" class="ink" style="stroke-width:1.2"/><circle cx="4" cy="3" r="3.4" fill="#ff8fa3" class="ink" style="stroke-width:1.2"/></g></g></g></g>`;
-    // 종이비행기 (옆모습). people=true면 두 사람이 삐져나와 손을 흔듦
-    const tnPlane = (people) => `<g class="bl">
-      <path d="M44 78L306 121L118 100Z" fill="#c4dcf0" class="ink"/>
+    // (예전 종이비행기 주석)
+    // 색종이로 오려 만든 프로펠러 비행기 (옆모습, 오른쪽으로 비행). 조각마다 종이 결·그림자
+    const PP = 'filter:url(#tn-paper)';
+    const tnPlane = (people) => `<g>
+      <g style="${PP}"><path d="M74 112L50 62Q49 56 56 56L82 58Q88 59 90 64L110 108Z" fill="#f6c445"/><path d="M58 64L82 64" stroke="#fff" stroke-width="1.6" stroke-dasharray="4 3" opacity=".7"/></g>
       ${people ? `<g class="tn-wave an" style="transform-origin:150px 100px"><g class="tn-hop an">
         <g transform="translate(152 126) scale(1.18)"><path d="M-14 -22Q-15 -38 0 -40Q15 -38 14 -22Z" fill="#3a3d52" class="ink"/><path d="M-12 -34L-24 -58" class="ink" fill="none" stroke-width="5.4" stroke="#3a3d52"/><circle cx="-24" cy="-60" r="4.2" fill="${TN_SKIN}" class="ink" style="stroke-width:1.6"/><path d="M12 -34L20 -50" class="ink" fill="none" stroke-width="5.4" stroke="#3a3d52"/>${tnFace(-56, 13, 'o')}<g class="tn-fl1 an"><path d="M-13 -58Q-14 -76 2 -73Q14 -72 13 -58Q8 -68 -2 -64Q-9 -62 -13 -58Z" fill="#3b2f3f" class="ink" style="stroke-width:1.8"/><path d="M-5 -72L-10 -84L2 -75Z" fill="#3b2f3f" class="ink" style="stroke-width:1.6"/></g><g class="tn-fl2 an"><path d="M-13 -58Q-14 -76 2 -73Q14 -72 13 -58Q8 -68 -2 -64Q-9 -62 -13 -58Z" fill="#3b2f3f" class="ink" style="stroke-width:1.8"/><path d="M2 -72L6 -86L10 -72Z" fill="#3b2f3f" class="ink" style="stroke-width:1.6"/></g></g></g></g>
         <g class="tn-hop an" style="animation-delay:calc(var(--tn-f) * -1)"><g transform="translate(208 130) scale(1.18)"><path d="M-14 -22Q-14 -38 0 -40Q14 -38 14 -22Z" fill="#fff" class="ink"/><path d="M12 -34L26 -52" class="ink" fill="none" stroke-width="5" stroke="#fff"/><g class="tn-fl1 an"><path d="M-8 -66Q-52 -58 -64 -30Q-30 -44 -10 -52Z" fill="#cdebf5" class="ink" style="stroke-width:1.6" opacity=".95"/></g><g class="tn-fl2 an"><path d="M-8 -66Q-54 -74 -70 -50Q-32 -52 -10 -52Z" fill="#cdebf5" class="ink" style="stroke-width:1.6" opacity=".95"/></g><path d="M-13 -58Q-17 -38 -11 -34L11 -34Q17 -38 13 -58Z" fill="#7a4a3a" class="ink" style="stroke-width:1.8"/>${tnFace(-56, 13, 'o')}<path d="M-13 -58Q-12 -74 1 -72Q14 -70 13 -56Q5 -66 -3 -63Q-9 -61 -13 -58Z" fill="#7a4a3a" class="ink" style="stroke-width:1.8"/><circle cx="9" cy="-68" r="3.6" fill="#ff8fa3" class="ink" style="stroke-width:1.4"/></g></g>` : ''}
-      <path d="M44 78L306 121L130 162Z" fill="#fff" class="ink"/><path d="M44 78L306 121L190 126Z" fill="#e4eef8" class="ink" style="stroke-width:1.6"/><path d="M44 78L36 52L96 88Z" fill="#fff" class="ink"/><path d="M306 121L100 114M130 162L190 126" fill="none" class="ink" style="stroke-width:1.4" opacity=".45"/></g>`;
+      <g style="${PP}"><path d="M68 112C118 98 228 96 276 106Q302 112 300 122Q298 134 276 138C228 150 120 150 68 130Q58 121 68 112Z" fill="#ec5b4f"/></g>
+      <g style="${PP}"><path d="M70 113C120 100 226 98 274 107Q292 111 296 118L72 121Z" fill="#f48a7e"/></g>
+      <path d="M80 126C140 132 220 132 288 124" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="5 4" opacity=".75"/>
+      <g style="${PP}"><path d="M236 106L248 82Q252 78 256 82L262 104Z" fill="#bfe6f5" opacity=".92"/></g>
+      <g style="${PP}"><path d="M110 128C104 120 112 114 118 120C124 114 132 120 126 128L118 136Z" fill="#fff"/></g>
+      <g style="${PP}"><path d="M54 122L112 119L110 130L50 132Q44 127 54 122Z" fill="#e0a92e"/></g>
+      <g style="${PP}"><path d="M150 128L238 126Q248 127 242 134L206 166Q200 171 192 170L126 168Q116 167 122 160Z" fill="#f6c445"/><path d="M142 150L226 140" stroke="#fff" stroke-width="1.6" stroke-dasharray="5 4" opacity=".75"/></g>
+      <path d="M172 146L166 160M220 144L224 160" stroke="#8a5a3c" stroke-width="3.4" stroke-linecap="round"/>
+      <g style="${PP}"><circle cx="166" cy="163" r="8" fill="#3a3d52"/><circle cx="224" cy="163" r="8" fill="#3a3d52"/></g><circle cx="166" cy="163" r="3" fill="#e8e3d6"/><circle cx="224" cy="163" r="3" fill="#e8e3d6"/>
+      <g style="${PP}"><circle cx="300" cy="122" r="7" fill="#3a3d52"/></g>
+      <g class="tn-w1 an"><g style="${PP}"><path d="M300 122Q296 104 300 92Q305 104 300 122Q296 140 300 152Q305 140 300 122Z" fill="#8a5a3c"/></g></g>
+      <g class="tn-w2 an"><g style="${PP}"><ellipse cx="303" cy="122" rx="3.4" ry="30" fill="#8a5a3c" opacity=".35"/><path d="M300 122L288 98L296 100ZM300 122L312 146L304 144Z" fill="#8a5a3c"/></g></g>
+      <circle cx="300" cy="122" r="2.6" fill="#f6c445"/></g>`;
     const tnCloud = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><g class="tn-drift an"><path d="M0 22Q-6 8 8 8Q10 -8 26 -2Q36 -14 50 -2Q66 -4 64 12Q76 14 70 24Z" fill="#fff" class="ink" style="stroke-width:2"/></g></g>`;
     const tnTree = (x, y, s, kind, d) => `<g transform="translate(${x} ${y}) scale(${s})"><g class="tn-sway an" style="animation-delay:calc(var(--tn-f) * ${-(d || 0)})"><g class="bl"><rect x="-4" y="-22" width="8" height="24" fill="#8a5a3c" class="ink" style="stroke-width:2"/>${kind === 'r' ? `<circle cy="-52" r="28" fill="#4f9d5e" class="ink"/><circle cx="-9" cy="-60" r="5" fill="#6fbd7c" opacity=".7"/>` : `<path d="M0 -92L-26 -44H26Z" fill="#3f8b57" class="ink"/><path d="M0 -70L-32 -20H32Z" fill="#4a9a62" class="ink"/>`}</g></g></g>`;
     const tnFlowers = (list) => list.map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="4.6" fill="${c}" class="ink" style="stroke-width:1.5"/>`).join('');
@@ -1272,12 +1286,12 @@
       return `<g transform="translate(${x} ${y}) scale(${flip ? -1 : 1} 1)"><g class="tn-jump an" style="animation-delay:calc(var(--tn-f) * ${-d})"><g class="bl">${body}</g></g></g>`;
     };
     const tnGuest = (x, y, shirt, hair, d, hat) => `<g transform="translate(${x} ${y}) scale(.62)"><g class="tn-hop an" style="animation-delay:calc(var(--tn-f) * ${-d})"><g class="bl"><path d="M-14 0L-14 -34Q0 -42 14 -34L14 0Z" fill="${shirt}" class="ink"/><path d="M-14 -34L-20 -14M14 -34L20 -14" class="ink" fill="none" stroke-width="5" stroke="${shirt}"/>${tnFace(-52, 12)}<path d="M-12 -54Q-12 -70 1 -68Q13 -66 12 -54Q4 -62 -2 -59Q-8 -57 -12 -54Z" fill="${hair}" class="ink" style="stroke-width:1.8"/>${hat ? `<path d="M-18 -64H18" class="ink" stroke-width="3"/><path d="M-10 -64Q-10 -80 0 -80Q10 -80 10 -64Z" fill="${hat}" class="ink" style="stroke-width:1.8"/>` : ''}</g></g></g>`;
-    const tnDefs = (c) => `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tn-boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="2" result="n"><animate attributeName="seed" values="2;5;9;14" dur="${((1 / tnFps(c)) * 4).toFixed(2)}s" calcMode="discrete" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>`;
+    const tnDefs = (c) => `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tn-boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="2" result="n"><animate attributeName="seed" values="2;5;9;14" dur="${((1 / tnFps(c)) * 4).toFixed(2)}s" calcMode="discrete" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="tn-paper" x="-15%" y="-15%" width="135%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7" result="g"/><feColorMatrix in="g" type="saturate" values="0" result="gg"/><feComponentTransfer in="gg" result="gl"><feFuncR type="linear" slope=".38" intercept=".74"/><feFuncG type="linear" slope=".38" intercept=".74"/><feFuncB type="linear" slope=".38" intercept=".74"/></feComponentTransfer><feBlend in="SourceGraphic" in2="gl" mode="multiply" result="tx"/><feComposite in="tx" in2="SourceAlpha" operator="in" result="tx2"/><feOffset in="SourceAlpha" dx="2" dy="2.6" result="of"/><feFlood flood-color="#2b2a33" flood-opacity=".28"/><feComposite in2="of" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="tx2"/></feMerge></filter></svg>`;
     const tnFps = (c) => Math.min(12, Math.max(2, Number((c.toon || {}).fps) || 4));
     const tnRoot = (c) => `tn${(c.toon || {}).boil === false ? '' : ' boil'}`;
     const tnVars = (c) => `--tn-f:${(1 / tnFps(c)).toFixed(3)}s`;
-    // 컷 1: 종이비행기에 탄 두 사람 (메인 화면 / 본문 컷)
-    const tnScene1 = () => `<svg viewBox="20 24 310 180" role="img" aria-label="종이비행기를 탄 두 사람"><g class="tn-sun an"><circle cx="318" cy="38" r="17" fill="#ffd95e" class="ink"/></g>
+    // 컷 1: 색종이 비행기에 탄 두 사람 (메인 화면 / 본문 컷)
+    const tnScene1 = () => `<svg viewBox="20 24 310 180" role="img" aria-label="색종이 비행기를 탄 두 사람"><g class="tn-sun an"><circle cx="318" cy="38" r="17" fill="#ffd95e" class="ink"/></g>
       ${tnCloud(14, 28, .9)}${tnCloud(250, 150, .75)}${tnCloud(70, 186, .6)}
       <g class="tn-fl1 an"><path d="M20 110H70M4 128H50M24 146H64" class="ink" fill="none" style="stroke-width:2.4" opacity=".55"/></g><g class="tn-fl2 an"><path d="M10 104H54M26 122H76M6 142H44" class="ink" fill="none" style="stroke-width:2.4" opacity=".55"/></g>
       <g transform="translate(10 6)"><g class="tn-bob an">${tnPlane(true)}</g></g></svg>`;

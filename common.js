@@ -85,7 +85,7 @@ export const DEFAULT_CONFIG = {
     images: ["images/gallery1.jpg", "images/gallery2.jpg", "images/gallery3.jpg"]
   },
   calendar: { countdown: true },
-  toon: { title: "우리의 이야기", fps: 4, boil: true, cut1: false, caps: ["하늘을 날던 두 사람은\n종이비행기를 타고 이곳에 내려앉았어요.", "손을 꼭 잡고\n숲으로 걸어 들어갑니다.", "숲속 친구들이 모두 모여\n두 사람의 약속을 지켜봅니다."] },
+  toon: { title: "우리의 이야기", fps: 4, boil: true, cut1: false, caps: ["하늘을 날던 두 사람은\n작은 비행기를 타고 이곳에 내려앉았어요.", "손을 꼭 잡고\n숲으로 걸어 들어갑니다.", "숲속 친구들이 모두 모여\n두 사람의 약속을 지켜봅니다."] },
   snap: { images: [], ratio: "3/4", title: "우리의 스냅", message: "예식 당일, 여러분의 시선으로 담은\n저희의 행복한 순간을 공유해 주세요.", url: "" },
   location: {
     mapQuery: "",          // 지도 앱 검색어 (비우면 예식장 이름 → 주소 순)
@@ -160,7 +160,7 @@ export const PALETTES = {
   book: { label: "북커버 그린", dark: false, bg: "#ffffff", surface: "#f7f5f0", text: "#1a1a1a", muted: "#777777", accent: "#1f6f57", line: "#e6e3dc", page: "#e8e6e1", paper: "#eeeae2" },
   lpbar: { label: "LP 바 (앰버)", dark: true, bg: "#16110d", surface: "#211912", text: "#efe3d0", muted: "#a8957c", accent: "#d9a25b", line: "#3a2c20", page: "#0b0806", paper: "#2a1f16" },
   magazine: { label: "매거진 레드", dark: false, bg: "#ffffff", surface: "#f4f2ef", text: "#111111", muted: "#7a7a7a", accent: "#c8102e", line: "#e2e2e2", page: "#e9e7e3", paper: "#f4f2ef" },
-  toon: { label: "종이비행기 (하늘·크림)", dark: false, bg: "#fbf3df", surface: "#fff8e8", text: "#2b2a33", muted: "#7c7a86", accent: "#ef6f5a", line: "#e8dcc0", page: "#efe3c8", paper: "#fff8e8" },
+  toon: { label: "색종이 하늘 (하늘·크림)", dark: false, bg: "#fbf3df", surface: "#fff8e8", text: "#2b2a33", muted: "#7c7a86", accent: "#ef6f5a", line: "#e8dcc0", page: "#efe3c8", paper: "#fff8e8" },
   midnight: { label: "미드나잇", dark: true, bg: "#121726", surface: "#1a2033", text: "#e9e6de", muted: "#9aa0b0", accent: "#c9a96b", line: "#2a3147", page: "#0a0d16" }
 };
 
@@ -173,7 +173,7 @@ export const PRESETS = {
   invite: "초대장 (필기체+2열)",
   record: "LP 레코드",
   bookcover: "북커버 (고전 문학 스타일)",
-  paperplane: "종이비행기 (만화 컷)"
+  paperplane: "색종이 비행기 (만화 컷)"
 };
 
 export const DESIGN_OPTIONS = {
@@ -208,7 +208,7 @@ export const THEMES = {
   magazine: { label: "웨딩 매거진", desc: "표지 · 차례 · 페이지 번호 · 편집자 편지",
     set: { "theme.palette": "magazine", "theme.scriptFont": "mrssaint", "theme.displayFont": "bodoni", "theme.bodyFont": "notoserif", "hero.preset": "magazine",
       "design.intro": "none", "design.heading": "classic", "design.greeting": "center", "design.parents": "columns", "gallery.layout": "mosaic", "design.calendar": "month", "design.paper": false, "design.accounts": "open", "effects.particles": "none", "frame.style": "magazine" } },
-  toon: { label: "종이비행기 동화", desc: "스톱모션 만화 컷 · 비행기 → 숲속 결혼식",
+  toon: { label: "색종이 비행기 동화", desc: "스톱모션 만화 컷 · 색종이 비행기 → 숲속 결혼식",
     set: { "theme.palette": "toon", "theme.scriptFont": "pinyon", "theme.displayFont": "playfair", "theme.bodyFont": "nanum", "theme.handFont": "gaegu", "hero.preset": "paperplane",
       "design.intro": "none", "design.heading": "classic", "design.greeting": "center", "design.parents": "card", "gallery.layout": "grid", "design.calendar": "month", "design.paper": false, "design.accounts": "open", "effects.particles": "none", "frame.style": "none", "sections.toon": true,
       "order": ["summary", "greeting", "toon", "gallery", "calendar", "location", "accounts", "rsvp", "snap", "guestbook", "share"] } },
