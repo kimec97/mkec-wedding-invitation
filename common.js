@@ -25,7 +25,7 @@ export const DEFAULT_CONFIG = {
   theme: { palette: "ivory", scriptFont: "pinyon", displayFont: "cormorant", bodyFont: "gowun", handFont: "gaegu",
     custom: { bg: "#faf6f0", surface: "#ffffff", text: "#2f2a26", muted: "#8a8179", accent: "#b07a5a", line: "#e8dfd3", page: "#efe8de", paper: "#f4e3d7", auto: true } },
   // 섹션 순서 (메인 화면은 항상 맨 위, 마무리는 항상 맨 아래). 빠진 항목은 자동으로 뒤에 붙습니다
-  order: ["summary", "greeting", "gallery", "calendar", "location", "accounts", "rsvp", "snap", "guestbook", "share"],
+  order: ["summary", "greeting", "gallery", "calendar", "location", "accounts", "rsvp", "snap", "toon", "guestbook", "share"],
   // 편집기에서 추가한 섹션: { id, type: text|photo|quote|photos|link, show, ... }
   custom: [],
   // 사진별 크롭: { "images/a.jpg": { x: 50, y: 40, z: 1 } }  x,y = 보여줄 중심(%), z = 확대 배율
@@ -85,6 +85,7 @@ export const DEFAULT_CONFIG = {
     images: ["images/gallery1.jpg", "images/gallery2.jpg", "images/gallery3.jpg"]
   },
   calendar: { countdown: true },
+  toon: { title: "우리의 이야기", fps: 4, boil: true, cut1: false, caps: ["하늘을 날던 두 사람은\n종이비행기를 타고 이곳에 내려앉았어요.", "손을 꼭 잡고\n숲으로 걸어 들어갑니다.", "숲속 친구들이 모두 모여\n두 사람의 약속을 지켜봅니다."] },
   snap: { images: [], ratio: "3/4", title: "우리의 스냅", message: "예식 당일, 여러분의 시선으로 담은\n저희의 행복한 순간을 공유해 주세요.", url: "" },
   location: {
     mapQuery: "",          // 지도 앱 검색어 (비우면 예식장 이름 → 주소 순)
@@ -107,7 +108,7 @@ export const DEFAULT_CONFIG = {
   },
   effects: { reveal: true, speed: "slow", particles: "petals", amount: "mid" },
   bgm: { enabled: false, src: "music/bgm.mp3", volume: 40 },
-  sections: { summary: true, greeting: true, gallery: true, calendar: true, location: true, accounts: true, rsvp: true, snap: false, guestbook: true, share: true, closing: true },
+  sections: { summary: true, greeting: true, gallery: true, calendar: true, location: true, accounts: true, rsvp: true, snap: false, toon: false, guestbook: true, share: true, closing: true },
   // 테마별 전체 구성: 맨 앞 '목차', 맨 뒤 '뒷표지'. style auto = 메인 디자인에 맞춰 자동 (북커버→책, LP→LP바, 매거진·에디토리얼→매거진)
   frame: { style: "auto", toc: true, back: true, story: true, chapters: "", nums: true, nos: {}, recFrom: "guestbook", recTitle: "", recNext: true, recNextText: "", series: "", no: "", title: "", sub: "", badge: "", tagline: "", blurb: "", quotes: "", price: "" },
   closing: { script: "Thank you", message: "저희의 시작을 함께해 주셔서 감사합니다." }
@@ -159,6 +160,7 @@ export const PALETTES = {
   book: { label: "북커버 그린", dark: false, bg: "#ffffff", surface: "#f7f5f0", text: "#1a1a1a", muted: "#777777", accent: "#1f6f57", line: "#e6e3dc", page: "#e8e6e1", paper: "#eeeae2" },
   lpbar: { label: "LP 바 (앰버)", dark: true, bg: "#16110d", surface: "#211912", text: "#efe3d0", muted: "#a8957c", accent: "#d9a25b", line: "#3a2c20", page: "#0b0806", paper: "#2a1f16" },
   magazine: { label: "매거진 레드", dark: false, bg: "#ffffff", surface: "#f4f2ef", text: "#111111", muted: "#7a7a7a", accent: "#c8102e", line: "#e2e2e2", page: "#e9e7e3", paper: "#f4f2ef" },
+  toon: { label: "종이비행기 (하늘·크림)", dark: false, bg: "#fbf3df", surface: "#fff8e8", text: "#2b2a33", muted: "#7c7a86", accent: "#ef6f5a", line: "#e8dcc0", page: "#efe3c8", paper: "#fff8e8" },
   midnight: { label: "미드나잇", dark: true, bg: "#121726", surface: "#1a2033", text: "#e9e6de", muted: "#9aa0b0", accent: "#c9a96b", line: "#2a3147", page: "#0a0d16" }
 };
 
@@ -170,7 +172,8 @@ export const PRESETS = {
   magazine: "매거진 표지",
   invite: "초대장 (필기체+2열)",
   record: "LP 레코드",
-  bookcover: "북커버 (고전 문학 스타일)"
+  bookcover: "북커버 (고전 문학 스타일)",
+  paperplane: "종이비행기 (만화 컷)"
 };
 
 export const DESIGN_OPTIONS = {
@@ -205,6 +208,10 @@ export const THEMES = {
   magazine: { label: "웨딩 매거진", desc: "표지 · 차례 · 페이지 번호 · 편집자 편지",
     set: { "theme.palette": "magazine", "theme.scriptFont": "mrssaint", "theme.displayFont": "bodoni", "theme.bodyFont": "notoserif", "hero.preset": "magazine",
       "design.intro": "none", "design.heading": "classic", "design.greeting": "center", "design.parents": "columns", "gallery.layout": "mosaic", "design.calendar": "month", "design.paper": false, "design.accounts": "open", "effects.particles": "none", "frame.style": "magazine" } },
+  toon: { label: "종이비행기 동화", desc: "스톱모션 만화 컷 · 비행기 → 숲속 결혼식",
+    set: { "theme.palette": "toon", "theme.scriptFont": "pinyon", "theme.displayFont": "playfair", "theme.bodyFont": "nanum", "theme.handFont": "gaegu", "hero.preset": "paperplane",
+      "design.intro": "none", "design.heading": "classic", "design.greeting": "center", "design.parents": "card", "gallery.layout": "grid", "design.calendar": "month", "design.paper": false, "design.accounts": "open", "effects.particles": "none", "frame.style": "none", "sections.toon": true,
+      "order": ["summary", "greeting", "toon", "gallery", "calendar", "location", "accounts", "rsvp", "snap", "guestbook", "share"] } },
   mono: { label: "모노 에디토리얼", desc: "흑백 · 큰 영문 타이포",
     set: { "theme.palette": "mono", "theme.scriptFont": "mrssaint", "theme.displayFont": "bodoni", "theme.bodyFont": "notoserif", "hero.preset": "editorial",
       "design.intro": "none", "design.heading": "classic", "design.greeting": "center", "design.parents": "columns", "gallery.layout": "grid", "design.calendar": "month", "design.paper": false, "design.accounts": "open", "effects.particles": "none", "frame.style": "auto" } }
@@ -259,7 +266,7 @@ export function resolvePalette(theme) {
 
 // ---------- 섹션 ----------
 // 순서를 바꿀 수 있는 기본 섹션 (메인 화면은 맨 위, 마무리는 맨 아래 고정)
-export const SECTION_LABELS = { summary: "날짜 요약", greeting: "인사말", gallery: "갤러리", calendar: "달력", location: "오시는 길", accounts: "마음 전하실 곳", rsvp: "참석 의사", snap: "스냅 공유", guestbook: "방명록", share: "공유 버튼" };
+export const SECTION_LABELS = { summary: "날짜 요약", greeting: "인사말", gallery: "갤러리", calendar: "달력", location: "오시는 길", accounts: "마음 전하실 곳", rsvp: "참석 의사", snap: "스냅 공유", toon: "만화 컷", guestbook: "방명록", share: "공유 버튼" };
 export const SECTION_IDS = Object.keys(SECTION_LABELS);
 // 저장된 순서를 정리: 모르는 항목은 빼고, 빠진 섹션은 뒤에 붙임
 export function fullOrder(c) {
@@ -308,6 +315,7 @@ export const HERO_TEXT = {
   invite: { heroTitle: ".iv-title", heroNames: ".iv-cols", heroSub: ".iv-small, .iv-at", heroDate: ".iv-date" },
   record: { heroTitle: ".p-record .rt", heroNames: ".p-record .label", heroSub: ".p-record .rvn", heroDate: ".p-record .rd" },
   magazine: { heroTitle: ".m-mast", heroNames: ".m-big", heroSub: ".m-small, .m-issue", heroDate: ".m-foot" },
+  paperplane: { heroTitle: ".pp-title", heroNames: ".pp-names", heroSub: ".pp-sub", heroDate: ".pp-date" },
   bookcover: { heroTitle: ".bk-title", heroNames: ".bk-meta, .bk-foot", heroSub: ".bk-sub", heroDate: ".bk-by" }
 };
 const OTHER_TEXT = { secEn: ".sec-en, .h-bar .bk-s", secKo: ".sec-ko, .h-bar .bk-t", body: "#app > section.sec" };

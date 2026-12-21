@@ -352,7 +352,7 @@
           b.appendChild(rs);
         }),
         X((b) => { b.innerHTML = '<p class="lbl" style="margin-top:6px">섹션 제목 문구 (비우면 기본 문구)</p>'; }),
-        ...[['calendar', '달력', 'Wedding Day', ''], ['location', '오시는 길', 'Location', '오시는 길'], ['accounts', '마음 전하실 곳', 'With Heart', '마음 전하실 곳'], ['rsvp', '참석 의사', 'R.S.V.P', '참석 의사 전달'], ['snap', '스냅 공유', 'Snap Sharing', ''], ['guestbook', '방명록', 'Guestbook', '축하 메시지'], ['share', '공유 버튼', 'Share', '']]
+        ...[['calendar', '달력', 'Wedding Day', ''], ['location', '오시는 길', 'Location', '오시는 길'], ['accounts', '마음 전하실 곳', 'With Heart', '마음 전하실 곳'], ['rsvp', '참석 의사', 'R.S.V.P', '참석 의사 전달'], ['snap', '스냅 공유', 'Snap Sharing', ''], ['toon', '만화 컷', 'Our Story', '우리의 이야기'], ['guestbook', '방명록', 'Guestbook', '축하 메시지'], ['share', '공유 버튼', 'Share', '']]
           .map(([id, n, en, ko]) => ROW(T(`titles.${id}.en`, n + ' · 영문', { hint: '기본 ' + en }), T(`titles.${id}.ko`, n + ' · 한글', { hint: '기본 ' + (ko || '없음') })))] },
       { id: 'greeting', title: '인사말', go: 'sec-greeting', fields: [
         ROW(T('greeting.label', '영문 라벨'), T('greeting.title', '제목')), TA('greeting.message', '인사말'),
@@ -374,6 +374,13 @@
         H('신부측'),
         X((box) => listEditor(box, 'accounts.bride', [{ k: 'role', ph: '신부 / 아버지 / 어머니' }, { k: 'bank', ph: '은행' }, { k: 'number', ph: '계좌번호' }, { k: 'holder', ph: '예금주' }], { role: '', bank: '', number: '', holder: '' }, '신부측 계좌 추가'))] },
       { id: 'rsvp', title: '참석 의사', sub: '응답 확인', keep: true, go: 'sec-rsvp', fields: [TA('rsvp.message', '안내 문구'), T('rsvp.deadline', '회신 기한', { hint: '예: 4월 30일까지, 비우면 숨김' }), X(rsvpViewer)] },
+      { id: 'toon', title: '만화 컷 (스톱모션)', sub: '종이비행기 → 숲속 결혼식', go: 'sec-toon', fields: [
+        X((b) => { b.innerHTML = '<p class="hint">그림이 몇 컷씩 뚝뚝 끊겨 움직이는 만화 컷입니다. 보이게 하려면 \'섹션 순서·추가\'에서 <b>만화 컷</b>을 켜 주세요 (\'종이비행기 동화\' 테마는 이미 켜져 있습니다). 메인 화면 디자인에서 \'종이비행기\'를 고르면 컷 1이 맨 위에 나옵니다.</p>'; }),
+        T('toon.title', '섹션 제목', { hint: '기본: 우리의 이야기' }),
+        R('toon.fps', '움직임 속도 (1초에 몇 컷)', 2, 12, '컷'),
+        C('toon.boil', '손그림처럼 선이 떨리는 효과'),
+        C('toon.cut1', '컷 1 (종이비행기)도 본문에 넣기'),
+        TA('toon.caps.0', '컷 1 설명', { rows: 2 }), TA('toon.caps.1', '컷 2 설명 (착륙 → 숲으로)', { rows: 2 }), TA('toon.caps.2', '컷 3 설명 (숲속 결혼식)', { rows: 2 })] },
       { id: 'snap', title: '스냅 공유', sub: '하객 사진 모으기', go: 'sec-snap', fields: [
         T('snap.title', '제목'), TA('snap.message', '안내 문구'),
         S('snap.ratio', '사진 비율', RATIO_OPTS.filter((r) => r[0])),
@@ -460,11 +467,12 @@
         magazine: `<span class="t" style="top:4px;font-family:'Bodoni Moda';font-weight:600;font-size:17px;letter-spacing:-.5px">WEDDING</span>`,
         invite: `<span style="position:absolute;inset:0;background:linear-gradient(transparent 30%,#fff 85%)"></span><span class="t" style="bottom:8px;font-family:'Great Vibes';font-size:15px;color:#e2849f;text-shadow:none">Getting married</span>`,
         record: `<span style="position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:repeating-radial-gradient(circle,#222 0 2px,#3a3a3a 2px 3px)"></span><span style="position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:#c66f55"></span>`,
+        paperplane: `<span style="position:absolute;inset:0;background:linear-gradient(#a9dcf0,#fdf0cf)"></span><span style="position:absolute;left:12px;right:12px;top:30px;height:22px;background:#fff;border:2px solid #2b2a33;clip-path:polygon(0 0,100% 55%,30% 100%)"></span>`,
         bookcover: `<span style="position:absolute;left:14px;right:14px;top:5px;bottom:5px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)"></span><span style="position:absolute;left:14px;right:14px;top:5px;height:26px;background:#b9ab98"></span><span style="position:absolute;left:20px;width:34px;top:36px;height:4px;background:#1f6f57"></span><span style="position:absolute;left:20px;top:42px;width:44px;height:6px;background:#222"></span><span style="position:absolute;left:20px;width:34px;top:52px;height:3px;background:#1f6f57"></span>`
       };
       Object.entries(PRESETS).forEach(([k, label]) => {
         const c = document.createElement('button'); c.type = 'button'; c.className = 'card' + (cfg.hero.preset === k ? ' on' : '');
-        const light = k === 'vertical' || k === 'arch' || k === 'record' || k === 'bookcover';
+        const light = k === 'vertical' || k === 'arch' || k === 'record' || k === 'bookcover' || k === 'paperplane';
         c.innerHTML = `<div class="thumb" style="${k === 'record' ? 'background:#c66f55' : k === 'bookcover' ? 'background:#e8e6e1' : light ? 'background:#f6f2eb' : 'background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url(' + esc(overrides[cfg.hero.image] || cfg.hero.image) + ')'}">${thumbs[k]}</div>${esc(label)}`;
         c.onclick = () => { cfg.hero.preset = k; wrap.querySelectorAll('.card').forEach((x) => x.classList.remove('on')); c.classList.add('on'); changed(); document.dispatchEvent(new Event('preset-changed')); scrollPreview('top'); };
         wrap.appendChild(c);

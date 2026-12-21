@@ -504,6 +504,57 @@
     .tb-list i { flex: 1; border-bottom: 1px dotted #bbb; transform: translateY(-4px); }
     .tb-list .p { font-family: var(--f-display); font-size: calc(14px * var(--ts, 1)); color: var(--muted); }
 
+
+    /* ---- 만화 컷 (스톱모션) ---- */
+    .tn { --tn-f: .25s; }
+    .tn svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .tn .ink { stroke: #2b2a33; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+    .tn.boil .bl { filter: url(#tn-boil); }
+    .tn:not(.in) .an, .tn .an { animation-play-state: running; }
+    .tn-fig:not(.in) .an { animation-play-state: paused; }
+    .tn .an, .tn .an2 { transform-box: fill-box; }
+    .tn-bob { animation: tn-bob calc(var(--tn-f) * 4) steps(1, end) infinite; transform-origin: 50% 60%; }
+    .tn-hop { animation: tn-hop calc(var(--tn-f) * 2) steps(1, end) infinite; }
+    .tn-w1 { animation: tn-w1 calc(var(--tn-f) * 2) steps(1, end) infinite; }
+    .tn-w2 { animation: tn-w2 calc(var(--tn-f) * 2) steps(1, end) infinite; }
+    .tn-fl1 { animation: tn-w1 calc(var(--tn-f) * 3) steps(1, end) infinite; }
+    .tn-fl2 { animation: tn-w2 calc(var(--tn-f) * 3) steps(1, end) infinite; }
+    .tn-wave { animation: tn-wave calc(var(--tn-f) * 2) steps(1, end) infinite; transform-origin: 50% 100%; }
+    .tn-sway { animation: tn-sway calc(var(--tn-f) * 6) steps(1, end) infinite; transform-origin: 50% 100%; }
+    .tn-jump { animation: tn-jump calc(var(--tn-f) * 8) steps(1, end) infinite; }
+    .tn-drift { animation: tn-drift calc(var(--tn-f) * 28) steps(28, end) infinite alternate; }
+    .tn-fall { animation: tn-fall calc(var(--tn-f) * 16) steps(16, end) infinite; }
+    .tn-blink { animation: tn-blink calc(var(--tn-f) * 12) steps(1, end) infinite; }
+    .tn-sun { animation: tn-w1 calc(var(--tn-f) * 2) steps(1, end) infinite; }
+    .tn-land { animation: tn-land calc(var(--tn-f) * 36) steps(1, end) infinite; }
+    .tn-walk { animation: tn-walk calc(var(--tn-f) * 36) steps(1, end) infinite; }
+    @keyframes tn-bob { 0% { transform: translate(0, 0) rotate(-2deg); } 25% { transform: translate(0, -5px) rotate(0); } 50% { transform: translate(0, -1px) rotate(2.5deg); } 75% { transform: translate(0, -6px) rotate(0.5deg); } }
+    @keyframes tn-hop { 0% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+    @keyframes tn-w1 { 0% { opacity: 1; } 50% { opacity: 0; } }
+    @keyframes tn-w2 { 0% { opacity: 0; } 50% { opacity: 1; } }
+    @keyframes tn-wave { 0% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
+    @keyframes tn-sway { 0% { transform: rotate(-1.6deg); } 34% { transform: rotate(0.6deg); } 67% { transform: rotate(1.8deg); } }
+    @keyframes tn-jump { 0% { transform: translateY(0); } 12% { transform: translateY(-7px); } 25% { transform: translateY(0); } }
+    @keyframes tn-drift { 0% { transform: translateX(0); } 100% { transform: translateX(34px); } }
+    @keyframes tn-fall { 0% { transform: translate(0, -20px) rotate(0); opacity: 0; } 12% { opacity: 1; } 100% { transform: translate(14px, 190px) rotate(200deg); opacity: 1; } }
+    @keyframes tn-blink { 0% { opacity: 0; } 84% { opacity: 1; } }
+    @keyframes tn-land { 0.0%{transform:translate(-190.0px,-170.0px) rotate(22.0deg)} 2.778%{transform:translate(-162.9px,-134.9px) rotate(18.9deg)} 5.556%{transform:translate(-135.7px,-102.6px) rotate(15.7deg)} 8.333%{transform:translate(-108.6px,-73.4px) rotate(12.6deg)} 11.111%{transform:translate(-81.4px,-47.7px) rotate(9.4deg)} 13.889%{transform:translate(-54.3px,-26.0px) rotate(6.3deg)} 16.667%{transform:translate(-27.1px,-9.2px) rotate(3.1deg)} 19.444%{transform:translate(-0.0px,-0.0px) rotate(0.0deg)} 22.222%{transform:translate(0.0px,-9.0px) rotate(-7.0deg)} 25.0%{transform:translate(0.0px,0.0px) rotate(4.0deg)} 27.778%{transform:translate(0.0px,0.0px) rotate(0.0deg)} 27.778%{transform:translate(0,0) rotate(0)} 100%{transform:translate(0,0) rotate(0)} }
+    @keyframes tn-walk { 0%{opacity:0;transform:translate(0,0)} 30.556%{opacity:1;transform:translate(0,-8px)} 33.333%{opacity:1;transform:translate(0,0)} 36.111%{opacity:1;transform:translate(7.2px,0)} 38.889%{opacity:1;transform:translate(14.4px,0)} 41.667%{opacity:1;transform:translate(21.6px,0)} 44.444%{opacity:1;transform:translate(28.8px,0)} 47.222%{opacity:1;transform:translate(36.0px,0)} 50.0%{opacity:1;transform:translate(43.2px,0)} 52.778%{opacity:1;transform:translate(50.4px,0)} 55.556%{opacity:1;transform:translate(57.6px,0)} 58.333%{opacity:1;transform:translate(64.8px,0)} 61.111%{opacity:1;transform:translate(72.0px,0)} 63.889%{opacity:1;transform:translate(79.2px,0)} 66.667%{opacity:1;transform:translate(86.4px,0)} 69.444%{opacity:1;transform:translate(93.6px,0)} 72.222%{opacity:1;transform:translate(100.8px,0)} 75.0%{opacity:1;transform:translate(108.0px,0)} 77.778%{opacity:1;transform:translate(115.2px,0)} 80.556%{opacity:1;transform:translate(122.4px,0)} 83.333%{opacity:0;transform:translate(130px,0)} 100%{opacity:0;transform:translate(130px,0)} }
+    .p-plane { color: #2b2a33; background: linear-gradient(#a9dcf0 0%, #d6efe6 55%, #fdf0cf 100%); min-height: 100svh; padding: 54px 22px 40px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .p-plane .pp-sub { font-family: var(--f-hand); font-size: calc(18px * var(--ts, 1)); margin: 0 0 6px; }
+    .p-plane .pp-title { font-family: var(--f-hand); font-size: calc(40px * var(--ts, 1)); line-height: 1.15; margin: 0; font-weight: 700; }
+    .p-plane .pp-names { font-family: var(--f-display); font-style: italic; font-size: calc(20px * var(--ts, 1)); margin: 10px 0 0; letter-spacing: .04em; }
+    .p-plane .pp-art { width: 112%; max-width: 480px; margin: 16px -6% 0; flex: 1 1 auto; display: flex; align-items: center; }
+    .p-plane .pp-date { font-family: var(--f-hand); font-size: calc(18px * var(--ts, 1)); margin: 8px 0 0; letter-spacing: .06em; }
+    .p-plane .pp-date small { display: block; font-size: .75em; opacity: .7; margin-top: 2px; }
+    .p-plane .pp-cloud { position: absolute; left: 0; right: 0; pointer-events: none; }
+    .tn-sec { background: var(--surface); }
+    .tn-fig { margin: 0 0 30px; position: relative; }
+    .tn-fig .panel { border: 3px solid #2b2a33; border-radius: 4px; background: #d9f0f7; box-shadow: 5px 5px 0 #2b2a33; overflow: hidden; transform: rotate(-.6deg); }
+    .tn-fig:nth-of-type(even) .panel { transform: rotate(.6deg); }
+    .tn-fig .cut { position: absolute; left: -6px; top: -10px; z-index: 3; background: #ffd95e; border: 2.5px solid #2b2a33; padding: 2px 10px; font-family: var(--f-display); font-weight: 700; font-size: calc(12px * var(--ts, 1)); letter-spacing: .12em; transform: rotate(-4deg); }
+    .tn-fig figcaption { margin: 14px 4px 0; font-family: var(--f-hand); font-size: calc(17px * var(--ts, 1)); line-height: 1.6; text-align: center; white-space: pre-line; }
+    @media (prefers-reduced-motion: reduce) { .tn .an, .tn svg * { animation: none !important; } }
     /* ---- 책 본문 페이지 (차례 다음, 소설처럼 시작) ---- */
     section.sec.fr-story { background: #f4efe4; color: #26221c; padding: 0 !important; }
     .bp { position: relative; padding: 54px 30px 70px; border-bottom: 1px solid rgba(0,0,0,.08); background: linear-gradient(90deg, rgba(0,0,0,.05), transparent 7%), #f4efe4; font-family: "Noto Serif KR", "Nanum Myeongjo", serif; }
@@ -833,6 +884,14 @@
             <div class="m-lines rise" style="--d:1.2s"><p class="m-small">The wedding of</p><p class="m-big">${esc(G.nameEn)}<br>&amp; ${esc(B.nameEn)}</p><p class="m-small">${esc(H.subtitle)}</p></div>
             <div class="m-foot fade-in" style="--d:1.6s"><div class="m-date"><b>${w.md}</b><span>${w.dowEn} ${w.t12}</span></div><div class="m-barcode"></div></div>
           </section>`;
+        case 'paperplane':
+          return `<section class="hero p-plane ${tnRoot(c)}" style="${tnVars(c)}">${tnDefs(c)}
+            <p class="pp-sub rise" style="--d:.2s">${esc(H.subtitle)}</p>
+            <h1 class="pp-title rise" style="--d:.5s">${nl(H.title)}</h1>
+            <p class="pp-names rise" style="--d:.8s">${esc(G.nameEn)} &amp; ${esc(B.nameEn)}</p>
+            <div class="pp-art rise" style="--d:1s">${tnScene1()}</div>
+            <p class="pp-date rise" style="--d:1.3s">${w.dot} ${w.dowEn} ${w.t12}<small>${esc(c.wedding.venue)} ${esc(c.wedding.hall)}</small></p>
+          </section>`;
         case 'bookcover': {
           const ini = (n) => String(n || '').trim().charAt(0).toUpperCase();
           const tx = (v, d) => (typeof v === 'string' && v.trim() ? v : d);
@@ -1076,7 +1135,7 @@
     }
 
     // ---------- 테마별 전체 구성: 목차 · 뒷표지 · 장/트랙/페이지 번호 ----------
-    const SECTION_TITLE_FALLBACK = { greeting: '인사말', gallery: '갤러리', calendar: '예식 일시', location: '오시는 길', accounts: '마음 전하실 곳', rsvp: '참석 의사', snap: '스냅 공유', guestbook: '방명록', share: '공유하기' };
+    const SECTION_TITLE_FALLBACK = { greeting: '인사말', gallery: '갤러리', calendar: '예식 일시', location: '오시는 길', accounts: '마음 전하실 곳', rsvp: '참석 의사', snap: '스냅 공유', toon: '만화 컷', guestbook: '방명록', share: '공유하기' };
     function frameData(c) {
       const F = c.frame || {}, G = c.couple.groom, B = c.couple.bride, w = when(c.wedding), W = c.wedding;
       const tx = (v, d) => (typeof v === 'string' && v.trim() ? v : d), p2 = (n) => String(n).padStart(2, '0');
@@ -1172,6 +1231,81 @@
       const start = () => { clearInterval(recTimer); recTimer = setInterval(() => go(recIdx + 1), 5500); };
       const nb = box.querySelector('.rec-next'); if (nb) nb.onclick = () => { go(recIdx + 1); start(); };
       start();
+    }
+
+    // ---- 만화 컷(스톱모션) 일러스트: 그림이 몇 컷씩 뚝뚝 바뀌는 연출 ----
+    const TN_SKIN = '#f8d9bd';
+    const tnFace = (y, r, mood) => `<circle r="${r}" cy="${y}" fill="${TN_SKIN}" class="ink"/><circle cx="${-r * .4}" cy="${y - 1}" r="1.7" fill="#2b2a33"/><circle cx="${r * .4}" cy="${y - 1}" r="1.7" fill="#2b2a33"/><circle cx="${-r * .62}" cy="${y + r * .3}" r="2.6" fill="#ff9aa8" opacity=".7"/><circle cx="${r * .62}" cy="${y + r * .3}" r="2.6" fill="#ff9aa8" opacity=".7"/>${mood === 'o' ? `<ellipse cy="${y + r * .5}" rx="2.6" ry="3.2" fill="#a2384a" class="ink" style="stroke-width:1.6"/>` : `<path d="M${-r * .3} ${y + r * .38}Q0 ${y + r * .78} ${r * .3} ${y + r * .38}" fill="none" class="ink" style="stroke-width:1.8"/>`}`;
+    const tnGroom = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><g class="tn-hop an"><g class="bl">
+      <g class="tn-w1 an"><path d="M-7 -28V-3M7 -28V-3" class="ink" fill="none"/><path d="M-13 0h9M4 0h9" class="ink" stroke-width="3.4"/></g>
+      <g class="tn-w2 an"><path d="M-7 -28L-13 -3M7 -28L13 -3" class="ink" fill="none"/><path d="M-19 0h9M10 0h9" class="ink" stroke-width="3.4"/></g>
+      <path d="M-13 -26L-15 -62Q0 -69 15 -62L13 -26Z" fill="#3a3d52" class="ink"/><path d="M-4.5 -65L0 -45L4.5 -65Z" fill="#fff" class="ink" style="stroke-width:1.6"/><path d="M-6 -62l6 3.4 6 -3.4v7l-6 -3.4 -6 3.4z" fill="#ef6f5a" class="ink" style="stroke-width:1.6"/>
+      <path d="M-15 -60L-22 -40M15 -60L19 -42" class="ink" fill="none" stroke-width="5" stroke="#3a3d52"/>
+      <g>${tnFace(-80, 12)}<path d="M-12 -82Q-13 -98 1 -96Q13 -95 12 -82Q5 -89 -2 -86Q-8 -84 -12 -82Z" fill="#3b2f3f" class="ink" style="stroke-width:1.8"/></g></g></g></g>`;
+    const tnBride = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><g class="tn-hop an"><g class="bl">
+      <g class="tn-w1 an"><path d="M-11 -64L-25 -3Q0 7 25 -3L11 -64Z" fill="#fff" class="ink"/><path d="M-9 -1h7M3 -1h7" class="ink" stroke-width="3.4"/></g>
+      <g class="tn-w2 an"><path d="M-11 -64L-27 -4Q0 3 27 -4L11 -64Z" fill="#fff" class="ink"/><path d="M-14 -1h7M7 -1h7" class="ink" stroke-width="3.4"/></g>
+      <path d="M-10 -64Q0 -58 10 -64L8 -50Q0 -46 -8 -50Z" fill="#fff" class="ink" style="stroke-width:1.8"/>
+      <path d="M-11 -62L-19 -42M11 -62L19 -42" class="ink" fill="none" stroke-width="4.4" stroke="#fff"/><path d="M-11 -62L-19 -42M11 -62L19 -42" fill="none" class="ink" style="stroke-width:.8" opacity=".0"/>
+      <g class="tn-fl1 an"><path d="M-9 -94Q-26 -78 -20 -48Q-10 -62 -8 -80Z" fill="#cdebf5" class="ink" style="stroke-width:1.6" opacity=".9"/></g><g class="tn-fl2 an"><path d="M-9 -94Q-30 -84 -26 -54Q-12 -64 -8 -80Z" fill="#cdebf5" class="ink" style="stroke-width:1.6" opacity=".9"/></g>
+      <path d="M-13 -82Q-17 -60 -11 -56L11 -56Q17 -60 13 -82Z" fill="#7a4a3a" class="ink" style="stroke-width:1.8"/>
+      <g>${tnFace(-80, 12)}<path d="M-12 -82Q-10 -98 2 -96Q13 -94 12 -80Q4 -90 -4 -86Q-9 -84 -12 -82Z" fill="#7a4a3a" class="ink" style="stroke-width:1.8"/><circle cx="9" cy="-92" r="3.4" fill="#ff8fa3" class="ink" style="stroke-width:1.4"/></g>
+      <g transform="translate(-21 -41)"><circle r="4.5" fill="#ff8fa3" class="ink" style="stroke-width:1.4"/><circle cx="-4" cy="3" r="3.4" fill="#ffd0d8" class="ink" style="stroke-width:1.2"/><circle cx="4" cy="3" r="3.4" fill="#ff8fa3" class="ink" style="stroke-width:1.2"/></g></g></g></g>`;
+    // 종이비행기 (옆모습). people=true면 두 사람이 삐져나와 손을 흔듦
+    const tnPlane = (people) => `<g class="bl">
+      <path d="M44 78L306 121L118 100Z" fill="#c4dcf0" class="ink"/>
+      ${people ? `<g class="tn-wave an" style="transform-origin:150px 100px"><g class="tn-hop an">
+        <g transform="translate(152 126) scale(1.18)"><path d="M-14 -22Q-15 -38 0 -40Q15 -38 14 -22Z" fill="#3a3d52" class="ink"/><path d="M-12 -34L-24 -58" class="ink" fill="none" stroke-width="5.4" stroke="#3a3d52"/><circle cx="-24" cy="-60" r="4.2" fill="${TN_SKIN}" class="ink" style="stroke-width:1.6"/><path d="M12 -34L20 -50" class="ink" fill="none" stroke-width="5.4" stroke="#3a3d52"/>${tnFace(-56, 13, 'o')}<g class="tn-fl1 an"><path d="M-13 -58Q-14 -76 2 -73Q14 -72 13 -58Q8 -68 -2 -64Q-9 -62 -13 -58Z" fill="#3b2f3f" class="ink" style="stroke-width:1.8"/><path d="M-5 -72L-10 -84L2 -75Z" fill="#3b2f3f" class="ink" style="stroke-width:1.6"/></g><g class="tn-fl2 an"><path d="M-13 -58Q-14 -76 2 -73Q14 -72 13 -58Q8 -68 -2 -64Q-9 -62 -13 -58Z" fill="#3b2f3f" class="ink" style="stroke-width:1.8"/><path d="M2 -72L6 -86L10 -72Z" fill="#3b2f3f" class="ink" style="stroke-width:1.6"/></g></g></g></g>
+        <g class="tn-hop an" style="animation-delay:calc(var(--tn-f) * -1)"><g transform="translate(208 130) scale(1.18)"><path d="M-14 -22Q-14 -38 0 -40Q14 -38 14 -22Z" fill="#fff" class="ink"/><path d="M12 -34L26 -52" class="ink" fill="none" stroke-width="5" stroke="#fff"/><g class="tn-fl1 an"><path d="M-8 -66Q-52 -58 -64 -30Q-30 -44 -10 -52Z" fill="#cdebf5" class="ink" style="stroke-width:1.6" opacity=".95"/></g><g class="tn-fl2 an"><path d="M-8 -66Q-54 -74 -70 -50Q-32 -52 -10 -52Z" fill="#cdebf5" class="ink" style="stroke-width:1.6" opacity=".95"/></g><path d="M-13 -58Q-17 -38 -11 -34L11 -34Q17 -38 13 -58Z" fill="#7a4a3a" class="ink" style="stroke-width:1.8"/>${tnFace(-56, 13, 'o')}<path d="M-13 -58Q-12 -74 1 -72Q14 -70 13 -56Q5 -66 -3 -63Q-9 -61 -13 -58Z" fill="#7a4a3a" class="ink" style="stroke-width:1.8"/><circle cx="9" cy="-68" r="3.6" fill="#ff8fa3" class="ink" style="stroke-width:1.4"/></g></g>` : ''}
+      <path d="M44 78L306 121L130 162Z" fill="#fff" class="ink"/><path d="M44 78L306 121L190 126Z" fill="#e4eef8" class="ink" style="stroke-width:1.6"/><path d="M44 78L36 52L96 88Z" fill="#fff" class="ink"/><path d="M306 121L100 114M130 162L190 126" fill="none" class="ink" style="stroke-width:1.4" opacity=".45"/></g>`;
+    const tnCloud = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><g class="tn-drift an"><path d="M0 22Q-6 8 8 8Q10 -8 26 -2Q36 -14 50 -2Q66 -4 64 12Q76 14 70 24Z" fill="#fff" class="ink" style="stroke-width:2"/></g></g>`;
+    const tnTree = (x, y, s, kind, d) => `<g transform="translate(${x} ${y}) scale(${s})"><g class="tn-sway an" style="animation-delay:calc(var(--tn-f) * ${-(d || 0)})"><g class="bl"><rect x="-4" y="-22" width="8" height="24" fill="#8a5a3c" class="ink" style="stroke-width:2"/>${kind === 'r' ? `<circle cy="-52" r="28" fill="#4f9d5e" class="ink"/><circle cx="-9" cy="-60" r="5" fill="#6fbd7c" opacity=".7"/>` : `<path d="M0 -92L-26 -44H26Z" fill="#3f8b57" class="ink"/><path d="M0 -70L-32 -20H32Z" fill="#4a9a62" class="ink"/>`}</g></g></g>`;
+    const tnFlowers = (list) => list.map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="4.6" fill="${c}" class="ink" style="stroke-width:1.5"/>`).join('');
+    const tnAnimal = (kind, x, y, d, flip) => {
+      const body = {
+        rabbit: `<ellipse cy="-14" rx="14" ry="13" fill="#fff" class="ink"/><ellipse cx="-6" cy="-44" rx="4.4" ry="13" fill="#fff" class="ink" transform="rotate(-8 -6 -32)"/><ellipse cx="6" cy="-44" rx="4.4" ry="13" fill="#fff" class="ink" transform="rotate(8 6 -32)"/><circle cy="-30" r="11" fill="#fff" class="ink"/><circle cx="-4" cy="-31" r="1.6" fill="#2b2a33"/><circle cx="4" cy="-31" r="1.6" fill="#2b2a33"/><circle cy="-27" r="1.8" fill="#ff8fa3"/>`,
+        fox: `<path d="M12 -8Q34 -12 30 -34Q22 -24 10 -22Z" fill="#f0873a" class="ink"/><ellipse cy="-14" rx="14" ry="13" fill="#f0873a" class="ink"/><path d="M-12 -34L-9 -50L-2 -38ZM12 -34L9 -50L2 -38Z" fill="#f0873a" class="ink"/><circle cy="-30" r="11" fill="#f0873a" class="ink"/><path d="M-11 -28Q0 -14 11 -28Q0 -22 -11 -28Z" fill="#fff" class="ink" style="stroke-width:1.4"/><circle cx="-4" cy="-32" r="1.6" fill="#2b2a33"/><circle cx="4" cy="-32" r="1.6" fill="#2b2a33"/><circle cy="-26" r="1.8" fill="#2b2a33"/>`,
+        bear: `<ellipse cy="-15" rx="17" ry="15" fill="#a9744f" class="ink"/><circle cx="-10" cy="-42" r="5" fill="#a9744f" class="ink"/><circle cx="10" cy="-42" r="5" fill="#a9744f" class="ink"/><circle cy="-31" r="13" fill="#a9744f" class="ink"/><ellipse cy="-27" rx="6" ry="4.6" fill="#e8c7a2" class="ink" style="stroke-width:1.4"/><circle cx="-5" cy="-34" r="1.7" fill="#2b2a33"/><circle cx="5" cy="-34" r="1.7" fill="#2b2a33"/><circle cy="-28" r="1.8" fill="#2b2a33"/>`,
+        deer: `<ellipse cy="-15" rx="15" ry="13" fill="#d9a86c" class="ink"/><path d="M-6 -42L-12 -58M-9 -50L-16 -52M6 -42L12 -58M9 -50L16 -52" class="ink" fill="none" style="stroke-width:2"/><ellipse cx="-12" cy="-38" rx="4" ry="2.6" fill="#d9a86c" class="ink" transform="rotate(-24 -12 -38)" style="stroke-width:1.6"/><ellipse cx="12" cy="-38" rx="4" ry="2.6" fill="#d9a86c" class="ink" transform="rotate(24 12 -38)" style="stroke-width:1.6"/><circle cy="-30" r="10.5" fill="#d9a86c" class="ink"/><circle cx="-4" cy="-32" r="1.6" fill="#2b2a33"/><circle cx="4" cy="-32" r="1.6" fill="#2b2a33"/><circle cy="-26" r="2" fill="#2b2a33"/><circle cx="-6" cy="-12" r="1.8" fill="#fff"/><circle cx="5" cy="-16" r="1.8" fill="#fff"/>`,
+        squirrel: `<path d="M12 -6Q38 -8 28 -44Q16 -30 10 -20Z" fill="#c9824a" class="ink"/><ellipse cy="-12" rx="11" ry="11" fill="#c9824a" class="ink"/><circle cy="-27" r="9.5" fill="#c9824a" class="ink"/><path d="M-8 -34L-6 -42L-1 -35ZM8 -34L6 -42L1 -35Z" fill="#c9824a" class="ink" style="stroke-width:1.6"/><circle cx="-3.6" cy="-28" r="1.5" fill="#2b2a33"/><circle cx="3.6" cy="-28" r="1.5" fill="#2b2a33"/><circle cy="-24" r="1.6" fill="#2b2a33"/>`
+      }[kind];
+      return `<g transform="translate(${x} ${y}) scale(${flip ? -1 : 1} 1)"><g class="tn-jump an" style="animation-delay:calc(var(--tn-f) * ${-d})"><g class="bl">${body}</g></g></g>`;
+    };
+    const tnGuest = (x, y, shirt, hair, d, hat) => `<g transform="translate(${x} ${y}) scale(.62)"><g class="tn-hop an" style="animation-delay:calc(var(--tn-f) * ${-d})"><g class="bl"><path d="M-14 0L-14 -34Q0 -42 14 -34L14 0Z" fill="${shirt}" class="ink"/><path d="M-14 -34L-20 -14M14 -34L20 -14" class="ink" fill="none" stroke-width="5" stroke="${shirt}"/>${tnFace(-52, 12)}<path d="M-12 -54Q-12 -70 1 -68Q13 -66 12 -54Q4 -62 -2 -59Q-8 -57 -12 -54Z" fill="${hair}" class="ink" style="stroke-width:1.8"/>${hat ? `<path d="M-18 -64H18" class="ink" stroke-width="3"/><path d="M-10 -64Q-10 -80 0 -80Q10 -80 10 -64Z" fill="${hat}" class="ink" style="stroke-width:1.8"/>` : ''}</g></g></g>`;
+    const tnDefs = (c) => `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tn-boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="2" result="n"><animate attributeName="seed" values="2;5;9;14" dur="${((1 / tnFps(c)) * 4).toFixed(2)}s" calcMode="discrete" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>`;
+    const tnFps = (c) => Math.min(12, Math.max(2, Number((c.toon || {}).fps) || 4));
+    const tnRoot = (c) => `tn${(c.toon || {}).boil === false ? '' : ' boil'}`;
+    const tnVars = (c) => `--tn-f:${(1 / tnFps(c)).toFixed(3)}s`;
+    // 컷 1: 종이비행기에 탄 두 사람 (메인 화면 / 본문 컷)
+    const tnScene1 = () => `<svg viewBox="20 24 310 180" role="img" aria-label="종이비행기를 탄 두 사람"><g class="tn-sun an"><circle cx="318" cy="38" r="17" fill="#ffd95e" class="ink"/></g>
+      ${tnCloud(14, 28, .9)}${tnCloud(250, 150, .75)}${tnCloud(70, 186, .6)}
+      <g class="tn-fl1 an"><path d="M20 110H70M4 128H50M24 146H64" class="ink" fill="none" style="stroke-width:2.4" opacity=".55"/></g><g class="tn-fl2 an"><path d="M10 104H54M26 122H76M6 142H44" class="ink" fill="none" style="stroke-width:2.4" opacity=".55"/></g>
+      <g transform="translate(10 6)"><g class="tn-bob an">${tnPlane(true)}</g></g></svg>`;
+    // 컷 2: 비행기가 내려앉고 두 사람이 숲으로
+    const tnScene2 = () => `<svg viewBox="0 0 360 240" role="img" aria-label="비행기가 착륙하고 두 사람이 숲으로 걸어 들어갑니다"><rect width="360" height="240" fill="#cfeaf4"/>
+      <g class="tn-sun an"><circle cx="46" cy="38" r="17" fill="#ffd95e" class="ink"/></g>${tnCloud(110, 30, .9)}${tnCloud(240, 62, .7)}
+      <rect y="186" width="360" height="54" fill="#8fcf8a" class="ink" style="stroke-width:0"/><path d="M0 186H360" class="ink"/><path d="M26 210q6 -8 12 0M120 224q6 -8 12 0M200 214q6 -8 12 0" class="ink" fill="none" style="stroke-width:1.8"/>
+      ${tnTree(300, 200, 1.1, 'p', 0)}${tnTree(262, 196, .9, 'r', 2)}${tnTree(340, 206, 1.25, 'r', 4)}
+      <g transform="translate(110 184)"><g class="tn-land an"><g transform="scale(.42)" style="transform-origin:0 0"><g transform="translate(-175 -125)">${tnPlane(false)}</g></g></g></g>
+      <g transform="translate(150 200)"><g class="tn-walk an"><g transform="scale(.8)">${tnBride(-22, 0, 1)}${tnGroom(22, 0, 1)}<path d="M-6 -38L6 -38" class="ink" style="stroke-width:3.4" stroke="#f8d9bd"/></g></g></g>
+      ${tnTree(300, 210, 1.15, 'p', 1)}${tnTree(332, 218, 1.35, 'r', 3)}</svg>`;
+    // 컷 3: 숲속 야외 결혼식
+    const tnScene3 = () => `<svg viewBox="0 0 360 280" role="img" aria-label="숲에서 동물들과 사람들이 함께하는 야외 결혼식"><rect width="360" height="280" fill="#d4efe2"/>
+      <g class="tn-sun an"><circle cx="300" cy="34" r="16" fill="#ffd95e" class="ink"/></g>${tnCloud(30, 22, .8)}
+      ${tnTree(30, 190, 1.2, 'p', 0)}${tnTree(86, 182, 1, 'r', 2)}${tnTree(280, 182, 1, 'r', 1)}${tnTree(334, 192, 1.25, 'p', 3)}
+      <rect y="190" width="360" height="90" fill="#8fcf8a"/><path d="M0 190H360" class="ink"/><path d="M150 280L172 190H208L230 280Z" fill="#f6e6bf" class="ink" style="stroke-width:1.8"/>
+      <g class="bl"><path d="M126 200Q126 98 180 98Q234 98 234 200" fill="none" stroke="#5aa86a" stroke-width="9" stroke-linecap="round"/><path d="M126 200Q126 98 180 98Q234 98 234 200" fill="none" class="ink" style="stroke-width:1.4" opacity=".6"/>${tnFlowers([[128, 168, '#ff8fa3'], [127, 140, '#ffd95e'], [136, 116, '#ff8fa3'], [152, 102, '#fff'], [180, 96, '#ff8fa3'], [208, 102, '#ffd95e'], [224, 116, '#ff8fa3'], [233, 140, '#fff'], [232, 168, '#ff8fa3']])}</g>
+      <g transform="translate(206 70)"><g class="tn-jump an" style="animation-delay:calc(var(--tn-f) * -3)"><g class="bl"><ellipse rx="9" ry="8" fill="#6cb4f0" class="ink" style="stroke-width:2"/><path d="M9 -2L16 1L9 3Z" fill="#ffd95e" class="ink" style="stroke-width:1.4"/><circle cx="3" cy="-2" r="1.4" fill="#2b2a33"/><g class="tn-w1 an"><path d="M-6 0L-16 -8L-2 -4Z" fill="#4e98dc" class="ink" style="stroke-width:1.4"/></g><g class="tn-w2 an"><path d="M-6 0L-16 8L-2 4Z" fill="#4e98dc" class="ink" style="stroke-width:1.4"/></g></g></g></g>
+      ${tnBride(168, 214, .92)}${tnGroom(196, 214, .92)}
+      ${tnAnimal('rabbit', 78, 232, 0)}${tnAnimal('fox', 116, 252, 3)}${tnAnimal('bear', 32, 262, 5)}${tnAnimal('deer', 286, 232, 2, true)}${tnAnimal('squirrel', 246, 254, 6, true)}${tnAnimal('rabbit', 330, 262, 4, true)}
+      ${tnGuest(60, 205, '#f0b84a', '#3b2f3f', 1, '#ef6f5a')}${tnGuest(304, 208, '#7bb6e6', '#b8b2c8', 4)}
+      <g class="tn-fall an" style="animation-delay:calc(var(--tn-f) * -2)"><g transform="translate(142 70)"><circle r="3.4" fill="#ff8fa3" class="ink" style="stroke-width:1.2"/></g></g><g class="tn-fall an" style="animation-delay:calc(var(--tn-f) * -7)"><g transform="translate(180 60)"><circle r="3.4" fill="#fff" class="ink" style="stroke-width:1.2"/></g></g><g class="tn-fall an" style="animation-delay:calc(var(--tn-f) * -11)"><g transform="translate(222 66)"><circle r="3.4" fill="#ffd95e" class="ink" style="stroke-width:1.2"/></g></g><g class="tn-fall an" style="animation-delay:calc(var(--tn-f) * -5)"><g transform="translate(110 80)"><circle r="3.2" fill="#fff" class="ink" style="stroke-width:1.2"/></g></g>
+      <g class="tn-blink an"><g transform="translate(188 126)"><path d="M0 6C-9 -2 -4 -10 0 -4C4 -10 9 -2 0 6Z" fill="#ff6b81" class="ink" style="stroke-width:1.6"/></g></g></svg>`;
+    function toonHTML(c) {
+      const T = c.toon || {}, caps = Array.isArray(T.caps) ? T.caps : [];
+      const cuts = [[2, tnScene2], [3, tnScene3]]; if (T.cut1) cuts.unshift([1, tnScene1]);
+      return `<section class="sec tn-sec ${tnRoot(c)}" id="sec-toon" style="${tnVars(c)}">${(c.hero && c.hero.preset === 'paperplane') ? '' : tnDefs(c)}${headT('toon', 'Our Story', T.title || '')}
+        ${cuts.map(([n, f]) => `<figure class="tn-fig rv" data-rv="up"><span class="cut">CUT ${String(n).padStart(2, '0')}</span><div class="panel">${f()}</div><figcaption>${nl(caps[n - 1] || '')}</figcaption></figure>`).join('')}</section>`;
     }
     function barcodeSVG(seed) {
       let h = 0; for (const ch of String(seed)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
@@ -1272,7 +1406,7 @@
     // ---------- 전체 렌더 ----------
     const SECTION_BUILDERS = {
       summary: summaryHTML, greeting: greetingHTML, gallery: galleryHTML, calendar: calendarHTML, location: locationHTML,
-      accounts: accountsHTML, rsvp: rsvpHTML, snap: snapHTML, guestbook: () => '<div id="gb-slot"></div>', share: shareHTML
+      accounts: accountsHTML, rsvp: rsvpHTML, snap: snapHTML, toon: toonHTML, guestbook: () => '<div id="gb-slot"></div>', share: shareHTML
     };
     let countTimer = null, revealObs = null;
     function render(c) {
