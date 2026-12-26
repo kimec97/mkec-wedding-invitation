@@ -45,6 +45,9 @@ export const DEFAULT_CONFIG = {
   textStyle: { heroTitle: { font: "", size: 100 }, heroNames: { font: "", size: 100 }, heroSub: { font: "", size: 100 }, heroDate: { font: "", size: 100 },
     secEn: { font: "", size: 100 }, secKo: { font: "", size: 100 }, body: { font: "", size: 100 } },
   titles: {}, // 섹션 제목 바꾸기 { location: { en, ko } }
+  activeTheme: "", // 마지막으로 적용한 테마 id (CSS 범위 지정에 사용)
+  themeCss: "", // 테마가 가져온 추가 CSS (관리자만 저장 가능)
+  customThemes: [], // 내가 만든·가져온 테마 [{ id, label, desc, set, css, assets }]
   hero: {
     bk: { barH: 15, barW: 0, titleSize: 0, photoRatio: 0 }, // 북커버: 띠 두께(px), 띠 너비(%, 0=제목 너비에 맞춤), 제목 크기(px, 0=자동), 사진 높이 비율(%, 0=기본)
     preset: "script",
@@ -190,15 +193,22 @@ export const DESIGN_OPTIONS = {
 
 // 한 번에 고르는 테마 묶음 (고른 뒤 섹션별로 바꿀 수 있음)
 export const THEMES = {
+  basic: { label: "기본 (처음부터)", desc: "군더더기 없는 시작점 · 섹션을 하나씩 켜며 만들기",
+    set: { "theme.palette": "ivory", "theme.scriptFont": "pinyon", "theme.displayFont": "cormorant", "theme.bodyFont": "gowun", "hero.preset": "script",
+      "design.intro": "none", "design.heading": "classic", "design.greeting": "center", "design.parents": "inline", "gallery.layout": "grid", "design.calendar": "month", "design.paper": false, "design.accounts": "accordion", "effects.particles": "none", "frame.style": "none",
+      "order": ["summary", "greeting", "gallery", "calendar", "location", "accounts", "rsvp", "guestbook", "share"] } },
   classic: { label: "클래식", desc: "필기체 메인 · 아이보리",
     set: { "theme.palette": "ivory", "theme.scriptFont": "pinyon", "theme.displayFont": "cormorant", "theme.bodyFont": "gowun", "hero.preset": "script",
-      "design.intro": "none", "design.heading": "classic", "design.greeting": "center", "design.parents": "inline", "gallery.layout": "slider", "design.calendar": "month", "design.paper": false, "design.accounts": "accordion", "effects.particles": "petals", "frame.style": "auto" } },
+      "design.intro": "none", "design.heading": "classic", "design.greeting": "center", "design.parents": "inline", "gallery.layout": "slider", "design.calendar": "month", "design.paper": false, "design.accounts": "accordion", "effects.particles": "petals", "frame.style": "auto",
+      "order": ["summary", "greeting", "gallery", "calendar", "location", "accounts", "rsvp", "guestbook", "share"] } },
   letter: { label: "러브레터", desc: "봉투 인트로 · 줄 노트 · 하트 달력",
     set: { "theme.palette": "pinkpaper", "theme.scriptFont": "greatvibes", "theme.displayFont": "cormorant", "theme.bodyFont": "gowun", "theme.handFont": "gaegu", "hero.preset": "invite",
-      "design.intro": "envelope", "design.heading": "pill", "design.greeting": "letter", "design.parents": "columns", "gallery.layout": "featured", "design.calendar": "strip", "design.paper": true, "design.accounts": "accordion", "effects.particles": "snow", "frame.style": "auto" } },
+      "design.intro": "envelope", "design.heading": "pill", "design.greeting": "letter", "design.parents": "columns", "gallery.layout": "featured", "design.calendar": "strip", "design.paper": true, "design.accounts": "accordion", "effects.particles": "snow", "frame.style": "auto",
+      "order": ["summary", "greeting", "calendar", "gallery", "rsvp", "location", "accounts", "guestbook", "share"] } },
   playlist: { label: "플레이리스트", desc: "LP 인트로 · 리본 · 음악 플레이어",
     set: { "theme.palette": "terracotta", "theme.scriptFont": "alexbrush", "theme.displayFont": "playfair", "theme.bodyFont": "nanum", "theme.handFont": "nanumpen", "hero.preset": "record",
-      "design.intro": "record", "design.heading": "ribbon", "design.greeting": "track", "design.parents": "card", "gallery.layout": "player", "design.calendar": "month", "design.paper": false, "design.accounts": "open", "effects.particles": "none", "frame.style": "auto" } },
+      "design.intro": "record", "design.heading": "ribbon", "design.greeting": "track", "design.parents": "card", "gallery.layout": "player", "design.calendar": "month", "design.paper": false, "design.accounts": "open", "effects.particles": "none", "frame.style": "auto",
+      "order": ["summary", "greeting", "gallery", "calendar", "location", "rsvp", "guestbook", "accounts", "share"] } },
   book: { label: "고전 문학 전집", desc: "흰 표지 · 색 띠 · 굵은 제목",
     set: { "theme.palette": "book", "theme.scriptFont": "pinyon", "theme.displayFont": "cormorant", "theme.bodyFont": "notoserif", "hero.preset": "bookcover",
       "design.intro": "none", "design.heading": "bar", "design.greeting": "center", "design.parents": "columns", "gallery.layout": "covers", "design.calendar": "month", "design.paper": false, "design.accounts": "accordion", "effects.particles": "none", "frame.style": "book" } },
@@ -214,7 +224,8 @@ export const THEMES = {
       "order": ["summary", "greeting", "toon", "gallery", "calendar", "location", "accounts", "rsvp", "snap", "guestbook", "share"] } },
   mono: { label: "모노 에디토리얼", desc: "흑백 · 큰 영문 타이포",
     set: { "theme.palette": "mono", "theme.scriptFont": "mrssaint", "theme.displayFont": "bodoni", "theme.bodyFont": "notoserif", "hero.preset": "editorial",
-      "design.intro": "none", "design.heading": "classic", "design.greeting": "center", "design.parents": "columns", "gallery.layout": "grid", "design.calendar": "month", "design.paper": false, "design.accounts": "open", "effects.particles": "none", "frame.style": "auto" } }
+      "design.intro": "none", "design.heading": "classic", "design.greeting": "center", "design.parents": "columns", "gallery.layout": "grid", "design.calendar": "month", "design.paper": false, "design.accounts": "open", "effects.particles": "none", "frame.style": "auto",
+      "order": ["summary", "gallery", "greeting", "calendar", "location", "accounts", "rsvp", "share"] } }
 };
 
 // ---------- 유틸 ----------
@@ -299,6 +310,68 @@ export function frameOf(c) {
   const s = (c.frame && c.frame.style) || "auto";
   if (s !== "auto") return s === "none" ? "" : s;
   return ({ bookcover: "book", record: "record", magazine: "magazine", editorial: "magazine", paperplane: "toon" })[c.hero && c.hero.preset] || "";
+}
+
+
+// ---------- 테마 팩 (내장 테마·가져온 테마 공통 형식) ----------
+// { ilkwTheme: 1, id, label, desc, set: { "경로": 값 }, css: "추가 CSS", assets: { "images/themes/id/파일.svg": "내용 또는 data URI" } }
+export const THEME_ROOTS = ["theme", "design", "hero", "gallery", "effects", "frame", "sections", "order", "titles", "toon", "calendar", "snap", "closing", "motion"];
+export const THEME_DENY = ["hero.image", "hero.images", "gallery.images", "snap.images"];
+export function sanitizeCss(css) {
+  let s = String(css || "").slice(0, 80000);
+  s = s.replace(/<\/?style[^>]*>/gi, "").replace(/@import[^;]*;?/gi, "").replace(/expression\s*\(/gi, "x(").replace(/javascript:/gi, "").replace(/behavior\s*:/gi, "x:");
+  s = s.replace(/url\(\s*(['"]?)([^)'"]*)\1\s*\)/gi, (m, q, u) => { u = u.trim(); return /^data:image\/(png|jpe?g|webp|gif|svg\+xml)/i.test(u) || (!/^[a-z][a-z0-9+.-]*:/i.test(u) && !u.includes("..")) ? m : "none"; });
+  return s;
+}
+export function validateThemePack(obj) {
+  const errors = [], warn = [];
+  if (!isObj(obj)) return { ok: false, errors: ["JSON 객체가 아닙니다"], warn };
+  if (obj.ilkwTheme !== 1) errors.push('"ilkwTheme": 1 이 없습니다 (테마 파일 형식이 아님)');
+  const label = String(obj.label || "").trim(); if (!label) errors.push("label(테마 이름)이 없습니다");
+  const id = String(obj.id || "").trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 32);
+  if (!id) errors.push("id(영문 소문자·숫자·-)가 없습니다");
+  const set = {}; if (obj.set != null && !isObj(obj.set)) errors.push("set 은 { \"경로\": 값 } 형태여야 합니다");
+  Object.entries(isObj(obj.set) ? obj.set : {}).forEach(([p, v]) => {
+    const root = p.split(".")[0];
+    if (!/^[A-Za-z0-9_.]+$/.test(p) || p.includes("__")) { warn.push("건너뜀: " + p + " (경로 형식)"); return; }
+    if (!THEME_ROOTS.includes(root)) { warn.push("건너뜀: " + p + " (테마가 바꿀 수 없는 항목)"); return; }
+    if (THEME_DENY.includes(p)) { warn.push("건너뜀: " + p + " (사진은 테마가 바꾸지 않음)"); return; }
+    if (typeof v === "function" || v === undefined) return;
+    set[p] = v;
+  });
+  const css = typeof obj.css === "string" ? obj.css : ""; if (css.length > 80000) errors.push("css 가 너무 깁니다 (80KB 이하)");
+  const assets = {}; let n = 0;
+  if (obj.assets != null) { if (!isObj(obj.assets)) errors.push("assets 는 { \"경로\": 내용 } 형태여야 합니다"); else Object.entries(obj.assets).forEach(([p, v]) => {
+    if (!/^images\/themes\/[a-z0-9_-]+\/[A-Za-z0-9_.-]+\.(svg|png|jpe?g|webp|gif)$/i.test(p) || p.includes("..")) { warn.push("건너뜀: 이미지 경로 " + p + " (images/themes/<id>/파일명 만 가능)"); return; }
+    if (typeof v !== "string" || v.length > 600000) { warn.push("건너뜀: " + p + " (내용이 없거나 너무 큼)"); return; }
+    if (++n > 12) { warn.push("건너뜀: " + p + " (이미지는 12개까지)"); return; }
+    assets[p] = v;
+  }); }
+  if (JSON.stringify(obj).length > 2500000) errors.push("파일이 너무 큽니다");
+  return { ok: !errors.length, errors, warn, pack: { ilkwTheme: 1, id, label, desc: String(obj.desc || "").slice(0, 120), set, css: sanitizeCss(css), assets } };
+}
+// 테마 적용: 이전 테마의 구성(섹션 순서·제목·만화 컷)을 먼저 되돌리고 이 테마의 값을 덮어씀. 글·사진·계좌는 건드리지 않음.
+export function applyThemePack(cfg, pack) {
+  const g = cfg.titles && cfg.titles.guestbook;
+  cfg.titles = g ? { guestbook: g } : {};
+  cfg.order = [...DEFAULT_CONFIG.order];
+  if (!cfg.sections) cfg.sections = {};
+  cfg.sections.toon = false;
+  // 순서(order)가 있는 테마는 그 목록에 없는 섹션을 끄고, 없는 테마는 기본 섹션을 모두 켬 (스냅·만화 컷은 따로 켤 때만)
+  const ord = pack.set && Array.isArray(pack.set.order) ? pack.set.order : null;
+  if (ord) SECTION_IDS.forEach((id) => { if (id === "closing" || id === "toon") return; cfg.sections[id] = ord.includes(id) ? (id === "snap" ? cfg.sections.snap !== false && !!cfg.sections.snap : true) : false; });
+  else DEFAULT_CONFIG.order.forEach((id) => { if (id !== "snap" && id !== "toon") cfg.sections[id] = true; });
+  if (!cfg.frame) cfg.frame = {};
+  cfg.frame.style = "auto";
+  Object.entries(pack.set || {}).forEach(([p, v]) => setPath(cfg, p, JSON.parse(JSON.stringify(v))));
+  cfg.themeCss = sanitizeCss(pack.css || "");
+  cfg.activeTheme = pack.id || "";
+}
+// 테마 카드에 보여줄 구성 요약
+export function themeCompose(t) {
+  const s = t.set || {}, order = (s.order || DEFAULT_CONFIG.order).filter((id) => id !== "toon" || s["sections.toon"]);
+  const fr = s["frame.style"] || "auto", fl = (FRAME_STYLES.find((x) => x[0] === fr) || [])[1] || "";
+  return { n: order.length, preset: PRESETS[s["hero.preset"]] || "", frame: fr === "auto" || fr === "none" ? "" : String(fl).split(" (")[0], intro: s["design.intro"] && s["design.intro"] !== "none" ? s["design.intro"] : "" };
 }
 
 // ---------- 글자별 글꼴·크기 ----------

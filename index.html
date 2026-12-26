@@ -825,7 +825,7 @@
   </script>
 
   <script type="module">
-    import { FIREBASE_CONFIG, SDK, KAKAO_JS_KEY, DEFAULT_CONFIG, FONTS, merge, fetchSavedConfig, fontHrefs, resolvePalette, fullOrder, textStyleCss, frameOf } from './common.js?v=8';
+    import { FIREBASE_CONFIG, SDK, KAKAO_JS_KEY, DEFAULT_CONFIG, FONTS, merge, fetchSavedConfig, fontHrefs, resolvePalette, fullOrder, textStyleCss, frameOf, sanitizeCss } from './common.js?v=9';
 
     const $ = (id) => document.getElementById(id);
     const PREVIEW = new URLSearchParams(location.search).has('preview');
@@ -1535,6 +1535,8 @@
       cfg = c;
       const S = c.sections, w = when(c.wedding);
       applyTheme(c);
+      document.body.dataset.theme = c.activeTheme || '';
+      { let st = document.getElementById('theme-css'); if (!st) { st = document.createElement('style'); st.id = 'theme-css'; document.head.appendChild(st); } st.textContent = sanitizeCss(c.themeCss || ''); }
       document.title = c.couple.groom.name + ' ♥ ' + c.couple.bride.name + ' 결혼합니다';
       Object.keys(GAL).forEach((k) => delete GAL[k]);
 
