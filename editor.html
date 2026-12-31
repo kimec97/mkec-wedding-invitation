@@ -231,7 +231,7 @@
   <div class="toast" id="toast"></div>
 
   <script type="module">
-    import { FIREBASE_CONFIG, ADMIN_EMAILS, SDK, DEFAULT_CONFIG, FONTS, PALETTES, PRESETS, DESIGN_OPTIONS, THEMES, merge, getPath, setPath, fetchSavedConfig, resolvePalette, deriveColors, fullOrder, SECTION_LABELS, TEXT_ROLES, HERO_TEXT, FONT_CHOICES, FRAME_STYLES, frameOf, applyThemePack, validateThemePack, themeCompose } from './common.js?v=9';
+    import { FIREBASE_CONFIG, ADMIN_EMAILS, SDK, DEFAULT_CONFIG, FONTS, PALETTES, PRESETS, DESIGN_OPTIONS, THEMES, merge, getPath, setPath, fetchSavedConfig, resolvePalette, deriveColors, fullOrder, SECTION_LABELS, TEXT_ROLES, HERO_TEXT, FONT_CHOICES, FRAME_STYLES, frameOf, applyThemePack, validateThemePack, themeCompose } from './common.js?v=10';
 
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -386,6 +386,38 @@
         X((b) => { b.innerHTML = '<p class="lbl" style="margin-top:6px">섹션 제목 문구 (비우면 기본 문구)</p>'; }),
         ...[['calendar', '달력', 'Wedding Day', ''], ['location', '오시는 길', 'Location', '오시는 길'], ['accounts', '마음 전하실 곳', 'With Heart', '마음 전하실 곳'], ['rsvp', '참석 의사', 'R.S.V.P', '참석 의사 전달'], ['snap', '스냅 공유', 'Snap Sharing', ''], ['toon', '만화 컷', 'Our Story', '우리의 이야기'], ['guestbook', '방명록', 'Guestbook', '축하 메시지'], ['share', '공유 버튼', 'Share', '']]
           .map(([id, n, en, ko]) => ROW(T(`titles.${id}.en`, n + ' · 영문', { hint: '기본 ' + en }), T(`titles.${id}.ko`, n + ' · 한글', { hint: '기본 ' + (ko || '없음') })))] },
+      { id: 'program', title: '식순', sub: '지그재그 식순표', go: 'sec-program', fields: [
+        X((b) => { b.innerHTML = '<p class="hint">보이게 하려면 \'섹션 순서·추가\'에서 <b>식순</b>을 켜 주세요. 줄마다 <b>시간|제목|설명(선택)</b> 형식이고, 1번은 왼쪽, 2번은 오른쪽으로 번갈아 놓입니다. 아래 예시는 바꿔서 쓰세요.</p>'; }),
+        T('program.title', '섹션 제목'), TA('program.intro', '안내 문구 (선택)', { rows: 2 }),
+        TA('program.lines', '식순 (한 줄에 하나: 시간|제목|설명)', { rows: 8 })] },
+      { id: 'ink', title: '잉크 드로잉 (그림 자리)', sub: '직접 그린 그림 넣는 칸', go: 'top', fields: [
+        X((b) => { b.innerHTML = '<p class="hint">직접 그린 그림을 끼워 넣는 틀입니다. 그림을 올리기 전에는 <b>미리보기에서만</b> 점선 자리가 보이고, 실제 청첩장에는 보이지 않습니다. 모든 칸은 비워 둬도 됩니다. <b>투명 배경이 필요한 칸은 PNG로</b> 올려 주세요(크롭 없이 그대로 올라갑니다). 테마 카드에서 <b>잉크 와인</b>을 고르면 이 기능이 켜집니다.</p>'; }),
+        C('ink.on', '잉크 드로잉 틀 사용'),
+        H('1. 표지'),
+        X((b) => imgField(b, 'ink.cover', '표지 그림 (와인잔 등 · 글이 들어갈 빈 공간을 남겨 주세요)', '2/3', 'ink-', true)),
+        S('ink.coverRatio', '표지 비율', [['2/3', '세로 2:3'], ['3/4', '세로 3:4'], ['4/5', '세로 4:5'], ['9/16', '세로 9:16']]),
+        TA('ink.coverText', '표지에 들어갈 초대 글 (비우면 인사말을 씀)', { rows: 5 }),
+        ROW(R('ink.coverTop', '글 위치 (위에서)', 0, 90, '%'), R('ink.coverW', '글 폭', 30, 95, '%')), R('ink.coverSize', '글자 크기', 9, 30, 'px'),
+        H('2. 식순 (테이블 그림)'),
+        X((b) => imgField(b, 'ink.table', '식순 테이블 그림 (세로로 긴 그림 · 양옆이 비어 있으면 좋아요)', '1/2', 'ink-', true)),
+        H('3. 초대합니다 (커플 아이콘 6개)'),
+        X((b) => imageList(b, 'ink.icons', '1/1')),
+        H('4. 갤러리 (사진 위 글귀)'),
+        X((b) => { b.innerHTML = '<p class="hint">\'내용 → 갤러리\'에서 배치를 <b>사진 위 글귀 + 사진 목록 (잉크)</b>로 고르면 됩니다. 한 줄이 사진 한 장에 해당합니다 (첫 줄 = 첫 사진).</p>'; }),
+        TA('ink.galNotes', '사진 위에 쓸 글귀 (한 줄에 하나)', { rows: 4 }),
+        H('5. 달력 낙서'),
+        X((b) => imgField(b, 'ink.calArt', '달력 위에 겹칠 낙서 그림 (배경 투명 PNG)', '3/4', 'ink-', true)),
+        TA('ink.calNotes', '날짜별 짧은 메모 (한 줄에 하나: 날짜|메모)', { rows: 3, hint: '예: 30|우리 결혼식!' }),
+        H('6. 지도'),
+        X((b) => imgField(b, 'ink.map', '드로잉 지도 그림 (눌러서 네이버 지도로 이동)', '16/10', 'ink-', true)),
+        H('7. 마음 전하실 곳 (테두리)'),
+        X((b) => imgField(b, 'ink.accFrame', '계좌 테두리 그림 (가운데가 비어 있고 투명 PNG · 비우면 기본 물결 테두리)', '3/4', 'ink-', true)),
+        H('8. 하객 사진 업로드 (종이)'),
+        X((b) => imgField(b, 'ink.snapPaper', '종이 그림 (비우면 기본 종이 + 테이프)', '4/5', 'ink-', true)),
+        T('ink.snapBg', '배경색 (예: #6d1424)'),
+        X((b) => { b.innerHTML = '<p class="hint">\'내용 → 스냅 공유\'에 구글 드라이브 링크를 넣으면 종이를 누를 때 그리로 이동합니다. 사진은 종이 그림 안쪽에 직접 그려 넣거나, 스냅 사진 1장을 올리면 종이 위에 놓입니다.</p>'; }),
+        H('9. 방명록 (틀 그림)'),
+        X((b) => imgField(b, 'ink.gbFrame', '방명록 틀 그림 (가운데가 비어 있는 그림 · 안쪽에 방명록이 들어갑니다)', '3/4', 'ink-', true))] },
       { id: 'greeting', title: '인사말', go: 'sec-greeting', fields: [
         ROW(T('greeting.label', '영문 라벨'), T('greeting.title', '제목')), TA('greeting.message', '인사말'),
         ROW(T('greeting.trackTitle', '트랙 제목', { hint: '가사형' }), T('greeting.photoText', '사진 위 손글씨', { hint: '가사형' }))] },
@@ -474,7 +506,7 @@
       ['effects', '5 효과', '음악·움직임', '배경음악과 떨어지는 효과, 나타나는 속도를 정해요.'],
       ['manage', '6 관리', '백업·초기화', '백업과 초기화는 여기에 있어요. 다 끝났으면 위의 저장하기를 눌러 주세요.']
     ];
-    const GROUP_CAT = { github: 'start', basic: 'start', hero: 'start', design: 'design', theme: 'design', type: 'design', frame: 'compose', order: 'compose',
+    const GROUP_CAT = { github: 'start', basic: 'start', hero: 'start', design: 'design', theme: 'design', type: 'design', frame: 'compose', order: 'compose', ink: 'compose', program: 'content',
       greeting: 'content', gallery: 'content', calendar: 'content', location: 'content', accounts: 'content', rsvp: 'content', toon: 'content', snap: 'content', closing: 'content', gbook: 'content', effects: 'effects', backup: 'manage' };
     const lsGet = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } };
     const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
@@ -522,6 +554,7 @@
       Object.entries(DESIGN_OPTIONS).forEach(([k, arr]) => L.push(`${k === 'gallery' ? 'gallery.layout' : 'design.' + k} = ${arr.map(([v, l]) => `${v}(${l})`).join(', ')}`));
       L.push('design.paper = true/false (달력 종이 배경)', 'effects.particles = none, petals, snow, hearts, sparkle', 'effects.amount = low, mid, high', 'effects.speed = slow, normal', 'effects.reveal = true/false');
       L.push(`sections.<id> = true/false (id: ${Object.keys(SECTION_LABELS).map((k) => k + '=' + SECTION_LABELS[k]).join(', ')})`, 'order = 섹션 id 배열 (보여 줄 순서)', 'titles.<id> = { "en": "영문 제목", "ko": "한글 제목" }');
+      L.push('ink = { on, cover, table, icons[], galNotes, calArt, calNotes, map, accFrame, snapPaper, snapBg, gbFrame } (잉크 드로잉 그림 자리. 이미지 경로는 비워 두거나 assets 파일 경로. hero.preset=inkcover, gallery.layout=inkphoto 와 함께 사용)', 'program = { title, lines: "시간|제목|설명" 줄바꿈 구분 } (sections.program 을 켜야 보임)');
       L.push('toon = { title, fps(2~8), boil(true/false), caps: [3개 문장] }  (색종이 비행기 만화 컷 섹션. sections.toon 과 hero.preset=paperplane 과 함께 사용)');
       return L.join('\n');
     }
@@ -866,12 +899,13 @@ ${optionLists()}
     })();
 
     // ---- 사진 올리기 (GitHub 연결 시 바로 업로드, 아니면 내려받기) ----
-    async function uploadFiles(files, prefix, msg) {
+    async function uploadFiles(files, prefix, msg, keep) {
       const out = [];
       for (const [i, f] of files.entries()) {
         msg.textContent = `사진 줄이는 중 (${i + 1}/${files.length})`;
-        const blob = await shrink(f, 1600, .82);
-        const name = prefix + cleanName(f.name, 'photo') + '-' + stamp() + i + '.jpg';
+        const png = keep && /png|webp|gif/.test(f.type), svg = keep && /svg/.test(f.type);
+        const blob = svg ? f : await shrink(f, keep ? 2000 : 1600, .82, png);
+        const name = prefix + cleanName(f.name, 'photo') + '-' + stamp() + i + (svg ? '.svg' : png ? '.png' : '.jpg');
         const path = 'images/' + name;
         overrides[path] = URL.createObjectURL(blob);
         out.push({ name, blob, path });
@@ -890,20 +924,21 @@ ${optionLists()}
     }
 
     // 사진 한 장 입력 칸: 미리보기 + 경로 + 올리기 + 크롭
-    function imgField(box, path, label, ratio, prefix) {
+    function imgField(box, path, label, ratio, prefix, keep) {
       const draw = () => {
         const p = getPath(cfg, path) || '';
         box.innerHTML = `<span class="lbl">${esc(label)}</span>
           <div class="imgf" style="--r:${esc(ratio)}"><div class="th" title="눌러서 크롭">${p ? thumbImg(p) : ''}</div>
             <div class="col"><input class="in" list="dl-images" placeholder="images/파일명.jpg" value="${esc(p)}">
-              <div class="btns"><label class="b sm">사진 올리기<input type="file" accept="image/*" hidden></label><button type="button" class="b sm" data-a="crop">✂ 크롭·위치</button></div><p class="mm"></p></div></div>`;
+              <div class="btns"><label class="b sm">${keep ? '그림 올리기 (PNG 투명 유지)' : '사진 올리기'}<input type="file" accept="image/*" hidden></label>${keep ? '<button type="button" class="b sm" data-a="clr">비우기</button>' : '<button type="button" class="b sm" data-a="crop">✂ 크롭·위치</button>'}</div><p class="mm"></p></div></div>`;
         const inp = box.querySelector('input.in'), msg = box.querySelector('.mm');
         inp.onchange = () => { setPath(cfg, path, inp.value.trim()); changed(); draw(); };
         const crop = () => openCrop(getPath(cfg, path), ratio, draw);
-        box.querySelector('[data-a=crop]').onclick = crop; box.querySelector('.th').onclick = crop;
+        if (keep) { box.querySelector('[data-a=clr]').onclick = () => { setPath(cfg, path, ''); changed(); draw(); }; }
+        else { box.querySelector('[data-a=crop]').onclick = crop; box.querySelector('.th').onclick = crop; }
         box.querySelector('input[type=file]').onchange = async (e) => {
           const f = [...e.target.files]; if (!f.length) return;
-          const paths = await uploadFiles([f[0]], prefix || '', msg);
+          const paths = await uploadFiles([f[0]], prefix || '', msg, keep);
           setPath(cfg, path, paths[0]); changed(); draw(); e.target.value = '';
         };
       };
@@ -965,13 +1000,13 @@ ${optionLists()}
       };
     }
 
-    function shrink(file, max, q) {
+    function shrink(file, max, q, png) {
       return new Promise((res, rej) => {
         const img = new Image(); img.onload = () => {
           const s = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
           c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
           c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(img.src);
-          c.toBlob((b) => b ? res(b) : rej(new Error('변환 실패')), 'image/jpeg', q);
+          c.toBlob((b) => b ? res(b) : rej(new Error('변환 실패')), png ? 'image/png' : 'image/jpeg', png ? undefined : q);
         }; img.onerror = rej; img.src = URL.createObjectURL(file);
       });
     }

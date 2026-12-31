@@ -25,7 +25,7 @@ export const DEFAULT_CONFIG = {
   theme: { palette: "ivory", scriptFont: "pinyon", displayFont: "cormorant", bodyFont: "gowun", handFont: "gaegu",
     custom: { bg: "#faf6f0", surface: "#ffffff", text: "#2f2a26", muted: "#8a8179", accent: "#b07a5a", line: "#e8dfd3", page: "#efe8de", paper: "#f4e3d7", auto: true } },
   // 섹션 순서 (메인 화면은 항상 맨 위, 마무리는 항상 맨 아래). 빠진 항목은 자동으로 뒤에 붙습니다
-  order: ["summary", "greeting", "gallery", "calendar", "location", "accounts", "rsvp", "snap", "toon", "guestbook", "share"],
+  order: ["program", "summary", "greeting", "gallery", "calendar", "location", "accounts", "rsvp", "snap", "toon", "guestbook", "share"],
   // 편집기에서 추가한 섹션: { id, type: text|photo|quote|photos|link, show, ... }
   custom: [],
   // 사진별 크롭: { "images/a.jpg": { x: 50, y: 40, z: 1 } }  x,y = 보여줄 중심(%), z = 확대 배율
@@ -89,6 +89,10 @@ export const DEFAULT_CONFIG = {
   },
   calendar: { countdown: true },
   toon: { title: "우리의 이야기", fps: 4, boil: true, cut1: false, caps: ["하늘을 날던 두 사람은\n작은 비행기를 타고 이곳에 내려앉았어요.", "손을 꼭 잡고\n숲으로 걸어 들어갑니다.", "숲속 친구들이 모두 모여\n두 사람의 약속을 지켜봅니다."] },
+  // 잉크 드로잉 테마: 그림을 넣는 자리(슬롯). 비워 두면 미리보기에서만 점선 자리표시가 보입니다
+  ink: { on: false, cover: "", coverRatio: "2/3", coverText: "", coverTop: 20, coverW: 62, coverSize: 15,
+    table: "", tableRatio: "1/2", icons: [], galNotes: "", calArt: "", calNotes: "", map: "", accFrame: "", snapPaper: "", snapBg: "#6d1424", gbFrame: "" },
+  program: { title: "식순", intro: "", lines: "14:00|하객 맞이|\n14:30|신랑 입장|\n14:35|신부 입장|\n14:40|혼인 서약|\n14:50|축가|\n15:00|행진|\n15:10|식사 · 사진 촬영|" },
   snap: { images: [], ratio: "3/4", title: "우리의 스냅", message: "예식 당일, 여러분의 시선으로 담은\n저희의 행복한 순간을 공유해 주세요.", url: "" },
   location: {
     mapQuery: "",          // 지도 앱 검색어 (비우면 예식장 이름 → 주소 순)
@@ -111,7 +115,7 @@ export const DEFAULT_CONFIG = {
   },
   effects: { reveal: true, speed: "slow", particles: "petals", amount: "mid" },
   bgm: { enabled: false, src: "music/bgm.mp3", volume: 40 },
-  sections: { summary: true, greeting: true, gallery: true, calendar: true, location: true, accounts: true, rsvp: true, snap: false, toon: false, guestbook: true, share: true, closing: true },
+  sections: { program: false, summary: true, greeting: true, gallery: true, calendar: true, location: true, accounts: true, rsvp: true, snap: false, toon: false, guestbook: true, share: true, closing: true },
   // 테마별 전체 구성: 맨 앞 '목차', 맨 뒤 '뒷표지'. style auto = 메인 디자인에 맞춰 자동 (북커버→책, LP→LP바, 매거진·에디토리얼→매거진)
   frame: { style: "auto", toc: true, back: true, story: true, chapters: "", nums: true, nos: {}, recFrom: "guestbook", recTitle: "", recNext: true, recNextText: "", series: "", no: "", title: "", sub: "", badge: "", tagline: "", blurb: "", quotes: "", price: "", tags: "" },
   closing: { script: "Thank you", message: "저희의 시작을 함께해 주셔서 감사합니다." }
@@ -163,6 +167,7 @@ export const PALETTES = {
   book: { label: "북커버 그린", dark: false, bg: "#ffffff", surface: "#f7f5f0", text: "#1a1a1a", muted: "#777777", accent: "#1f6f57", line: "#e6e3dc", page: "#e8e6e1", paper: "#eeeae2" },
   lpbar: { label: "LP 바 (앰버)", dark: true, bg: "#16110d", surface: "#211912", text: "#efe3d0", muted: "#a8957c", accent: "#d9a25b", line: "#3a2c20", page: "#0b0806", paper: "#2a1f16" },
   magazine: { label: "매거진 레드", dark: false, bg: "#ffffff", surface: "#f4f2ef", text: "#111111", muted: "#7a7a7a", accent: "#c8102e", line: "#e2e2e2", page: "#e9e7e3", paper: "#f4f2ef" },
+  inkwine: { label: "잉크 와인 (크림·와인레드)", dark: false, bg: "#f1eee3", surface: "#f7f4ea", text: "#1d1b1a", muted: "#6d655d", accent: "#7a1f2b", line: "#d9d2c0", page: "#e6e1d2", paper: "#f7f4ea" },
   toon: { label: "색종이 하늘 (하늘·크림)", dark: false, bg: "#fbf3df", surface: "#fff8e8", text: "#2b2a33", muted: "#7c7a86", accent: "#ef6f5a", line: "#e8dcc0", page: "#efe3c8", paper: "#fff8e8" },
   midnight: { label: "미드나잇", dark: true, bg: "#121726", surface: "#1a2033", text: "#e9e6de", muted: "#9aa0b0", accent: "#c9a96b", line: "#2a3147", page: "#0a0d16" }
 };
@@ -176,7 +181,8 @@ export const PRESETS = {
   invite: "초대장 (필기체+2열)",
   record: "LP 레코드",
   bookcover: "북커버 (고전 문학 스타일)",
-  paperplane: "색종이 비행기 (만화 컷)"
+  paperplane: "색종이 비행기 (만화 컷)",
+  inkcover: "잉크 표지 (그림 + 초대 글)"
 };
 
 export const DESIGN_OPTIONS = {
@@ -186,13 +192,20 @@ export const DESIGN_OPTIONS = {
   parents: [["inline", "한 줄"], ["card", "액자 카드"], ["columns", "신랑 / 신부 2열"]],
   gallery: [["slider", "넘기는 슬라이드"], ["grid", "3×3 격자 (9장 + 더보기)"], ["grid2", "2열 큰 격자"], ["masonry", "벽돌형 (2열, 높이 제각각)"],
     ["mosaic", "모자이크 (큰 사진 + 작은 사진)"], ["featured", "큰 사진 + 격자"], ["album", "앨범 (페이지 넘기기)"], ["polaroid", "폴라로이드"],
-    ["film", "필름 스트립"], ["player", "음악 플레이어"], ["covers", "북커버 모음"]],
+    ["film", "필름 스트립"], ["inkphoto", "사진 위 글귀 + 사진 목록 (잉크)"], ["player", "음악 플레이어"], ["covers", "북커버 모음"]],
   calendar: [["month", "한 달 달력"], ["strip", "3일 띠 + 하트"]],
   accounts: [["accordion", "접기 / 펼치기"], ["open", "모두 펼침"]]
 };
 
 // 한 번에 고르는 테마 묶음 (고른 뒤 섹션별로 바꿀 수 있음)
 export const THEMES = {
+  inkwine: { label: "잉크 와인 (직접 그린 그림)", desc: "크림 종이 · 잉크 선 · 와인레드 · 그림 자리 9곳 (표지·식순·아이콘·갤러리·달력·지도·계좌·사진·방명록)",
+    set: { "theme.palette": "inkwine", "theme.scriptFont": "pinyon", "theme.displayFont": "cormorant", "theme.bodyFont": "gowun", "theme.handFont": "gaegu", "hero.preset": "inkcover",
+      "design.intro": "none", "design.heading": "hand", "design.greeting": "center", "design.parents": "inline", "gallery.layout": "inkphoto", "design.calendar": "month", "design.paper": false, "design.accounts": "open",
+      "effects.particles": "none", "frame.style": "none", "ink.on": true, "sections.snap": true,
+      "titles.greeting": { en: "Invitation", ko: "초대합니다" }, "titles.gallery": { en: "Gallery", ko: "우리의 사진" }, "titles.calendar": { en: "The day", ko: "결혼식 날" }, "titles.location": { en: "Map", ko: "오시는 길" },
+      "titles.accounts": { en: "With heart", ko: "마음 전하실 곳" }, "titles.snap": { en: "Your photos", ko: "여러분의 사진" }, "titles.program": { en: "Program", ko: "식순" },
+      "order": ["program", "summary", "greeting", "gallery", "calendar", "location", "accounts", "snap", "rsvp", "guestbook", "share"] } },
   basic: { label: "기본 (처음부터)", desc: "군더더기 없는 시작점 · 섹션을 하나씩 켜며 만들기",
     set: { "theme.palette": "ivory", "theme.scriptFont": "pinyon", "theme.displayFont": "cormorant", "theme.bodyFont": "gowun", "hero.preset": "script",
       "design.intro": "none", "design.heading": "classic", "design.greeting": "center", "design.parents": "inline", "gallery.layout": "grid", "design.calendar": "month", "design.paper": false, "design.accounts": "accordion", "effects.particles": "none", "frame.style": "none",
@@ -277,7 +290,7 @@ export function resolvePalette(theme) {
 
 // ---------- 섹션 ----------
 // 순서를 바꿀 수 있는 기본 섹션 (메인 화면은 맨 위, 마무리는 맨 아래 고정)
-export const SECTION_LABELS = { summary: "날짜 요약", greeting: "인사말", gallery: "갤러리", calendar: "달력", location: "오시는 길", accounts: "마음 전하실 곳", rsvp: "참석 의사", snap: "스냅 공유", toon: "만화 컷", guestbook: "방명록", share: "공유 버튼" };
+export const SECTION_LABELS = { program: "식순", summary: "날짜 요약", greeting: "인사말", gallery: "갤러리", calendar: "달력", location: "오시는 길", accounts: "마음 전하실 곳", rsvp: "참석 의사", snap: "스냅 공유", toon: "만화 컷", guestbook: "방명록", share: "공유 버튼" };
 export const SECTION_IDS = Object.keys(SECTION_LABELS);
 // 저장된 순서를 정리: 모르는 항목은 빼고, 빠진 섹션은 뒤에 붙임
 export function fullOrder(c) {
@@ -315,7 +328,7 @@ export function frameOf(c) {
 
 // ---------- 테마 팩 (내장 테마·가져온 테마 공통 형식) ----------
 // { ilkwTheme: 1, id, label, desc, set: { "경로": 값 }, css: "추가 CSS", assets: { "images/themes/id/파일.svg": "내용 또는 data URI" } }
-export const THEME_ROOTS = ["theme", "design", "hero", "gallery", "effects", "frame", "sections", "order", "titles", "toon", "calendar", "snap", "closing", "motion"];
+export const THEME_ROOTS = ["theme", "design", "hero", "gallery", "effects", "frame", "sections", "order", "titles", "toon", "calendar", "snap", "closing", "motion", "ink", "program"];
 export const THEME_DENY = ["hero.image", "hero.images", "gallery.images", "snap.images"];
 export function sanitizeCss(css) {
   let s = String(css || "").slice(0, 80000);
@@ -357,10 +370,11 @@ export function applyThemePack(cfg, pack) {
   cfg.order = [...DEFAULT_CONFIG.order];
   if (!cfg.sections) cfg.sections = {};
   cfg.sections.toon = false;
+  if (cfg.ink) cfg.ink.on = false;
   // 순서(order)가 있는 테마는 그 목록에 없는 섹션을 끄고, 없는 테마는 기본 섹션을 모두 켬 (스냅·만화 컷은 따로 켤 때만)
   const ord = pack.set && Array.isArray(pack.set.order) ? pack.set.order : null;
   if (ord) SECTION_IDS.forEach((id) => { if (id === "closing" || id === "toon") return; cfg.sections[id] = ord.includes(id) ? (id === "snap" ? cfg.sections.snap !== false && !!cfg.sections.snap : true) : false; });
-  else DEFAULT_CONFIG.order.forEach((id) => { if (id !== "snap" && id !== "toon") cfg.sections[id] = true; });
+  else DEFAULT_CONFIG.order.forEach((id) => { if (id !== "snap" && id !== "toon" && id !== "program") cfg.sections[id] = true; });
   if (!cfg.frame) cfg.frame = {};
   cfg.frame.style = "auto";
   Object.entries(pack.set || {}).forEach(([p, v]) => setPath(cfg, p, JSON.parse(JSON.stringify(v))));
@@ -389,6 +403,7 @@ export const HERO_TEXT = {
   record: { heroTitle: ".p-record .rt", heroNames: ".p-record .label", heroSub: ".p-record .rvn", heroDate: ".p-record .rd" },
   magazine: { heroTitle: ".m-mast", heroNames: ".m-big", heroSub: ".m-small, .m-issue", heroDate: ".m-foot" },
   paperplane: { heroTitle: ".pp-title", heroNames: ".pp-names", heroSub: ".pp-sub", heroDate: ".pp-date" },
+  inkcover: { heroTitle: ".ik-names", heroNames: ".ik-names", heroSub: ".ik-date", heroDate: ".ik-date" },
   bookcover: { heroTitle: ".bk-title", heroNames: ".bk-meta, .bk-foot", heroSub: ".bk-sub", heroDate: ".bk-by" }
 };
 const OTHER_TEXT = { secEn: ".sec-en, .h-bar .bk-s", secKo: ".sec-ko, .h-bar .bk-t", body: "#app > section.sec" };

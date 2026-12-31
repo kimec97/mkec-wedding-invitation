@@ -458,6 +458,88 @@
     .fr-toon .tk-next { display: inline-block; margin-top: 28px; padding: 6px 18px; background: var(--ink); color: #fff; font-family: var(--f-hand); font-size: calc(15px * var(--ts, 1)); transform: rotate(-1.5deg); }
     .fr-toon .tk-foot { margin-top: 24px; font-size: calc(12px * var(--ts, 1)); color: var(--muted); line-height: 1.8; }
     @media (prefers-reduced-motion: reduce) { .tn-no b, .tn-mini, .fr-toon .tk-ko { animation: none !important; } body[data-frame="toon"] .rv { transition-timing-function: ease; } }
+    /* ===== 잉크 드로잉 (그림 자리 틀) ===== */
+    body[data-ink="1"] { --ink: var(--text); }
+    .ink-slot { position: relative; display: block; line-height: 0; }
+    .ink-slot img { display: block; width: 100%; height: auto; }
+    .ink-ph { border: 2px dashed var(--accent); border-radius: 14px; background: repeating-linear-gradient(45deg, transparent 0 11px, rgba(122,31,43,.06) 11px 22px); color: var(--accent); display: grid; place-items: center; text-align: center; aspect-ratio: var(--ph-r, 1/1); width: 100%; font: 600 13px/1.5 var(--f-hand); padding: 10px; line-height: 1.5; }
+    .ink-ph small { display: block; opacity: .75; font-weight: 400; font-size: 11px; }
+    /* 표지 */
+    .hero.p-ink { background: var(--bg); color: var(--text); padding: 0; }
+    .p-ink .ik-art { position: relative; width: 100%; aspect-ratio: var(--ik-r, 2/3); }
+    .p-ink .ik-art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .p-ink .ik-art > .ink-ph { position: absolute; inset: 14px; width: auto; aspect-ratio: auto; height: auto; }
+    .p-ink .ik-text { position: absolute; left: calc((100% - var(--ik-w, 62%)) / 2); top: var(--ik-top, 20%); width: var(--ik-w, 62%); font-family: var(--f-hand); font-size: calc(var(--ik-fs, 15px) * var(--ts, 1)); line-height: 1.7; text-align: center; color: var(--text); white-space: pre-line; word-break: keep-all; }
+    .p-ink .ik-foot { position: absolute; left: 0; right: 0; bottom: 5%; text-align: center; }
+    .p-ink .ik-names { font-family: var(--f-script); font-size: calc(34px * var(--ts, 1)); font-weight: 400; line-height: 1.2; color: var(--text); }
+    .p-ink .ik-names span { color: var(--accent); margin: 0 .2em; }
+    .p-ink .ik-date { font-family: var(--f-display); font-size: calc(13px * var(--ts, 1)); letter-spacing: .12em; color: var(--muted); margin-top: 8px; line-height: 1.7; }
+    /* 식순 (지그재그) */
+    .ink-prog { position: relative; margin: 34px auto 0; max-width: 420px; padding: 10px 0; }
+    .ink-prog .ip-art { position: absolute; inset: 0; z-index: 0; }
+    .ink-prog .ip-art .ink-slot, .ink-prog .ip-art img { width: 100%; height: 100%; }
+    .ink-prog .ip-art img { object-fit: fill; }
+    .ink-prog .ip-art .ink-ph { height: 100%; aspect-ratio: auto; }
+    .ink-prog ol { list-style: none; position: relative; z-index: 1; padding: 0 6px; }
+    .ink-prog li { width: 41%; padding: 14px 4px; position: relative; }
+    .ink-prog li.l { margin-right: auto; text-align: right; }
+    .ink-prog li.r { margin-left: auto; text-align: left; }
+    .ink-prog li b { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--text); font: 700 12px/1 var(--f-display); background: var(--bg); }
+    .ink-prog li time { display: block; margin-top: 4px; font-family: var(--f-display); font-size: calc(12px * var(--ts, 1)); letter-spacing: .12em; color: var(--accent); }
+    .ink-prog li h3 { font-family: var(--f-hand); font-size: calc(19px * var(--ts, 1)); font-weight: 400; line-height: 1.3; }
+    .ink-prog li p { font-size: calc(12px * var(--ts, 1)); color: var(--muted); line-height: 1.5; }
+    /* 인사말 아래 아이콘 */
+    .ink-icons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 340px; margin: 30px auto 0; }
+    .ink-icons .ink-ph { aspect-ratio: 1/1; font-size: 11px; }
+    /* 갤러리: 사진 위 글귀 + 목록 */
+    .ink-gal .ig-main { position: relative; aspect-ratio: var(--gr, 4/5); background: var(--surface); overflow: hidden; }
+    .ink-gal figure { position: absolute; inset: 0; opacity: 0; transition: opacity .45s; pointer-events: none; }
+    .ink-gal figure.on { opacity: 1; pointer-events: auto; }
+    .ink-gal figure img { width: 100%; height: 100%; object-fit: cover; }
+    .ink-gal .ink-cap { position: absolute; left: 6%; right: 6%; bottom: 6%; font-family: var(--f-hand); font-size: calc(22px * var(--ts, 1)); line-height: 1.35; color: #fff; text-align: left; text-shadow: 0 1px 8px rgba(0,0,0,.55); transform: rotate(-2deg); white-space: pre-line; }
+    .ink-gal .ig-thumbs { display: flex; gap: 6px; margin-top: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .ink-gal .ig-thumbs::-webkit-scrollbar { display: none; }
+    .ink-gal .ig-thumbs button { flex: 0 0 62px; height: 62px; padding: 0; border: 2px solid transparent; background: none; opacity: .55; cursor: pointer; }
+    .ink-gal .ig-thumbs button.on { opacity: 1; border-color: var(--accent); }
+    .ink-gal .ig-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    /* 달력 낙서 */
+    .cal.ink-cal { position: relative; }
+    .ink-calart { position: absolute; inset: -8%; pointer-events: none; z-index: 3; }
+    .ink-calart .ink-slot, .ink-calart img { width: 100%; height: 100%; }
+    .ink-calart img { object-fit: contain; }
+    .ink-calart .ink-ph { height: 100%; aspect-ratio: auto; background: none; opacity: .65; }
+    .cal-grid .day { position: relative; }
+    .cal-grid .day .dn-note { position: absolute; left: 50%; bottom: -5px; transform: translateX(-50%); font: 400 9px/1.1 var(--f-hand); color: var(--accent); white-space: nowrap; font-style: normal; }
+    /* 지도 그림 자리 */
+    .ink-map { margin-top: 22px; }
+    /* 계좌 테두리 */
+    .ink-acc { position: relative; margin: 26px auto 0; max-width: 360px; padding: 46px 34px; }
+    .ink-acc .ia-art { position: absolute; inset: 0; pointer-events: none; }
+    .ink-acc .ia-art img, .ink-acc .ia-art svg { width: 100%; height: 100%; display: block; }
+    .ink-acc .ia-art img { object-fit: fill; }
+    .ink-acc .ia-art svg path { fill: none; stroke: var(--text); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .ink-acc .ia-in { position: relative; z-index: 1; }
+    .ink-acc .acc-open { border: 0; background: none; border-radius: 0; margin-top: 8px; }
+    /* 하객 사진 종이 */
+    section.sec.ink-snap { background: var(--snapbg, #6d1424) !important; color: #f5ecdc; }
+    .ink-snap .sec-head, .ink-snap .sec-head * { color: #f5ecdc !important; }
+    .ink-paper { position: relative; display: block; max-width: 300px; margin: 26px auto 0; color: #2b2622; text-decoration: none; }
+    .ink-paper .ip-art { position: relative; aspect-ratio: 4/5; background: #f1e6d2; box-shadow: 0 8px 22px rgba(0,0,0,.35); border-radius: 3px 5px 4px 2px; }
+    .ink-paper .ip-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+    .ink-paper .ip-art.def::before { content: ''; position: absolute; left: 50%; top: -12px; width: 86px; height: 26px; transform: translateX(-50%) rotate(-3deg); background: rgba(214,196,150,.85); box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+    .ink-paper .ip-art .ink-ph { position: absolute; inset: 10px; width: auto; aspect-ratio: auto; height: auto; background: none; }
+    .ink-paper .ip-in { position: absolute; inset: 14% 12% 12%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; }
+    .ink-paper .ipp-photo { width: 78%; aspect-ratio: var(--sr, 3/4); overflow: hidden; border: 6px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+    .ink-paper .ipp-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ink-paper .snap-msg { margin: 0; font-family: var(--f-hand); font-size: calc(15px * var(--ts, 1)); line-height: 1.5; }
+    .ink-paper .ipp-go { font-family: var(--f-display); font-size: 12px; letter-spacing: .12em; color: var(--accent); border-bottom: 1px solid var(--accent); }
+    /* 방명록 틀 */
+    #sec-guestbook.ink-gb { position: relative; overflow: hidden; padding-left: 12%; padding-right: 12%; }
+    #sec-guestbook.ink-gb > .ink-gbart { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+    #sec-guestbook.ink-gb > .ink-gbart img { width: 100%; height: 100%; object-fit: fill; display: block; }
+    #sec-guestbook.ink-gb > .ink-gbart .ink-ph { height: 100%; aspect-ratio: auto; background: none; border-radius: 0; }
+    #sec-guestbook.ink-gb > :not(.ink-gbart) { position: relative; z-index: 1; }
+    .ink-prog .ip-art .ink-ph, .p-ink .ik-art > .ink-ph, .ink-calart .ink-ph, .ink-paper .ip-art .ink-ph, #sec-guestbook.ink-gb > .ink-gbart .ink-ph, .ink-acc .ia-art .ink-ph { place-items: start center; }
     .rec .label { position: absolute; left: 50%; top: 50%; width: 30%; aspect-ratio: 1; border-radius: 50%; background: var(--accent); transform: translate(-50%, -50%); z-index: 2; display: grid; place-items: center; font-family: var(--f-hand); color: #fff; font-size: calc(13px * var(--ts, 1)); line-height: 1.15; padding: 8px; text-align: center; }
     .rec .label::after { content: ''; position: absolute; width: 9px; height: 9px; border-radius: 50%; background: #f3ede8; left: 50%; top: 50%; transform: translate(-50%, -50%); }
     .rec-btn { width: 54px; height: 54px; border-radius: 50%; background: #fff; color: var(--accent); border: 0; margin: -27px auto 0; position: relative; z-index: 3; display: grid; place-items: center; font-size: calc(15px * var(--ts, 1)); box-shadow: 0 6px 18px rgba(0,0,0,.2); }
@@ -825,7 +907,7 @@
   </script>
 
   <script type="module">
-    import { FIREBASE_CONFIG, SDK, KAKAO_JS_KEY, DEFAULT_CONFIG, FONTS, merge, fetchSavedConfig, fontHrefs, resolvePalette, fullOrder, textStyleCss, frameOf, sanitizeCss } from './common.js?v=9';
+    import { FIREBASE_CONFIG, SDK, KAKAO_JS_KEY, DEFAULT_CONFIG, FONTS, merge, fetchSavedConfig, fontHrefs, resolvePalette, fullOrder, textStyleCss, frameOf, sanitizeCss } from './common.js?v=10';
 
     const $ = (id) => document.getElementById(id);
     const PREVIEW = new URLSearchParams(location.search).has('preview');
@@ -967,6 +1049,15 @@
             <div class="pp-art rise" style="--d:1s">${tnScene1()}</div>
             <p class="pp-date rise" style="--d:1.3s">${w.dot} ${w.dowEn} ${w.t12}<small>${esc(c.wedding.venue)} ${esc(c.wedding.hall)}</small></p>
           </section>`;
+        case 'inkcover': {
+          const K = INK(c), txt = (K.coverText && K.coverText.trim()) ? K.coverText : (c.greeting.message || ''), nv = (v, d, lo, hi) => { v = Number(v); return v >= lo && v <= hi ? v : d; };
+          return `<section class="hero p-ink" style="--ik-r:${esc(K.coverRatio || '2/3')};--ik-top:${nv(K.coverTop, 20, 0, 90)}%;--ik-w:${nv(K.coverW, 62, 30, 95)}%;--ik-fs:${nv(K.coverSize, 15, 9, 30)}px">
+            <div class="ik-art">${K.cover ? IMG(K.cover, { loading: 'eager' }) : (PREVIEW ? `<div class="ink-ph"><span>표지 그림<small>${esc(String(K.coverRatio || '2/3').replace('/', ' : '))} · 글이 들어갈 빈 공간을 남겨 주세요</small></span></div>` : '')}
+              <div class="ik-text rise" style="--d:.5s">${nl(txt)}</div>
+              <div class="ik-foot rise" style="--d:.9s"><h1 class="ik-names">${esc(G.nameEn || G.name)} <span>&amp;</span> ${esc(B.nameEn || B.name)}</h1>
+                <p class="ik-date">${w.dot} ${w.dowEn} ${w.t12}<br>${esc(c.wedding.venue)} ${esc(c.wedding.hall)}</p></div>
+            </div></section>`;
+        }
         case 'bookcover': {
           const ini = (n) => String(n || '').trim().charAt(0).toUpperCase();
           const tx = (v, d) => (typeof v === 'string' && v.trim() ? v : d);
@@ -1060,7 +1151,7 @@
       const body = st === 'letter'
         ? `<div class="letter rv" data-rv="up">${String(g.message || '').split('\n').map((l) => `<span>${esc(l) || '&nbsp;'}</span>`).join('')}</div>`
         : `<p class="greet-msg rv" data-rv="up">${nl(g.message)}</p>`;
-      return `<section class="sec" id="sec-greeting">${head(g.label, g.title)}${body}${parentsHTML(c)}</section>`;
+      return `<section class="sec" id="sec-greeting">${head(g.label, g.title)}${body}${parentsHTML(c)}${inkIcons(c)}</section>`;
     }
 
     // ---------- 갤러리 (메인 갤러리와 직접 추가한 갤러리가 같은 코드를 씀) ----------
@@ -1102,6 +1193,11 @@
           const cols = ['var(--accent)', '#4a74b4', '#e8765a', '#7a3f9a', '#1d8a8a', '#d99ab8', '#6f6a5d', '#2e4f8a'];
           return wrap(`<div class="covers rv" data-rv="up">${imgs.map((_, i) => cell('bkc', i, `<div class="bi">${im(i)}</div><i class="bb"></i><p class="bt">${String(i + 1).padStart(2, '0')}</p><p class="bs">${esc(G.nameEn)} &amp; ${esc(B.nameEn)}</p><p class="bf">WEDDING</p>`, `style="--bc:${cols[i % cols.length]}" ${hid(i, 8)}`)).join('')}</div>${more(imgs.length, 8)}`);
         }
+        case 'inkphoto': {
+          const notes = gid === 'main' ? String(INK(cfg).galNotes || '').split('\n') : [];
+          return wrap(`<div class="ink-gal rv" data-rv="up"><div class="ig-main">${imgs.map((_, i) => `<figure class="${i ? '' : 'on'}">${im(i, i ? 'lazy' : 'eager')}${(notes[i] || '').trim() ? `<p class="ink-cap">${esc(notes[i].trim().replace(/\\n/g, '\n'))}</p>` : ''}</figure>`).join('')}</div>
+            <div class="ig-thumbs">${imgs.map((_, i) => `<button type="button" class="${i ? '' : 'on'}" data-i="${i}" aria-label="사진 ${i + 1}">${im(i)}</button>`).join('')}</div></div>`);
+        }
         case 'player':
           return wrap(`<div class="player rv" data-rv="up"><p class="np">NOW PLAYING</p><p class="pt">${esc(title)}</p>
             <div class="pf gi" data-g="${esc(gid)}" data-i="0">${imgs.map((p, i) => IMG(p, { cls: i ? '' : 'on', loading: i < 2 ? 'eager' : 'lazy' })).join('')}</div>
@@ -1128,7 +1224,8 @@
       const first = new Date(w.y, w.m - 1, 1).getDay(), days = new Date(w.y, w.m, 0).getDate();
       let cells = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((x, i) => `<span class="wd ${i ? '' : 'sun'}">${x}</span>`).join('');
       for (let i = 0; i < first; i++) cells += '<span></span>';
-      for (let d = 1; d <= days; d++) cells += `<span class="day ${(first + d - 1) % 7 === 0 ? 'sun' : ''} ${d === w.d ? 'on' : ''}">${d}</span>`;
+      const IK = INK(c), notes = IK.on ? inkCalNotes(c) : {};
+      for (let d = 1; d <= days; d++) cells += `<span class="day ${(first + d - 1) % 7 === 0 ? 'sun' : ''} ${d === w.d ? 'on' : ''}">${d}${notes[d] ? `<em class="dn-note">${esc(notes[d])}</em>` : ''}</span>`;
       const paper = c.design.paper ? 'paper' : '';
       if (c.design.calendar === 'strip') {
         const D3 = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -1143,7 +1240,7 @@
       }
       return `<section class="sec ${paper}" id="sec-calendar">${headT('calendar', 'Wedding Day', '')}
         <p class="cal-big rv" data-rv="up">${w.dot}</p><p class="cal-sub rv" data-rv="up">${w.ko}</p>
-        <div class="cal rv" data-rv="up"><div class="cal-grid">${cells}</div></div>
+        <div class="cal rv${IK.on ? ' ink-cal' : ''}" data-rv="up"><div class="cal-grid">${cells}</div>${IK.on ? `<div class="ink-calart">${inkSlot(IK.calArt, '달력 위 낙서 (배경 투명 PNG)', '3/4')}</div>` : ''}</div>
         ${c.calendar.countdown ? `<div class="count rv" data-rv="up" id="count"></div><p class="count-text rv" data-rv="up" id="count-text"></p>` : ''}
       </section>`;
     }
@@ -1153,8 +1250,10 @@
       const W = c.wedding, L = c.location, q = encodeURIComponent((L.mapQuery || W.venue || W.address || '').trim());
       const nav = 'https://map.naver.com/p/search/' + q;
       const tr = (L.transport || []).filter((t) => t.label || t.text);
-      const mapBlock = L.mapImage
-        ? `<a class="map-img rv" data-rv="fade" href="${nav}" target="_blank" rel="noopener"><div class="im">${IMG(L.mapImage, { loading: 'lazy' })}</div><span class="map-pin">네이버 지도에서 열기 ›</span></a>`
+      const IK = INK(c), mi = L.mapImage || (IK.on ? IK.map : '');
+      const mapBlock = mi
+        ? `<a class="map-img rv" data-rv="fade" href="${nav}" target="_blank" rel="noopener"><div class="im">${IMG(mi, { loading: 'lazy' })}</div><span class="map-pin">네이버 지도에서 열기 ›</span></a>`
+        : (IK.on && PREVIEW) ? `<div class="ink-map">${inkSlot('', '드로잉 지도 그림', '16/10')}</div>`
         : L.googleEmbed ? `<iframe class="map rv" data-rv="fade" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${q}&z=16&output=embed"></iframe>` : '';
       return `<section class="sec" id="sec-location">${headT('location', 'Location', '오시는 길')}
         <p class="venue rv" data-rv="up">${esc(W.venue)} ${esc(W.hall)}</p>
@@ -1182,11 +1281,19 @@
       };
       return `<section class="sec" id="sec-accounts">${headT('accounts', 'With Heart', '마음 전하실 곳')}
         <p class="acc-intro rv" data-rv="up">${esc(A.intro)}</p>
-        ${group('신랑측 계좌번호', A.groom)}${group('신부측 계좌번호', A.bride)}
+        ${INK(c).on ? `<div class="ink-acc rv" data-rv="up">${inkAccFrame(c)}<div class="ia-in">${group('신랑측 계좌번호', A.groom)}${group('신부측 계좌번호', A.bride)}</div></div>` : `${group('신랑측 계좌번호', A.groom)}${group('신부측 계좌번호', A.bride)}`}
       </section>`;
     }
 
     function snapHTML(c) {
+      const IK = INK(c);
+      if (IK.on) {
+        const S = c.snap, pic = (S.images || []).filter(Boolean)[0];
+        const inner = `<div class="ip-art ${IK.snapPaper ? '' : 'def'}">${IK.snapPaper ? IMG(IK.snapPaper, { loading: 'lazy' }) : (PREVIEW ? '<div class="ink-ph"><span>종이 그림 (선택)<small>비우면 기본 종이 + 테이프</small></span></div>' : '')}</div>
+          <div class="ip-in">${pic ? `<div class="ipp-photo" style="--sr:${esc(S.ratio || '3/4')}">${IMG(pic, { loading: 'lazy' })}</div>` : ''}<p class="snap-msg">${nl(S.message)}</p><span class="ipp-go">${S.url ? '사진 올리러 가기 ›' : '링크 준비 중'}</span></div>`;
+        return `<section class="sec ink-snap" id="sec-snap" style="--snapbg:${esc(IK.snapBg || '#6d1424')}">${headT('snap', 'Snap Sharing', S.title)}
+          ${S.url ? `<a class="ink-paper rv" data-rv="up" href="${esc(S.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="ink-paper rv" data-rv="up">${inner}</div>`}</section>`;
+      }
       const S = c.snap, own = (S.images || []).filter(Boolean), pics = (own.length ? own : [...c.gallery.images.filter(Boolean), c.hero.image].filter(Boolean)).slice(0, 3);
       return `<section class="sec" id="sec-snap">${headT('snap', 'Snap Sharing', S.title)}
         <div class="snap-fan n${pics.length} rv" data-rv="up" style="--sr:${esc(S.ratio || '3/4')}">${pics.map((p) => `<div class="pc"><div class="im">${IMG(p, { loading: 'lazy' })}</div></div>`).join('')}</div>
@@ -1209,10 +1316,48 @@
         <div class="share rv" data-rv="up">${KAKAO_JS_KEY ? '<button class="btn solid" id="share-kakao">카카오톡 공유</button>' : ''}<button class="btn" id="share-link">링크 복사</button><button class="btn" id="share-native">공유하기</button></div></section>`;
     }
 
+    // ---------- 잉크 드로잉: 그림 자리(슬롯) ----------
+    const INK = (c) => c.ink || {};
+    const inkSlot = (p, label, ratio, cls = '') => p
+      ? `<div class="ink-slot ${cls}">${IMG(p, { loading: 'lazy' })}</div>`
+      : PREVIEW ? `<div class="ink-slot ink-ph ${cls}" style="--ph-r:${esc(ratio || '1/1')}"><span>${esc(label)}<small>${esc(String(ratio || '').replace('/', ' : '))}</small></span></div>` : '';
+    function wavyPath() {
+      const wv = (x0, y0, x1, y1, n, a) => { let d = ''; const L = Math.hypot(x1 - x0, y1 - y0), nx = -(y1 - y0) / L, ny = (x1 - x0) / L, dx = (x1 - x0) / n, dy = (y1 - y0) / n;
+        for (let i = 0; i < n; i++) { const sg = i % 2 ? -1 : 1; d += `Q${(x0 + dx * (i + .5) + nx * a * sg).toFixed(1)} ${(y0 + dy * (i + .5) + ny * a * sg).toFixed(1)} ${(x0 + dx * (i + 1)).toFixed(1)} ${(y0 + dy * (i + 1)).toFixed(1)} `; } return d; };
+      return 'M14 14 ' + wv(14, 14, 286, 14, 9, 7) + wv(286, 14, 286, 386, 12, 7) + wv(286, 386, 14, 386, 9, 7) + wv(14, 386, 14, 14, 12, 7) + 'Z';
+    }
+    function programHTML(c) {
+      const P = c.program || {}, K = INK(c);
+      const rows = String(P.lines || '').split('\n').map((l) => l.split('|').map((x) => x.trim())).filter((r) => r[0] || r[1]);
+      if (!rows.length) return '';
+      return `<section class="sec" id="sec-program">${headT('program', 'Program', P.title || '식순')}
+        ${P.intro ? `<p class="acc-intro rv" data-rv="up">${nl(P.intro)}</p>` : ''}
+        <div class="ink-prog"><div class="ip-art">${inkSlot(K.table, '식순 테이블 그림 (세로로 긴 그림)', K.tableRatio || '1/2')}</div>
+          <ol>${rows.map((r, i) => `<li class="${i % 2 ? 'r' : 'l'} rv" data-rv="${i % 2 ? 'left' : 'right'}"><b>${i + 1}</b>${r[0] ? `<time>${esc(r[0])}</time>` : ''}<h3>${esc(r[1])}</h3>${r[2] ? `<p>${esc(r[2])}</p>` : ''}</li>`).join('')}</ol></div>
+      </section>`;
+    }
+    function inkIcons(c) {
+      const K = INK(c); if (!K.on) return '';
+      const arr = (K.icons || []).filter(Boolean), n = PREVIEW ? 6 : arr.length; if (!n) return '';
+      return `<div class="ink-icons rv" data-rv="up">${Array.from({ length: n }, (_, i) => inkSlot(arr[i], '커플 아이콘 ' + (i + 1), '1/1')).join('')}</div>`;
+    }
+    function inkCalNotes(c) { const o = {}; String(INK(c).calNotes || '').split('\n').forEach((l) => { const i = l.indexOf('|'); if (i > 0) { const d = parseInt(l.slice(0, i), 10), t = l.slice(i + 1).trim(); if (d && t) o[d] = t; } }); return o; }
+    function inkAccFrame(c) {
+      const K = INK(c);
+      return K.accFrame ? `<div class="ia-art">${IMG(K.accFrame, { loading: 'lazy' })}</div>`
+        : `<div class="ia-art"><svg viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><path d="${wavyPath()}"/></svg></div>`;
+    }
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest && e.target.closest('.ink-gal .ig-thumbs button'); if (!b) return;
+      const g = b.closest('.ink-gal'), n = Number(b.dataset.i);
+      g.querySelectorAll('.ig-main figure').forEach((f, k) => f.classList.toggle('on', k === n));
+      g.querySelectorAll('.ig-thumbs button').forEach((x, k) => x.classList.toggle('on', k === n));
+    });
+
     // ---------- 테마별 전체 구성: 목차 · 뒷표지 · 장/트랙/페이지 번호 ----------
     const TN_MINI = '<path d="M2 13L38 2L27 22L21 15Z" fill="#ef6f5a" stroke="#2b2a33" stroke-width="2" stroke-linejoin="round"/><path d="M21 15L38 2M21 15L23 21" fill="none" stroke="#2b2a33" stroke-width="1.8" stroke-linejoin="round"/><path d="M2 13L21 15L38 2Z" fill="#f7b267" stroke="#2b2a33" stroke-width="2" stroke-linejoin="round"/>';
     const TOON_TAGS = { summary: '탑승권을 확인해 주세요!', greeting: '옛날 옛적에, 종이비행기를 접던 두 사람이 있었어요.', toon: '비행기는 어디에 내려앉았을까요?', gallery: '숲속 도서관에 꽂아 둔 두 사람의 사진첩', calendar: '이날, 숲에 색종이 꽃비가 내려요!', location: '구름 사이로 난 길을 따라오세요', accounts: '마음은 작은 선물상자에 담아 주세요', rsvp: '비행기 자리를 미리 맡아 둘까요?', snap: '숲속 사진사 아저씨가 찰칵!', guestbook: '숲속 친구들이 한마디씩 남기고 갔어요', share: '이 이야기를 바람에 실어 보내 주세요' };
-    const SECTION_TITLE_FALLBACK = { greeting: '인사말', gallery: '갤러리', calendar: '예식 일시', location: '오시는 길', accounts: '마음 전하실 곳', rsvp: '참석 의사', snap: '스냅 공유', toon: '만화 컷', guestbook: '방명록', share: '공유하기' };
+    const SECTION_TITLE_FALLBACK = { program: '식순', greeting: '인사말', gallery: '갤러리', calendar: '예식 일시', location: '오시는 길', accounts: '마음 전하실 곳', rsvp: '참석 의사', snap: '스냅 공유', toon: '만화 컷', guestbook: '방명록', share: '공유하기' };
     function frameData(c) {
       const F = c.frame || {}, G = c.couple.groom, B = c.couple.bride, w = when(c.wedding), W = c.wedding;
       const jo = (n, a, b) => { const ch = String(n).charCodeAt(String(n).length - 1); return n + (ch >= 0xAC00 && ch <= 0xD7A3 && (ch - 0xAC00) % 28 ? a : b); };
@@ -1527,7 +1672,7 @@
 
     // ---------- 전체 렌더 ----------
     const SECTION_BUILDERS = {
-      summary: summaryHTML, greeting: greetingHTML, gallery: galleryHTML, calendar: calendarHTML, location: locationHTML,
+      program: programHTML, summary: summaryHTML, greeting: greetingHTML, gallery: galleryHTML, calendar: calendarHTML, location: locationHTML,
       accounts: accountsHTML, rsvp: rsvpHTML, snap: snapHTML, toon: toonHTML, guestbook: () => '<div id="gb-slot"></div>', share: shareHTML
     };
     let countTimer = null, revealObs = null;
@@ -1536,6 +1681,7 @@
       const S = c.sections, w = when(c.wedding);
       applyTheme(c);
       document.body.dataset.theme = c.activeTheme || '';
+      document.body.dataset.ink = INK(c).on ? '1' : '';
       { let st = document.getElementById('theme-css'); if (!st) { st = document.createElement('style'); st.id = 'theme-css'; document.head.appendChild(st); } st.textContent = sanitizeCss(c.themeCss || ''); }
       document.title = c.couple.groom.name + ' ♥ ' + c.couple.bride.name + ' 결혼합니다';
       Object.keys(GAL).forEach((k) => delete GAL[k]);
@@ -1556,6 +1702,7 @@
       $('app').innerHTML = parts.join('');
       const slot = $('gb-slot'); if (slot) slot.replaceWith(gb);
       gb.hidden = !S.guestbook;
+      { const old = gb.querySelector(':scope > .ink-gbart'); if (old) old.remove(); gb.classList.toggle('ink-gb', !!INK(c).on); if (INK(c).on) { const a = document.createElement('div'); a.className = 'ink-gbart'; a.innerHTML = INK(c).gbFrame ? IMG(INK(c).gbFrame, { loading: 'lazy' }) : (PREVIEW ? '<div class="ink-ph"><span>방명록 틀 그림<small>가운데는 비워 두세요</small></span></div>' : ''); gb.prepend(a); } }
       const gh = $('gb-head'), was = gh.classList.contains('in');
       gh.className = 'sec-head h-' + c.design.heading + ' rv' + (was ? ' in' : '');
       gh.innerHTML = headInner(...titleOf('guestbook', 'Guestbook', '축하 메시지'));
